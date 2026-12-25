@@ -238,7 +238,8 @@ final class ModelMob {
             base.lookAt(target);
             if (attackCooldown <= 0) {
                 begin(type.attack2 != null && ThreadLocalRandom.current().nextBoolean() ? type.attack2 : type.attack);
-                attackCooldown = ranged ? 30 : 14;
+                attackCooldown = type.attackRest;
+                specialCooldown -= type.usualRest() - type.attackRest; // descansar menos no retrasa la habilidad
             }
         } else if (age % 5 == 0) {
             if (type.flying) {

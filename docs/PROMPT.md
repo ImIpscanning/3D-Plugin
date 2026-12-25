@@ -60,13 +60,19 @@ Opcionales, y el motor las usa solo si el modelo las trae:
 - `hurt`: una sacudida corta que se suma a lo que esté haciendo.
 - `spawn`: la entrada en escena. Solo al nacer, nunca al recargar un chunk o el servidor.
 
-Una animación hecha a mano (`nether.py`) cumple esto:
+Una animación hecha a mano (`nether.py`, `ender.py`) cumple esto:
 
 - Cada mob se mueve según lo que es: el peso, el carácter y lo que lleva encima.
 - Anticipación lenta, golpe rápido y recuperación con inercia. Lo que cuelga llega tarde.
 - Las partes repetidas (cabezas, llamas, alas) nunca van a la vez.
 - Ningún hueso gira más de unos 90° por tick, porque la interpolación del cliente tomaría el
   camino corto y parecería ir al revés.
+- Lo que gira siempre (planetas, marcos, cristales) cuelga de un hueso padre: el padre hace los gestos
+  y el hijo sigue girando.
+- Al morir, nada queda flotando ni enterrado: se mide la altura de cada hueso en el último fotograma.
+- Si el mob ataca a distancia, `attack2` también dispara.
+- Alargar un golpe no debilita al mob: lo que crece la animación se quita de `attack-rest`. Se comprueba
+  midiendo el daño en 25 segundos con la versión anterior y con la nueva.
 
 ## Reglas de calidad
 

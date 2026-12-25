@@ -55,7 +55,7 @@ Requieren ser operador o tener el permiso `modelos3d.admin`.
 Familias: `goblins`, `orcos`, `no_muertos`, `calabazas`, `navidad`, `bestias`, `insectos`, `elementales`, `pantano`, `mitos`, `oceano`, `desierto`, `vikingos`, `infierno`, `hadas`, `dinosaurios`, `robots`, `oriente`, `reino`, `espacio`, `granja`, `circo`, `comida`, `selva`, `vacio`, `juguetes`, `end`.
 
 Animaciones: `idle`, `walk`, `attack`, `special` y `death` en todos, y además `run`, `attack2`, `idle2`,
-`hurt` y `spawn` en la familia `infierno`. Desde la consola, añade el nombre del jugador al final. En
+`hurt` y `spawn` en las familias `infierno` y `end`. Desde la consola, añade el nombre del jugador al final. En
 modo creativo los mobs no te atacan.
 
 ## Los 270
@@ -192,16 +192,29 @@ alternan, habilidad, sacudida al recibir daño, aparición y muerte.
 
 ![La familia dentro del End](docs/renders/end_juego.png)
 
-![El Acechador se teletransporta a tu espalda](docs/renders/acechador.gif)
+![Las animaciones de los diez mobs del End](docs/renders/end_anim.gif)
 
-- `centinela_end`: embiste con alabarda y escudo, y frena antes de caerse al vacío.
-- `acechador_end`: se teletransporta a tu espalda y golpea con cuatro brazos.
-- `golem_purpur` y `bestia_chorus`: lentos y pesados, golpean el suelo.
-- `polilla_end`: vuela y echa polvo del vacío.
-- `caparazon_andante` y `astrologo_end`: sus proyectiles te hacen levitar. El astrólogo invoca polillas.
-- `ojo_portal`: dispara desde el centro de un marco de portal que gira.
-- `caballero_elytra`: dos espadas y saltos con las alas abiertas.
-- `dragon_end` (jefe, 600 de vida): muerde, echa aliento e invoca centinelas.
+![El Acechador se teletransporta a tu espalda](docs/renders/acechador.gif) ![El Caballero de Élitros carga y salta](docs/renders/caballero.gif)
+
+![El Caparazón Andante cae del cielo y dispara](docs/renders/caparazon.gif)
+
+También tienen las diez animaciones hechas a mano:
+
+- `centinela_end`: vigila su puesto y desfila; embiste con la alabarda en ristre tras el escudo, y frena
+  antes de caerse al vacío.
+- `acechador_end`: corre a seis patas, se pliega en una raya de sombra, reaparece a tu espalda y golpea
+  con cuatro brazos. En reposo gira la cabeza una vuelta entera.
+- `golem_purpur`: nace bloque a bloque y su corazón de cristal late, se carga y revienta al morir.
+- `bestia_chorus`: pasta con un jardín en el lomo que se mece, brota cuando cae al suelo y se marchita al morir.
+- `polilla_end`: vuela a tirones, hace rizos, enseña los ojos de las alas y echa polvo del vacío.
+- `caparazon_andante`: cae cerrado del cielo, espía por la rendija, dispara como un mortero y huye girando
+  como una peonza. Sus proyectiles te hacen levitar.
+- `ojo_portal`: mira a los lados, parpadea y dispara por el centro del marco, que se abre y se cierra.
+- `caballero_elytra`: dos espadas y unas alas que se abren en abanico al saltar.
+- `astrologo_end`: flota mientras los planetas le orbitan; los alinea para invocar polillas. Sus proyectiles
+  también hacen levitar.
+- `dragon_end` (jefe, 600 de vida): baja en espiral desde lo alto y ruge; muerde, pega con la maza de la cola,
+  echa aliento e invoca centinelas.
 
 Son los más grandes del plugin: la mayoría mide entre 4 y 6 bloques de alto, y el dragón vuela con unos
 24 de punta a punta. Necesitan espacio, así que rinden mejor al aire libre.
@@ -219,10 +232,12 @@ Prueba `/m3d spawn end` dentro del End.
 - **Un modelo propio**: guarda `plugins/Modelos3D/models/<id>.bbmodel` con las cinco
   animaciones y añade su entrada en `mobs.yml`. Si el id ya existe, reemplaza al original.
 - **Animaciones opcionales**: si el modelo trae `run`, `idle2`, `hurt` o `spawn`, se usan solas.
-  `attack2` necesita además su línea en `mobs.yml`, por ejemplo `attack2: {hit: 0.5, effect: melee}`.
+  `attack2` necesita además su línea en `mobs.yml`, por ejemplo `attack2: {hit: 0.5, effect: melee}`
+  (o `projectile` si el mob ataca a distancia).
+- **Ritmo de golpes**: `attack-rest` son los ticks de espera tras cada golpe; sin él, 14, o 30 a distancia.
 - **Regenerar los incluidos**: `python3 tools/modelgen/generate.py`. Los diseños están en
-  `roster.py` a `roster4.py`, dentro de `tools/modelgen/`, y las animaciones a mano del Nether en
-  `nether.py`.
+  `roster.py` a `roster4.py`, dentro de `tools/modelgen/`, y las animaciones a mano, en
+  `nether.py` (Nether) y `ender.py` (End).
 
 El prompt con el que se construyó todo está en [docs/PROMPT.md](docs/PROMPT.md).
 

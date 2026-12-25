@@ -96,6 +96,10 @@ def build(i):
          f"  special: {{hit: {s['hit']}, effect: {eff}}}"]
     if "attack2" in m.anims:
         y.append(f"  attack2: {{hit: {m.info['attack2']['hit']}, effect: {'projectile' if ranged else 'melee'}}}")
+        # Un golpe más largo no debe hacerlo pegar menos: lo que se alarga la animación se quita de la espera.
+        extra = (m.anims["attack"].length + m.anims["attack2"].length) / 2 - m.replaced["attack"]
+        rest = 30 if ranged else 14
+        y.append(f"  attack-rest: {max(3, min(rest, round(rest - extra * 20)))}")
     if "run" in m.anims:
         y.append(f"  run-stride: {round(m.info['run'], 2)}")
     if "second" in ex:  # otra habilidad con la misma animación

@@ -209,6 +209,7 @@ class Model:
     def __init__(self, mid, name, scale=1.0):
         self.id, self.name, self.scale = mid, name, scale
         self.bones, self.anims, self.info = {}, {}, {}
+        self.replaced = {}
         self.seed = zlib.crc32(mid.encode())
         self._n = 0
 
@@ -231,6 +232,8 @@ class Model:
         return self.box(bone, cx - w / 2, y, cz - d / 2, w, h, d, mat, **kw)
 
     def anim(self, name, length, loop=False):
+        if name in self.anims:
+            self.replaced.setdefault(name, self.anims[name].length)  # lo que duraba la primera versión
         a = self.anims[name] = Anim(name, length, loop)
         return a
 

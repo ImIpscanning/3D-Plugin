@@ -1859,6 +1859,7 @@ diablillo:
   attack: {hit: 0.298, effect: melee}
   special: {hit: 0.609, effect: projectile}
   attack2: {hit: 0.495, effect: melee}
+  attack-rest: 11
   run-stride: 1.8
   sound: entity.blaze
   projectile: FIRE_CHARGE
@@ -1876,6 +1877,7 @@ cerbero:
   attack: {hit: 0.437, effect: melee}
   special: {hit: 0.68, effect: breath}
   attack2: {hit: 0.58, effect: melee}
+  attack-rest: 6
   run-stride: 5.52
   sound: entity.wolf
   particle: FLAME
@@ -1892,6 +1894,7 @@ verdugo_infernal:
   attack: {hit: 0.75, effect: melee}
   special: {hit: 0.736, effect: spin}
   attack2: {hit: 0.594, effect: melee}
+  attack-rest: 14
   run-stride: 2.81
   sound: entity.blaze
 
@@ -1907,6 +1910,7 @@ calavera_ardiente:
   attack: {hit: 0.36, effect: melee}
   special: {hit: 0.616, effect: projectile}
   attack2: {hit: 0.55, effect: melee}
+  attack-rest: 10
   run-stride: 2.47
   sound: entity.blaze
   flying: true
@@ -1926,6 +1930,7 @@ gargola:
   attack: {hit: 0.38, effect: melee}
   special: {hit: 0.91, effect: leap}
   attack2: {hit: 0.54, effect: melee}
+  attack-rest: 11
   run-stride: 3.4
   sound: entity.blaze
 
@@ -1941,6 +1946,7 @@ corcel_pesadilla:
   attack: {hit: 0.609, effect: melee}
   special: {hit: 0.7, effect: charge}
   attack2: {hit: 0.504, effect: melee}
+  attack-rest: 9
   run-stride: 6.48
   sound: entity.skeleton_horse
   particle: FLAME
@@ -1957,6 +1963,7 @@ jaula_almas:
   attack: {hit: 0.55, effect: melee}
   special: {hit: 0.798, effect: projectile}
   attack2: {hit: 0.383, effect: melee}
+  attack-rest: 7
   run-stride: 2.47
   sound: entity.vex
   flying: true
@@ -1976,6 +1983,7 @@ demonio_gloton:
   attack: {hit: 0.456, effect: melee}
   special: {hit: 0.824, effect: heavy}
   attack2: {hit: 0.69, effect: melee}
+  attack-rest: 14
   run-stride: 2.18
   sound: entity.hoglin
 
@@ -1991,6 +1999,7 @@ rueda_infernal:
   attack: {hit: 0.456, effect: melee}
   special: {hit: 0.748, effect: leap}
   attack2: {hit: 0.525, effect: melee}
+  attack-rest: 7
   run-stride: 10.2
   sound: entity.blaze
   flying: true
@@ -2009,6 +2018,7 @@ carnero_infernal:
   attack: {hit: 0.567, effect: melee}
   special: {hit: 1.14, effect: summon}
   attack2: {hit: 0.824, effect: melee}
+  attack-rest: 7
   run-stride: 5.6
   sound: entity.blaze
   boss: true
@@ -3759,6 +3769,7 @@ centinela_end:
   attack: {hit: 0.456, effect: melee}
   special: {hit: 0.775, effect: charge}
   attack2: {hit: 0.632, effect: melee}
+  attack-rest: 5
   run-stride: 6.48
   sound: entity.enderman
   particle: PORTAL
@@ -3775,6 +3786,7 @@ acechador_end:
   attack: {hit: 0.46, effect: melee}
   special: {hit: 0.858, effect: blink}
   attack2: {hit: 0.583, effect: melee}
+  attack-rest: 7
   run-stride: 7.35
   sound: entity.enderman
   particle: REVERSE_PORTAL
@@ -3791,6 +3803,7 @@ golem_purpur:
   attack: {hit: 0.648, effect: melee}
   special: {hit: 1.003, effect: slam}
   attack2: {hit: 0.688, effect: melee}
+  attack-rest: 13
   run-stride: 4.6
   sound: entity.iron_golem
   particle: END_ROD
@@ -3807,6 +3820,7 @@ bestia_chorus:
   attack: {hit: 0.525, effect: melee}
   special: {hit: 0.798, effect: slam}
   attack2: {hit: 0.529, effect: melee}
+  attack-rest: 8
   run-stride: 7.14
   sound: entity.ravager
   particle: WITCH
@@ -3823,6 +3837,7 @@ polilla_end:
   attack: {hit: 0.408, effect: melee}
   special: {hit: 0.63, effect: breath}
   attack2: {hit: 0.475, effect: melee}
+  attack-rest: 8
   run-stride: 4.94
   sound: entity.phantom
   flying: true
@@ -3841,6 +3856,7 @@ caparazon_andante:
   attack: {hit: 0.55, effect: projectile}
   special: {hit: 0.84, effect: slam}
   attack2: {hit: 0.636, effect: projectile}
+  attack-rest: 27
   run-stride: 4.18
   sound: entity.shulker
   projectile: SHULKER_SHELL
@@ -3859,6 +3875,7 @@ ojo_portal:
   attack: {hit: 0.525, effect: projectile}
   special: {hit: 0.646, effect: breath}
   attack2: {hit: 0.648, effect: projectile}
+  attack-rest: 28
   run-stride: 6.8
   sound: entity.elder_guardian
   flying: true
@@ -3878,6 +3895,7 @@ caballero_elytra:
   attack: {hit: 0.46, effect: melee}
   special: {hit: 0.837, effect: leap}
   attack2: {hit: 0.506, effect: melee}
+  attack-rest: 7
   run-stride: 6.3
   sound: entity.vindicator
   particle: END_ROD
@@ -3894,6 +3912,7 @@ astrologo_end:
   attack: {hit: 0.688, effect: projectile}
   special: {hit: 1.14, effect: summon}
   attack2: {hit: 0.729, effect: projectile}
+  attack-rest: 26
   run-stride: 6.12
   sound: entity.evoker
   projectile: ENDER_PEARL
@@ -3913,6 +3932,7 @@ dragon_end:
   attack: {hit: 0.572, effect: melee}
   special: {hit: 0.756, effect: breath}
   attack2: {hit: 0.8, effect: melee}
+  attack-rest: 3
   run-stride: 16.56
   special2: {hit: 0.756, effect: summon}
   sound: entity.ender_dragon
