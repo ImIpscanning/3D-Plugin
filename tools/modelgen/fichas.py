@@ -141,7 +141,7 @@ muneca_trapo        torpe     | colgando colgando | saltarin torpe    | punalada
 robot_cuerda        rigido    | punos punos       | rigido rigida     | uno_dos punetazo        | peonza          | reinicia    | desfila    | apaga       | .9 .9
 marioneta           torpe     | bandeja colgando  | bailon loca       | zarpas patada           | zarpa_voladora  | cuelgue     | hilos      | corta_hilos | .95 1.25
 monstruo_bloques    pesado    | ancho ancho       | pesado saltos     | aplasta uno_dos         | apalea          | forzudo     | piezas     | desmorona   | 1.05 1
-oso_peluche         torpe     | baston ancho      | pesado torpe      | aplasta agarron         | bomba           | remienda    | cae        | sentado     | 1.2 1.1
+oso_peluche         torpe     | hombro ancho      | pesado torpe      | aplasta agarron         | bomba           | remienda    | cae        | sentado     | 1.2 1.1
 """
 
 # id porte | andar correr | golpe1 golpe2 | habilidad | gesto | entrada | muerte | ritmo fuerza

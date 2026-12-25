@@ -60,7 +60,13 @@ Opcionales, y el motor las usa solo si el modelo las trae:
 - `hurt`: una sacudida corta que se suma a lo que esté haciendo.
 - `spawn`: la entrada en escena. Solo al nacer, nunca al recargar un chunk o el servidor.
 
-Una animación hecha a mano (`nether.py`, `ender.py`) cumple esto:
+Los 270 traen las diez. Las del Nether y el End están escritas mob a mob (`nether.py`, `ender.py`). Las
+otras 250 salen de un repertorio por tipo de cuerpo (`bipedos.py`, `bestias.py`) y de una ficha por mob
+(`fichas.py`): postura, manos, andares, dos golpes, habilidad, gesto, entrada, muerte, ritmo y fuerza. Los
+de un mismo cuerpo no deben compartir la ficha entera. Lo que cuelga (capas, colas, orejas) lo mueve un
+muelle, y los adornos que giran no se paran.
+
+Toda animación cumple esto:
 
 - Cada mob se mueve según lo que es: el peso, el carácter y lo que lleva encima.
 - Anticipación lenta, golpe rápido y recuperación con inercia. Lo que cuelga llega tarde.

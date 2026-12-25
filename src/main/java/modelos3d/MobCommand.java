@@ -23,7 +23,7 @@ final class MobCommand implements TabExecutor {
     private static final List<String> SUBCOMMANDS = List.of("spawn", "galeria", "anim", "lista", "borrar", "pack", "recargar");
     private static final List<String> ANIMATIONS = List.of("idle", "walk", "run", "attack", "attack2", "special", "idle2", "hurt", "spawn", "death");
     private static final int MAX_AT_ONCE = 50;
-    private static final double GALLERY_SPACING = 5;
+    private static final double GALLERY_SPACING = 7;
 
     private final Modelos3D plugin;
     private final MobManager mobs;
@@ -99,8 +99,8 @@ final class MobCommand implements TabExecutor {
     /** Anillos alrededor del jugador, con sitio de sobra para cada mob. */
     private void surround(Location center, Collection<String> ids) {
         List<String> left = new ArrayList<>(ids);
-        for (double radius = 12; !left.isEmpty(); radius += 5) {
-            List<String> ring = left.subList(0, Math.min(left.size(), (int) (Math.PI * 2 * radius / 4)));
+        for (double radius = 12; !left.isEmpty(); radius += 7) {
+            List<String> ring = left.subList(0, Math.min(left.size(), (int) (Math.PI * 2 * radius / 5)));
             for (int i = 0; i < ring.size(); i++) {
                 double angle = Math.PI * 2 * i / ring.size();
                 Location at = center.clone().add(Math.cos(angle) * radius, 0, Math.sin(angle) * radius);

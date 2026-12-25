@@ -54,8 +54,8 @@ Requieren ser operador o tener el permiso `modelos3d.admin`.
 
 Familias: `goblins`, `orcos`, `no_muertos`, `calabazas`, `navidad`, `bestias`, `insectos`, `elementales`, `pantano`, `mitos`, `oceano`, `desierto`, `vikingos`, `infierno`, `hadas`, `dinosaurios`, `robots`, `oriente`, `reino`, `espacio`, `granja`, `circo`, `comida`, `selva`, `vacio`, `juguetes`, `end`.
 
-Animaciones: `idle`, `walk`, `attack`, `special` y `death` en todos, y además `run`, `attack2`, `idle2`,
-`hurt` y `spawn` en las familias `infierno` y `end`. Desde la consola, añade el nombre del jugador al final. En
+Animaciones, en todos: `idle`, `walk`, `run`, `attack`, `attack2`, `special`, `idle2` (un gesto suelto),
+`hurt`, `spawn` (la aparición) y `death`. Desde la consola, añade el nombre del jugador al final. En
 modo creativo los mobs no te atacan.
 
 ## Los 270
@@ -63,6 +63,18 @@ modo creativo los mobs no te atacan.
 Los 260 primeros, dentro del juego (la familia del End va al final):
 
 ![Los 260 primeros dentro del juego](docs/renders/galeria.png)
+
+Todos tienen las diez animaciones, y cada uno, su carácter: la postura, los andares, los dos golpes, la
+habilidad, el gesto, la entrada y la muerte. El oso se levanta sobre las patas, el reno da coces, la
+araña baja del techo, el tanque patina y el mimo toca una pared que no está.
+
+![Diez mobs con brazos pasando por sus animaciones](docs/renders/anim_bipedos.gif)
+
+![Diez animales y dinosaurios pasando por sus animaciones](docs/renders/anim_bestias.gif)
+
+![Diez voladores, bichos, máquinas y rarezas pasando por sus animaciones](docs/renders/anim_raros.gif)
+
+Son grandes: más de la mitad pasa de los 3 bloques de alto, y muchos jefes, de los 5.
 
 ### Goblins
 
@@ -216,7 +228,7 @@ También tienen las diez animaciones hechas a mano:
 - `dragon_end` (jefe, 600 de vida): baja en espiral desde lo alto y ruge; muerde, pega con la maza de la cola,
   echa aliento e invoca centinelas.
 
-Son los más grandes del plugin: la mayoría mide entre 4 y 6 bloques de alto, y el dragón vuela con unos
+También son enormes: la mayoría mide entre 4 y 6 bloques de alto, y el dragón vuela con unos
 24 de punta a punta. Necesitan espacio, así que rinden mejor al aire libre.
 
 Prueba `/m3d spawn end` dentro del End.
@@ -229,15 +241,17 @@ Prueba `/m3d spawn end` dentro del End.
   tiene y, si vuela, `ground-offset`.
 - **Efectos**: `levitate: true` hace levitar al golpear, `effect: blink` teletransporta y
   `special2` añade otra habilidad.
-- **Un modelo propio**: guarda `plugins/Modelos3D/models/<id>.bbmodel` con las cinco
-  animaciones y añade su entrada en `mobs.yml`. Si el id ya existe, reemplaza al original.
+- **Un modelo propio**: guarda `plugins/Modelos3D/models/<id>.bbmodel` con `idle`, `walk`, `attack`,
+  `special` y `death`, y añade su entrada en `mobs.yml`. Si el id ya existe, reemplaza al original.
 - **Animaciones opcionales**: si el modelo trae `run`, `idle2`, `hurt` o `spawn`, se usan solas.
   `attack2` necesita además su línea en `mobs.yml`, por ejemplo `attack2: {hit: 0.5, effect: melee}`
   (o `projectile` si el mob ataca a distancia).
 - **Ritmo de golpes**: `attack-rest` son los ticks de espera tras cada golpe; sin él, 14, o 30 a distancia.
 - **Regenerar los incluidos**: `python3 tools/modelgen/generate.py`. Los diseños están en
-  `roster.py` a `roster4.py`, dentro de `tools/modelgen/`, y las animaciones a mano, en
-  `nether.py` (Nether) y `ender.py` (End).
+  `roster.py` a `roster4.py`, dentro de `tools/modelgen/`. Las animaciones del Nether están en `nether.py`
+  y las del End, en `ender.py`. Las demás se eligen en `fichas.py`, con una línea por mob, de los
+  repertorios de `bipedos.py` y `bestias.py`. Cuánto se agranda cada familia, en `talla`, dentro de
+  `roster.py`.
 
 El prompt con el que se construyó todo está en [docs/PROMPT.md](docs/PROMPT.md).
 
