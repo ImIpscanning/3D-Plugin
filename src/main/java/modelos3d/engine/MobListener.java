@@ -1,6 +1,7 @@
 package modelos3d.engine;
 
 import com.destroystokyo.paper.event.entity.EntityAddToWorldEvent;
+import com.destroystokyo.paper.event.entity.EntityRemoveFromWorldEvent;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -29,6 +30,11 @@ public final class MobListener implements Listener {
     @EventHandler
     public void onAdd(EntityAddToWorldEvent event) {
         manager.queue(event.getEntity());
+    }
+
+    @EventHandler
+    public void onRemove(EntityRemoveFromWorldEvent event) {
+        manager.queueRemoval(event.getEntity());
     }
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)

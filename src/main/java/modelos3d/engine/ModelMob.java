@@ -8,6 +8,7 @@ import modelos3d.engine.MobType.Action;
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Difficulty;
+import org.bukkit.FluidCollisionMode;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -67,7 +68,11 @@ final class ModelMob {
         bar = type.boss && showcase == null
                 ? BossBar.bossBar(Component.text(type.name), 1, BossBar.Color.RED, BossBar.Overlay.NOTCHED_10) : null;
         ThreadLocalRandom random = ThreadLocalRandom.current();
-        specialCooldown = random.nextInt(60, 120);
+        // Las habilidades que necesitan distancia abren la pelea: cuerpo a cuerpo ya no habría hueco para usarlas.
+        specialCooldown = switch (type.special.effect()) {
+            case LEAP, CHARGE, PROJECTILE -> random.nextInt(5, 25);
+            default -> random.nextInt(60, 120);
+        };
         wanderCooldown = random.nextInt(20, 100);
         age = random.nextInt(100);
         remember();
@@ -179,7 +184,12 @@ final class ModelMob {
             }
         } else if (age % 5 == 0) {
             if (type.flying) {
-                base.getPathfinder().moveTo(target.getLocation().add(0, 0.6, 0), 1.2);
+                // Se queda delante en vez de volar hasta meterse dentro del objetivo.
+                Vector gap = base.getLocation().subtract(target.getLocation()).toVector().setY(0);
+                if (gap.lengthSquared() > 0.01) {
+                    gap.normalize().multiply(type.width / 2 + 1);
+                }
+                base.getPathfinder().moveTo(target.getLocation().add(gap).add(0, Math.max(0.6, type.groundOffset), 0), 1.2);
             } else {
                 base.getPathfinder().moveTo(target, 1.0);
             }
@@ -234,7 +244,7 @@ final class ModelMob {
     private boolean specialFits(double distance) {
         return switch (type.special.effect()) {
             case MELEE, HEAVY, POISON -> distance <= reach();
-            case PROJECTILE -> distance > 3 && distance < 16;
+            case PROJECTILE -> distance > 1 && distance < 16;
             case LEAP -> distance > 2.5 && distance < 9;
             case CHARGE -> distance > 3.5 && distance < 12;
             case SLAM -> distance <= reach() + 1.2;
@@ -349,8 +359,10 @@ final class ModelMob {
         double flat = Math.max(0, Math.hypot(to.getX(), to.getZ()) - type.width / 2 - 0.4);
         Vector v = to.clone().setY(0);
         if (v.lengthSquared() > 0.01) {
-            // 0.91 por tick de rozamiento en el aire.
-            v.normalize().multiply(Math.min(1.6, flat * 0.09 / (1 - Math.pow(0.91, ticks))));
+            // Cuánto avanza por cada unidad de impulso: el aire frena 0.91 por tick y el despegue, desde el suelo, 0.546.
+            double takeOff = type.flying ? 0.91 : 0.546;
+            double travel = 1 + takeOff * (1 - Math.pow(0.91, ticks - 1)) / 0.09;
+            v.normalize().multiply(Math.min(2.4, flat / travel));
         }
         v.setY(type.flying ? Math.clamp(to.getY() * 0.12, -0.5, 0.5) : 0.04 * ticks + Math.clamp(to.getY() * 0.08, 0, 0.4));
         base.setVelocity(v);
@@ -477,6 +489,14 @@ final class ModelMob {
     void onDeath() {
         action = null;
         model.play("death", true);
+        if (type.flying) {
+            // La animación cae desde la altura normal de vuelo; se corrige para que acabe en el suelo de verdad.
+            base.setGravity(false);
+            base.setVelocity(new Vector());
+            var floor = base.getWorld().rayTraceBlocks(base.getLocation(), new Vector(0, -1, 0), 12, FluidCollisionMode.NEVER, true);
+            double above = floor == null ? type.groundOffset : base.getY() - floor.getHitPosition().getY();
+            model.dropBy(above - type.groundOffset);
+        }
         sound(type.deathSound, 1);
         if (bar != null) {
             bar.progress(0);

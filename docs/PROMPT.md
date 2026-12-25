@@ -40,10 +40,10 @@ Los jugadores no instalan ningún mod.
    por material + animaciones por arquetipo → `.bbmodel` y `mobs.yml`.
 2. **Compilador** (`BbModelParser`, `PackBuilder`): `.bbmodel` → un item por hueso +
    resource pack.
-3. **Motor** (`ModelInstance`, `Animator`): un mob vanilla invisible pone la física, la
+3. **Motor** (`ModelInstance`, `Pose`): un mob vanilla invisible pone la física, la
    vida y el pathfinding. Cada hueso es una `ItemDisplay` montada sobre él. Cada pocos
    ticks se calcula la pose y se manda interpolada.
-4. **Comportamiento** (`MobBrain`): objetivo, persecución, ataque y habilidad especial.
+4. **Comportamiento** (`ModelMob`): objetivo, persecución, ataque y habilidad especial.
    El daño cae en el fotograma del golpe, no al empezar la animación.
 
 ## Animaciones obligatorias por mob

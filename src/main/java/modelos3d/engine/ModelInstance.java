@@ -49,6 +49,7 @@ final class ModelInstance {
     private float headPitch;
     private double mountHeight = Double.NaN;
     private boolean hurt;
+    private double drop;
 
     ModelInstance(MobType type, Mob base, int interpolation, boolean showName) {
         this.type = type;
@@ -108,6 +109,11 @@ final class ModelInstance {
         holdAction = hold;
     }
 
+    /** Baja el modelo esta distancia a lo largo de la animación actual (negativo: lo sube). */
+    void dropBy(double distance) {
+        drop = distance;
+    }
+
     void setYaw(float yaw) {
         this.yaw = yaw;
     }
@@ -160,7 +166,7 @@ final class ModelInstance {
 
         float unit = type.scale / 16;
         Quaternionf body = new Quaternionf().rotationY((float) Math.toRadians(180 - yaw));
-        float lift = (float) (-mountHeight - type.groundOffset);
+        float lift = (float) (-mountHeight - type.groundOffset - drop * Math.min(1, actionTime / 0.6f));
         for (int i = 0; i < displays.size(); i++) {
             MobType.Part part = type.parts.get(i);
             Vector3f position = pose.position(part.bone()).mul(unit, new Vector3f()).rotate(body).add(0, lift, 0);

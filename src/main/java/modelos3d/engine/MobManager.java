@@ -46,6 +46,7 @@ public final class MobManager {
     private final Map<String, MobType> types = new LinkedHashMap<>();
     private final Map<UUID, ModelMob> alive = new LinkedHashMap<>();
     private final List<Entity> pending = new ArrayList<>();
+    private final List<Entity> gone = new ArrayList<>();
     private PackBuilder.Pack pack;
 
     public MobManager(JavaPlugin plugin) {
@@ -197,6 +198,13 @@ public final class MobManager {
         }
     }
 
+    /** Anota un mob nuestro que sale del mundo: murió, se borró, cambió de mundo o se descargó su chunk. */
+    void queueRemoval(Entity entity) {
+        if (alive.containsKey(entity.getUniqueId())) {
+            gone.add(entity);
+        }
+    }
+
     private void attach(Entity entity) {
         String id = entity.getPersistentDataContainer().get(MOB_KEY, PersistentDataType.STRING);
         if (id == null || !(entity instanceof Mob base) || alive.containsKey(entity.getUniqueId()) || base.isDead()) {
@@ -239,6 +247,8 @@ public final class MobManager {
     }
 
     public void tick() {
+        gone.forEach(this::detach);
+        gone.clear();
         pending.forEach(e -> {
             if (e.isValid()) {
                 attach(e);
@@ -246,11 +256,7 @@ public final class MobManager {
         });
         pending.clear();
         for (ModelMob mob : new ArrayList<>(alive.values())) {
-            if (mob.base.isInWorld()) {
-                mob.tick();
-            } else {
-                detach(mob.base);
-            }
+            mob.tick();
         }
     }
 
