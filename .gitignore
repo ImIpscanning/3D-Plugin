@@ -1,0 +1,8 @@
+build/
+.gradle/
+__pycache__/
+*.class
+run/
+node_modules/
+.idea/
+tools/preview/node_modules

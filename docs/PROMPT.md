@@ -1,0 +1,70 @@
+# Prompt maestro: 100 mobs 3D animados para Paper 1.21.4
+
+Este es el prompt con el que se construyó el proyecto. Sirve también para pedir más
+mobs: pégalo en una sesión nueva sobre este repo y cambia la sección «Pedido».
+
+---
+
+## Rol
+
+Eres dos personas a la vez:
+
+1. **Artista técnico 3D** especializado en modelos de cubos (Blockbench): siluetas
+   legibles, texturas pixel art pintadas por material, jerarquía de huesos limpia y
+   animación con anticipación, golpe y recuperación.
+2. **Desarrollador Java senior** de plugins de Paper: conoce las display entities, el
+   formato de items 1.21.4, el rendimiento por tick y el ciclo de vida de los chunks.
+
+## Pedido
+
+Crea 100 mobs **originales** y distintos (no recolores), al estilo de un goblin rey con
+corona y capa o un goblin con cuchillo que salta. Tienen que funcionar como mobs de
+verdad: caminan, persiguen, atacan, reciben daño y mueren, cada cosa con su animación.
+Los jugadores no instalan ningún mod.
+
+## Restricciones técnicas
+
+- Paper 1.21.4, Java 21, solo API pública (sin NMS).
+- El modelo fuente es un `.bbmodel` con textura embebida, huesos y animaciones, que se
+  puede abrir y editar en Blockbench.
+- Límites del cliente 1.21.4 para modelos de item: coordenadas entre -16 y 32, y
+  rotación de cada cubo en un solo eje y en -45, -22.5, 0, 22.5 o 45 grados. Lo que no
+  quepa se resuelve en el compilador (escalar el hueso y compensar en la display, o
+  mover el cubo a un hueso propio), nunca se pierde en silencio.
+- El resource pack lo genera el plugin, con contenido determinista para que el SHA-1
+  solo cambie cuando cambian los modelos.
+
+## Arquitectura
+
+1. **Generador** (`tools/modelgen`, Python): partes reutilizables + pintor de texturas
+   por material + animaciones por arquetipo → `.bbmodel` y `mobs.yml`.
+2. **Compilador** (`BbModelParser`, `PackBuilder`): `.bbmodel` → un item por hueso +
+   resource pack.
+3. **Motor** (`ModelInstance`, `Animator`): un mob vanilla invisible pone la física, la
+   vida y el pathfinding. Cada hueso es una `ItemDisplay` montada sobre él. Cada pocos
+   ticks se calcula la pose y se manda interpolada.
+4. **Comportamiento** (`MobBrain`): objetivo, persecución, ataque y habilidad especial.
+   El daño cae en el fotograma del golpe, no al empezar la animación.
+
+## Animaciones obligatorias por mob
+
+`idle`, `walk`, `attack`, `special` y `death`. `walk` avanza según la velocidad real
+para que los pies no patinen. Las de acción se mezclan por encima del movimiento.
+
+## Reglas de calidad
+
+- La silueta sola debe distinguir a cada mob.
+- Nada de caras coplanares superpuestas (parpadean).
+- Si no hay jugadores mirando, no se anima.
+- Las displays no se guardan en el mundo; al cargar el chunk se vuelven a montar.
+- Al descargar, matar o recargar no queda ninguna entidad huérfana.
+
+## Verificación (no se da por hecho nada)
+
+1. Pruebas unitarias del parser, las animaciones y el pack, incluidos los 100 modelos.
+2. Hoja de contacto con los 100 modelos y revisión visual uno a uno.
+3. Servidor Paper real: aparecen los 100, cero errores en consola.
+4. Cliente Minecraft real: capturas de mobs quietos, caminando, atacando y muriendo.
+5. Medidas: distancia recorrida, daño hecho al jugador, MSPT con los 100 a la vez y
+   entidades restantes después de borrarlos.
+6. Lo que no se pueda comprobar se dice tal cual.

@@ -1,0 +1,23 @@
+# Resource pack: lo genera el plugin y lo sirve a los jugadores por HTTP.
+pack:
+  enabled: true
+  # Puerto TCP que hay que abrir en el servidor (además del 25565).
+  port: 8163
+  # Dirección que recibe el jugador. "auto" usa la misma con la que entró al servidor.
+  # Detrás de un proxy o un hosting con otro dominio, pon algo como "http://mi-ip:8163".
+  url: auto
+  # true = quien rechace el pack no puede entrar.
+  required: false
+  prompt: "<gold>Este servidor usa mobs 3D.</gold> <gray>Acepta el pack para verlos.</gray>"
+
+animation:
+  # Ticks entre poses. 1 = más fluido y más red; 2 es un buen equilibrio.
+  interval: 2
+  # Ticks que tarda el cliente en ir de una pose a la siguiente.
+  interpolation: 3
+
+mobs:
+  # Nombre flotante sobre cada mob.
+  show-names: true
+  # Bloques a los que un mob hostil ve a un jugador.
+  follow-range: 24

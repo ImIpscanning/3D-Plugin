@@ -1,0 +1,15 @@
+name: Modelos3D
+version: '${version}'
+main: modelos3d.Modelos3D
+api-version: '1.21.4'
+description: 100 mobs con modelos 3D animados, sin mods en el cliente.
+commands:
+  modelo3d:
+    description: Aparece y administra los mobs 3D.
+    usage: /m3d <spawn|galeria|anim|lista|borrar|pack|recargar>
+    permission: modelos3d.admin
+    aliases: [m3d]
+permissions:
+  modelos3d.admin:
+    description: Usar /modelo3d.
+    default: op
