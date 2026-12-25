@@ -1,4 +1,4 @@
-"""Los 100 mobs. Cada función construye un modelo; el decorador guarda nombre, escala y estadísticas."""
+"""Los mobs 1 a 100. Cada función construye un modelo; el decorador guarda nombre, escala y estadísticas."""
 from core import Mat, Model
 from parts import *
 from creatures import blob, bug, flyer, orbiters, quadruped, serpent

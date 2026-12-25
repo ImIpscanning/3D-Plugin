@@ -35,6 +35,7 @@ import org.bukkit.util.Vector;
 final class ModelMob {
 
     private static final int MAX_MINIONS = 4;
+    private static final double CHARGE_SPEED = 0.62;
 
     final MobType type;
     final Mob base;
@@ -246,13 +247,18 @@ final class ModelMob {
             case MELEE, HEAVY, POISON -> distance <= reach();
             case PROJECTILE -> distance > 1 && distance < 16;
             case LEAP -> distance > 2.5 && distance < 9;
-            case CHARGE -> distance > 3.5 && distance < 12;
+            case CHARGE -> distance > 3 && distance < reach() + CHARGE_SPEED * chargeTicks() * 0.85;
             case SLAM -> distance <= reach() + 1.2;
             case SPIN -> distance <= reach() + 0.6;
             case ROAR -> distance < 7;
             case BREATH -> distance < 7;
             case SUMMON -> distance < 18 && type.summon != null && livingMinions() < MAX_MINIONS;
         };
+    }
+
+    /** La carrera va desde el primer tercio de la animación hasta el golpe. */
+    private int chargeTicks() {
+        return type.special.hitTick() - type.special.hitTick() / 3 + 1;
     }
 
     private double reach() {
@@ -374,11 +380,17 @@ final class ModelMob {
             chargeHit = true;
             hurt(target, type.damage * 1.5);
             target.setVelocity(to.setY(0).normalize().multiply(1.1).setY(0.45));
-            playAt(Sound.ENTITY_PLAYER_ATTACK_KNOCKBACK, 0.7f);
+            if (type.fuse) { // embestida con dinamita: revienta sin romper bloques
+                area(3.5, type.damage, 0.6);
+                base.getWorld().spawnParticle(Particle.EXPLOSION_EMITTER, base.getLocation().add(0, 1, 0), 1);
+                playAt(Sound.ENTITY_GENERIC_EXPLODE, 1);
+            } else {
+                playAt(Sound.ENTITY_PLAYER_ATTACK_KNOCKBACK, 0.7f);
+            }
             return;
         }
         double y = base.getVelocity().getY();
-        base.setVelocity(to.setY(0).normalize().multiply(0.62).setY(type.flying ? 0 : y));
+        base.setVelocity(to.setY(0).normalize().multiply(CHARGE_SPEED).setY(type.flying ? 0 : y));
         base.getWorld().spawnParticle(Particle.CLOUD, base.getLocation(), 2, 0.3, 0.05, 0.3, 0.01);
     }
 

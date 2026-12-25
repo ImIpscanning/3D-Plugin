@@ -108,6 +108,13 @@ public final class MobManager {
         return types.keySet();
     }
 
+    /** Los ids de cada familia, en el orden de mobs.yml. */
+    public Map<String, List<String>> families() {
+        Map<String, List<String>> out = new LinkedHashMap<>();
+        types.values().forEach(t -> out.computeIfAbsent(t.faction, k -> new ArrayList<>()).add(t.id));
+        return out;
+    }
+
     // ------------------------------------------------------------------ ajustes
 
     int interval() {

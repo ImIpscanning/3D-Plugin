@@ -1,6 +1,7 @@
 package modelos3d;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
 import java.util.stream.Stream;
@@ -22,7 +23,6 @@ final class MobCommand implements TabExecutor {
     private static final List<String> SUBCOMMANDS = List.of("spawn", "galeria", "anim", "lista", "borrar", "pack", "recargar");
     private static final List<String> ANIMATIONS = List.of("idle", "walk", "attack", "special", "death");
     private static final int MAX_AT_ONCE = 50;
-    private static final int GALLERY_COLUMNS = 10;
     private static final double GALLERY_SPACING = 5;
 
     private final Modelos3D plugin;
@@ -40,7 +40,7 @@ final class MobCommand implements TabExecutor {
             case "spawn" -> spawn(sender, args);
             case "galeria" -> gallery(sender, args);
             case "anim" -> animate(sender, args);
-            case "lista" -> list(sender);
+            case "lista" -> list(sender, args);
             case "borrar" -> clear(sender, args);
             case "pack" -> {
                 Player p = player(sender, args, 1);
@@ -61,7 +61,7 @@ final class MobCommand implements TabExecutor {
 
     private void spawn(CommandSender sender, String[] args) {
         if (args.length < 2) {
-            reply(sender, "Uso: /m3d spawn <mob|todos> [cantidad] [jugador]");
+            reply(sender, "Uso: /m3d spawn <mob|familia|todos> [cantidad] [jugador]");
             return;
         }
         Player p = player(sender, args, 3);
@@ -73,18 +73,13 @@ final class MobCommand implements TabExecutor {
             reply(sender, "La cantidad va de 1 a " + MAX_AT_ONCE + ".");
             return;
         }
-        if (args[1].equalsIgnoreCase("todos")) {
-            int i = 0;
-            for (String id : mobs.ids()) {
-                double angle = Math.PI * 2 * i / mobs.ids().size();
-                double radius = 16 + i % 3 * 5;
-                mobs.spawn(id, ground(p.getLocation().add(Math.cos(angle) * radius, 0, Math.sin(angle) * radius)), null);
-                i++;
-            }
-            reply(sender, i + " mobs a tu alrededor. ¡Suerte!");
+        String id = args[1].toLowerCase(Locale.ROOT);
+        Collection<String> group = id.equals("todos") ? mobs.ids() : mobs.families().get(id);
+        if (group != null) {
+            surround(p.getLocation(), group);
+            reply(sender, group.size() + " mobs a tu alrededor. ¡Suerte!");
             return;
         }
-        String id = args[1].toLowerCase(Locale.ROOT);
         if (!mobs.ids().contains(id)) {
             reply(sender, "No existe el mob «" + id + "». Mira /m3d lista.");
             return;
@@ -100,27 +95,45 @@ final class MobCommand implements TabExecutor {
         reply(sender, "Aparece " + id + (amount > 1 ? " x" + amount : "") + ".");
     }
 
-    /** Todos los mobs en fila, quietos y repitiendo una animación. */
+    /** Anillos alrededor del jugador, con sitio de sobra para cada mob. */
+    private void surround(Location center, Collection<String> ids) {
+        List<String> left = new ArrayList<>(ids);
+        for (double radius = 12; !left.isEmpty(); radius += 5) {
+            List<String> ring = left.subList(0, Math.min(left.size(), (int) (Math.PI * 2 * radius / 4)));
+            for (int i = 0; i < ring.size(); i++) {
+                double angle = Math.PI * 2 * i / ring.size();
+                mobs.spawn(ring.get(i), ground(center.clone().add(Math.cos(angle) * radius, 0, Math.sin(angle) * radius)), null);
+            }
+            ring.clear();
+        }
+    }
+
+    /** Todos los mobs, o los de una familia, en filas, quietos y repitiendo una animación. */
     private void gallery(CommandSender sender, String[] args) {
         String animation = args.length > 1 ? args[1].toLowerCase(Locale.ROOT) : "auto";
         if (!animation.equals("auto") && !ANIMATIONS.contains(animation)) {
             reply(sender, "Animaciones: auto, " + String.join(", ", ANIMATIONS));
             return;
         }
-        Player p = player(sender, args, 2);
+        List<String> family = args.length > 2 ? mobs.families().get(args[2].toLowerCase(Locale.ROOT)) : null;
+        Player p = player(sender, args, family == null ? 2 : 3);
         if (p == null) {
             return;
         }
+        Collection<String> ids = family == null ? mobs.ids() : family;
+        int columns = family == null ? 20 : 5;
+        double far = 0;
         int i = 0;
-        for (String id : mobs.ids()) {
-            Location at = p.getLocation().add((i % GALLERY_COLUMNS - (GALLERY_COLUMNS - 1) / 2.0) * GALLERY_SPACING, 0,
-                    8 + i / GALLERY_COLUMNS * GALLERY_SPACING * 1.4);
+        for (String id : ids) {
+            Location at = p.getLocation().add((i % columns - (columns - 1) / 2.0) * GALLERY_SPACING, 0,
+                    8 + i / columns * GALLERY_SPACING * 1.4);
+            far = Math.max(far, at.distance(p.getLocation()));
             at.setYaw(180);
             at.setPitch(0);
             mobs.spawn(id, at, animation);
             i++;
         }
-        reply(sender, "Galería lista hacia el sur. Se quita con /m3d borrar 100.");
+        reply(sender, "Galería lista hacia el sur. Se quita desde aquí con /m3d borrar " + ((int) far + 5) + ".");
     }
 
     private void animate(CommandSender sender, String[] args) {
@@ -134,13 +147,26 @@ final class MobCommand implements TabExecutor {
         }
     }
 
-    private void list(CommandSender sender) {
-        Component line = Component.text(mobs.ids().size() + " mobs: ", NamedTextColor.GOLD);
-        for (String id : mobs.ids()) {
-            line = line.append(Component.text(id, NamedTextColor.GREEN).clickEvent(ClickEvent.suggestCommand("/m3d spawn " + id))
-                    .hoverEvent(HoverEvent.showText(Component.text("Clic para aparecerlo")))).append(Component.text("  "));
+    /** Sin familia enseña las familias; con ella, sus mobs. */
+    private void list(CommandSender sender, String[] args) {
+        String name = args.length > 1 ? args[1].toLowerCase(Locale.ROOT) : null;
+        if (name == null) {
+            sender.sendMessage(links(mobs.ids().size() + " mobs en " + mobs.families().size() + " familias: ",
+                    mobs.families().keySet(), "/m3d lista ", "Clic para ver sus mobs"));
+        } else if (mobs.families().containsKey(name)) {
+            sender.sendMessage(links(name + ": ", mobs.families().get(name), "/m3d spawn ", "Clic para aparecerlo"));
+        } else {
+            reply(sender, "No existe la familia «" + name + "». Mira /m3d lista.");
         }
-        sender.sendMessage(line);
+    }
+
+    private static Component links(String title, Collection<String> names, String command, String hint) {
+        Component line = Component.text(title, NamedTextColor.GOLD);
+        for (String n : names) {
+            line = line.append(Component.text(n, NamedTextColor.GREEN).clickEvent(ClickEvent.suggestCommand(command + n))
+                    .hoverEvent(HoverEvent.showText(Component.text(hint)))).append(Component.text("  "));
+        }
+        return line;
     }
 
     private void clear(CommandSender sender, String[] args) {
@@ -200,6 +226,7 @@ final class MobCommand implements TabExecutor {
             switch (args[0].toLowerCase(Locale.ROOT)) {
                 case "spawn" -> {
                     options.add("todos");
+                    options.addAll(mobs.families().keySet());
                     options.addAll(mobs.ids());
                 }
                 case "galeria" -> {
@@ -207,10 +234,13 @@ final class MobCommand implements TabExecutor {
                     options.addAll(ANIMATIONS);
                 }
                 case "anim" -> options.addAll(ANIMATIONS);
+                case "lista" -> options.addAll(mobs.families().keySet());
                 case "borrar" -> options.addAll(List.of("20", "100", "todos"));
                 case "pack" -> Bukkit.getOnlinePlayers().forEach(p -> options.add(p.getName()));
                 default -> { }
             }
+        } else if (args.length == 3 && args[0].equalsIgnoreCase("galeria")) {
+            options.addAll(mobs.families().keySet());
         }
         String prefix = args[args.length - 1].toLowerCase(Locale.ROOT);
         return Stream.of(options).flatMap(List::stream).filter(o -> o.toLowerCase(Locale.ROOT).startsWith(prefix)).toList();

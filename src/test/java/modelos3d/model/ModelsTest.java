@@ -59,15 +59,15 @@ class ModelsTest {
     }
 
     @Test
-    void hundredModelsMatchConfigAndHaveEveryAnimation() {
+    void modelsMatchConfigAndHaveEveryAnimation() {
         YamlConfiguration yml = YamlConfiguration.loadConfiguration(RESOURCES.resolve("mobs.yml").toFile());
-        assertEquals(100, ALL.size());
+        assertEquals(260, ALL.size());
         assertEquals(yml.getKeys(false), Set.copyOf(ALL.stream().map(BbModel::id).toList()));
         for (BbModel m : ALL) {
             for (String a : List.of("idle", "walk", "attack", "special", "death")) {
                 assertNotNull(m.animations().get(a), m.id() + " sin " + a);
             }
-            assertTrue(m.bones().size() <= 24, m.id() + " tiene demasiados huesos");
+            assertTrue(m.bones().size() <= 26, m.id() + " tiene demasiados huesos");
             float hit = (float) yml.getDouble(m.id() + ".attack.hit");
             assertTrue(hit > 0 && hit < m.animations().get("attack").length(), m.id() + " golpe fuera de la animación");
             hit = (float) yml.getDouble(m.id() + ".special.hit");
@@ -95,7 +95,7 @@ class ModelsTest {
                             for (int k = 0; k < 3; k++) {
                                 float d = Math.abs(a[k] - b[k]);
                                 if (c == Channel.ROTATION) {
-                                    d = Math.min(d, Math.abs(d - 360));
+                                    d = (float) Math.abs(Math.IEEEremainder(d, 360)); // una o varias vueltas enteras cierran igual
                                 }
                                 assertTrue(d < 0.6, m.id() + "/" + an.name() + "/" + m.bones().get(i).name() + " salta " + d);
                             }

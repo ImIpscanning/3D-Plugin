@@ -25,13 +25,14 @@ async function build(doc) {
   const img = await createImageBitmap(await (await fetch(doc.textures[0].source)).blob());
   const tex = new THREE.CanvasTexture((() => { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; c.getContext('2d').drawImage(img, 0, 0); return c; })());
   tex.magFilter = tex.minFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.colorSpace = THREE.SRGBColorSpace;
-  const lit = new THREE.MeshLambertMaterial({ map: tex, transparent: true, alphaTest: 0.05 }), glow = new THREE.MeshBasicMaterial({ map: tex });
+  const lit = new THREE.MeshLambertMaterial({ map: tex, transparent: true, alphaTest: 0.05 }), glass = new THREE.MeshLambertMaterial({ map: tex, transparent: true, alphaTest: 0.05, depthWrite: false }), pen = tex.image.getContext('2d'), glow = new THREE.MeshBasicMaterial({ map: tex });
   const W = doc.resolution.width, H = doc.resolution.height, els = Object.fromEntries(doc.elements.map(e => [e.uuid, e])), bones = {};
   const order = ['east', 'west', 'up', 'down', 'south', 'north'];
   function cube(e, origin) {
     const s = [0, 1, 2].map(i => e.to[i] - e.from[i] + 2 * (e.inflate || 0)), g = new THREE.BoxGeometry(...s), uv = g.attributes.uv;
     order.forEach((f, i) => { const [u1, v1, u2, v2] = e.faces[f].uv; [[u1, v1], [u2, v1], [u1, v2], [u2, v2]].forEach(([u, v], k) => uv.setXY(i * 4 + k, u / W, 1 - v / H)); });
-    const m = new THREE.Mesh(g, e.light_emission ? glow : lit), o = new THREE.Group();
+    const [u1, v1, u2, v2] = e.faces.north.uv, clear = pen.getImageData((u1 + u2) / 2 * img.width / W, (v1 + v2) / 2 * img.height / H, 1, 1).data[3] < 250;
+    const m = new THREE.Mesh(g, clear ? glass : e.light_emission ? glow : lit), o = new THREE.Group(); if (clear) m.renderOrder = 1;
     o.position.set(...e.origin.map((v, i) => v - origin[i])); o.rotation.set(...e.rotation.map(v => v * rad), 'ZYX');
     m.position.set(...[0, 1, 2].map(i => (e.from[i] + e.to[i]) / 2 - e.origin[i])); o.add(m); return o;
   }

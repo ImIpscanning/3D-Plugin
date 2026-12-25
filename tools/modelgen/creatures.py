@@ -64,8 +64,9 @@ def quadruped(m, fur, body=(11, 11, 22), leg=10, lw=4, neck=(5, 4), head=(9, 8, 
         if nose:
             m.box("head", -sw * 0.3, hy + hh * 0.22 + sh - 1.3, fz2 - sd - 0.5, sw * 0.6, 1.6, 1, nose)
     m.bone("jaw", "head", (0, hy + hh * 0.22, hz))
-    m.box("jaw", -sw * 0.44, hy + hh * 0.22 - max(1.6, sh * 0.42), fz2 - sd + 0.7, sw * 0.88, max(1.6, sh * 0.42), sd + hd * 0.7, tone(sm, -0.12))
-    n = 5 if crocjaw else 2
+    if sw:
+        m.box("jaw", -sw * 0.44, hy + hh * 0.22 - max(1.6, sh * 0.42), fz2 - sd + 0.7, sw * 0.88, max(1.6, sh * 0.42), sd + hd * 0.7, tone(sm, -0.12))
+    n = 5 if crocjaw else 2 if sw else 0
     for sx in (1, -1):
         for i in range(n):
             z = fz2 - sd + 0.6 + i * (sd * 0.8 / n if n > 2 else 1.8)

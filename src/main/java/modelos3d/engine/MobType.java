@@ -45,6 +45,7 @@ public final class MobType {
 
     final String id;
     final String name;
+    final String faction;
     final BbModel model;
     final float scale;
     final double health;
@@ -75,6 +76,7 @@ public final class MobType {
         this.id = id;
         this.model = model;
         name = c.getString("name", id);
+        faction = c.getString("faction", "otros");
         scale = (float) positive(c, "scale", 1);
         health = positive(c, "health", 20);
         damage = c.getDouble("damage", 3);

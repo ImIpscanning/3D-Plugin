@@ -10,15 +10,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "../../src/main/resources")
 sys.path.insert(0, HERE)
 from roster import MOBS  # noqa: E402
+import roster2  # noqa: E402,F401
+import roster3  # noqa: E402,F401
 
 EFFECT = dict(throw="projectile", shoot="projectile", cast="projectile", spit="projectile", leap="leap", dive="leap",
               slam="slam", smash="slam", stomp="slam", spin="spin", charge="charge", roar="roar", screech="roar",
-              breath="breath", summon="summon", bite="heavy", sting="poison")
+              breath="breath", summon="summon", bite="heavy", sting="poison", ram="charge", slap="heavy")
 
 
 SOUND = dict(goblins="entity.piglin", orcos="entity.piglin_brute", no_muertos="entity.skeleton", calabazas="entity.witch",
              navidad="entity.pillager", bestias="entity.polar_bear", insectos="entity.spider", elementales="entity.iron_golem",
-             pantano="entity.drowned", mitos="entity.ravager")
+             pantano="entity.drowned", mitos="entity.ravager", oceano="entity.drowned", desierto="entity.husk",
+             vikingos="entity.vindicator", infierno="entity.blaze", hadas="entity.allay", dinosaurios="entity.ravager", robots="entity.iron_golem",
+             oriente="entity.pillager", reino="entity.vindicator", espacio="entity.shulker", granja="entity.ravager", circo="entity.witch",
+             comida="entity.slime", selva="entity.ravager", vacio="entity.enderman", juguetes="entity.vex")
 SOUNDS = dict(momia="entity.husk", zombi_granjero="entity.zombie", zombi_minero="entity.zombie", fantasma="entity.vex", nigromante="entity.evoker",
               caballero_muerte="entity.wither_skeleton", hombre_lobo="entity.wolf", parca="entity.wither_skeleton", murcielago_vampiro="entity.bat",
               calabaza_saltarina="entity.slime", gato_negro="entity.cat", rey_calabaza="entity.ravager", espantapajaros="entity.husk", hombre_calabaza="entity.vindicator",
@@ -27,7 +32,24 @@ SOUNDS = dict(momia="entity.husk", zombi_granjero="entity.zombie", zombi_minero=
               tigre_sable="entity.ocelot", avispa_asesina="entity.bee", elemental_fuego="entity.blaze", elemental_agua="entity.drowned", elemental_trueno="entity.breeze",
               slime_acido="entity.slime", slime_magma="entity.magma_cube", rey_slime="entity.slime", hongo_rojo="entity.slime", mimico="entity.shulker",
               capitan_pirata="entity.vindicator", hombre_sapo="entity.frog", grifo="entity.phantom", fenix="entity.phantom", dragon_rojo="entity.phantom", dragon_hielo="entity.phantom",
-              ojo_flotante="entity.guardian", centauro="entity.horse", gorgona="entity.elder_guardian", ent_ancestral="entity.warden")
+              ojo_flotante="entity.guardian", centauro="entity.horse", gorgona="entity.elder_guardian", ent_ancestral="entity.warden",
+              tiburon_aereo="entity.dolphin", pez_linterna="entity.guardian", pulpo_pirata="entity.squid", medusa_electrica="entity.squid", grumete_esqueleto="entity.skeleton",
+              canon_viviente="entity.iron_golem", mantarraya="entity.dolphin", caballito_mar="entity.dolphin", kraken="entity.elder_guardian",
+              camello_guerra="entity.camel", bandido_dunas="entity.pillager", genio_lampara="entity.evoker", gusano_arena="entity.ravager", esfinge="entity.ravager",
+              mamut="entity.ravager", morsa_colmillos="entity.polar_bear", ulfhednar="entity.wolf", draugr="entity.drowned", drakkar_maldito="entity.iron_golem",
+              serpiente_mundo="entity.elder_guardian", cerbero="entity.wolf", corcel_pesadilla="entity.skeleton_horse", jaula_almas="entity.vex", demonio_gloton="entity.hoglin",
+              unicornio="entity.horse", ciervo_espiritu="entity.goat", buho_sabio="entity.parrot", caracol_gigante="entity.slime", tocon_viviente="entity.creaking",
+              pterodactilo="entity.phantom", dron_vigilante="entity.bee", arana_mecanica="entity.spider", perro_robot="entity.wolf",
+              kitsune="entity.fox", dragon_oriental="entity.ender_dragon", panda_monje="entity.panda", kappa="entity.turtle", farolillo="entity.vex",
+              jinete_real="entity.horse", catapulta="entity.iron_golem", armadura_hechizada="entity.iron_golem", astronauta_zombi="entity.zombie",
+              cazador_xeno="entity.ravager", tripode_marciano="entity.iron_golem", rover_lunar="entity.iron_golem", devorador_estelar="entity.elder_guardian", planta_alien="entity.slime",
+              gallo_pelea="entity.chicken", vaca_loca="entity.cow", cerdo_mosquetero="entity.pig", oveja_explosiva="entity.sheep", ganso_furioso="entity.chicken",
+              cabra_montesa="entity.goat", granjero_furioso="entity.vindicator", conejo_asesino="entity.rabbit", tractor_poseido="entity.iron_golem", pavo_rey="entity.chicken",
+              elefante_circo="entity.ravager", leon_aros="entity.ravager", forzudo="entity.vindicator", mono_platillos="entity.fox",
+              guerrero_mascara="entity.vindicator", mono_ladron="entity.fox", guacamayo="entity.parrot", pirana_voladora="entity.dolphin", rana_venenosa="entity.frog",
+              camaleon="entity.turtle", hipopotamo="entity.hoglin", totem_viviente="entity.creaking", sabueso_vacio="entity.wolf", libro_maldito="entity.vex",
+              horror_reptante="entity.guardian", heraldo_vacio="entity.wither", soldado_plomo="entity.pillager", robot_cuerda="entity.iron_golem", tren_juguete="entity.iron_golem",
+              dino_goma="entity.turtle", caballito_balancin="entity.horse", monstruo_bloques="entity.iron_golem", patito_goma="entity.chicken", oso_peluche="entity.polar_bear")
 
 
 def hitbox(m):
@@ -35,9 +57,11 @@ def hitbox(m):
     top, half = 0, 0
     for b in m.bones.values():
         for c in b["cubes"]:
-            top = max(top, c["t"][1])
+            if b["name"] not in ("orbit", "aro", "cruceta"):  # adornos que flotan alrededor
+                top = max(top, c["t"][1])
             if b["name"] in ("body", "torso", "hips"):
                 half = max(half, abs(c["f"][0]), abs(c["t"][0]))
+    half = half or m.A["torso"][0] / 2
     low = m.A.get("lower")
     if low == "serpent":
         top = 22
@@ -60,7 +84,7 @@ def build(i):
     st = m.export(os.path.join(OUT, "models", m.id + ".bbmodel"))
     ex, x = spec["extra"], []
     a, s = m.info["attack"], m.info["special"]
-    ranged = a["kind"] in ("shoot", "cast")
+    ranged = a["kind"] in ("shoot", "cast", "throw")
     eff = EFFECT[s["kind"]]
     y = [f"{m.id}:", f"  name: \"{spec['name']}\"", f"  faction: {spec['faction']}", f"  scale: {m.scale}",
          f"  health: {spec['hp']}", f"  damage: {spec['dmg']}", f"  speed: {spec['speed']}",
@@ -74,7 +98,7 @@ def build(i):
     if spec["boss"]:
         y.append("  boss: true")
     for k in ("projectile", "particle", "summon", "fuse"):
-        if k in ex:
+        if k in ex and (k != "projectile" or ranged or eff == "projectile"):
             y.append(f"  {k}: {str(ex[k]).lower() if isinstance(ex[k], bool) else ex[k]}")
     if (ranged or eff == "projectile") and "projectile" not in ex:
         y.append("  projectile: " + dict(orcos="COBBLESTONE", goblins="COBBLESTONE").get(spec["faction"], "SNOWBALL"))

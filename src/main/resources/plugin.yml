@@ -2,7 +2,7 @@ name: Modelos3D
 version: '${version}'
 main: modelos3d.Modelos3D
 api-version: '1.21.4'
-description: 100 mobs con modelos 3D animados, sin mods en el cliente.
+description: 260 mobs con modelos 3D animados, sin mods en el cliente.
 commands:
   modelo3d:
     description: Aparece y administra los mobs 3D.
