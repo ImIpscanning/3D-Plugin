@@ -71,7 +71,7 @@ def hitbox(m):
     if low == "fly":
         top = m.A["torso"][1] + 5  # solo el cuerpo: las patas y las alas quedan fuera
         half = max(half, m.A["torso"][0] / 2 + 3)
-    return round(min(2.6, max(0.5, half * 2 * m.scale / 16)), 2), round(max(0.6, top * 0.94 * m.scale / 16), 2)
+    return round(min(2.6 * max(1, m.scale / 1.9), max(0.5, half * 2 * m.scale / 16)), 2), round(max(0.6, top * 0.94 * m.scale / 16), 2)
 
 
 def build(i):
@@ -83,9 +83,9 @@ def build(i):
         for c in b["cubes"]:
             assert not c["rot"] or abs(c["rot"][1]) in (22.5, 45), (m.id, b["name"], c["rot"])
             assert all(t > f for f, t in zip(c["f"], c["t"])), (m.id, b["name"], c["f"], c["t"])
-    hb = hitbox(m)
+    ex = spec["extra"]
+    hb = ex.get("hitbox") or hitbox(m)
     st = m.export(os.path.join(OUT, "models", m.id + ".bbmodel"))
-    ex, x = spec["extra"], []
     a, s = m.info["attack"], m.info["special"]
     ranged = a["kind"] in ("shoot", "cast", "throw")
     eff = ex.get("effect") or EFFECT[s["kind"]]
@@ -99,7 +99,7 @@ def build(i):
     y.append(f"  sound: {SOUNDS.get(m.id, SOUND[spec['faction']])}")
     if m.A.get("lower") == "fly":
         y.append("  flying: true")
-        y.append(f"  ground-offset: {round(m.A['leg'] * m.scale / 16, 2)}")
+        y.append(f"  ground-offset: {ex.get('ground') or round(m.A['leg'] * m.scale / 16, 2)}")
     if spec["boss"]:
         y.append("  boss: true")
     for k in ("projectile", "particle", "summon", "fuse", "levitate"):

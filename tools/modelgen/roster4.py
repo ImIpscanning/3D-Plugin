@@ -37,7 +37,7 @@ def elytra(m, mat, trim, ln=22):
         m.cbox(b, sx * 5.6, y - .4, z + 1.6, 11.6, 2.4, 2, trim)
 
 
-@mob("centinela_end", "Centinela del End", "end", 1.0, 80, 10, .29, particle="PORTAL")
+@mob("centinela_end", "Centinela del End", "end", 1.75, 80, 10, .29, particle="PORTAL")
 def _(m):
     man(m, VOID, "stab", "charge", face=False, leg=17, lw=4.6, torso=(14, 15, 8), head=(9.4, 10, 9), arm=18, aw=4.6, chest=PLATE, sleeve=VOID, pants=VOID, shin=PLATE, boots=OBS, gloves=OBS, pads=PLATE, bracer=PLATE, belt=OBS, buckle=MAG, skirt=cloth("#4a2f78", "#e65cff"))
     head_box(m, VOID)
@@ -63,7 +63,7 @@ def _(m):
     done(m)
 
 
-@mob("acechador_end", "Acechador Cuadrumano", "end", 1.05, 64, 10, .34, particle="REVERSE_PORTAL", effect="blink")
+@mob("acechador_end", "Acechador Cuadrumano", "end", 1.75, 64, 10, .34, particle="REVERSE_PORTAL", effect="blink")
 def _(m):
     s = Mat("skin", "#2c2247")
     man(m, s, "claw", "leap", face=False, leg=24, lw=3.4, torso=(11, 17, 6.5), head=(9, 9, 9), arm=25, aw=3, claws=True, hunch=8, head_fwd=2, belt=None)
@@ -115,7 +115,7 @@ def _(m):
     m.anims["special"].keys("hips", "scale", (0, (1, 1, 1)), (T * .3, (1.05, .9, 1.05)), (T * .48, (.06, 1.1, .06)), (T * .56, (.06, 1.1, .06)), (T * .7, (1, 1, 1)), (T, (1, 1, 1)))
 
 
-@mob("golem_purpur", "Gólem de Purpur", "end", 1.25, 170, 14, .22, projectile="PURPUR_BLOCK", particle="END_ROD")
+@mob("golem_purpur", "Gólem de Purpur", "end", 2.3, 170, 14, .22, projectile="PURPUR_BLOCK", particle="END_ROD")
 def _(m):
     p, q = PURPUR, tone(PURPUR, .16)
     humanoid(m, p, leg=11, lw=7.4, torso=(22, 17, 13), head=(10, 9, 10), arm=20, aw=8, hunch=10, head_fwd=3, belt=None, sleeve=p, pants=p, shin=PLATE, boots=OBS, gloves=PLATE)
@@ -148,7 +148,7 @@ def _(m):
     done(m, heavy=True)
 
 
-@mob("bestia_chorus", "Bestia de Chorus", "end", 1.15, 120, 12, .27, projectile="CHORUS_FRUIT", particle="WITCH")
+@mob("bestia_chorus", "Bestia de Chorus", "end", 2.1, 120, 12, .27, projectile="CHORUS_FRUIT", particle="WITCH")
 def _(m):
     f = Mat("skin", "#5b3d72")
     quadruped(m, f, (16, 14, 26), 11, 6, (6, 2), (12, 10, 11), (9, 6, 7), tail="thin", attack="gore", special="stomp", fat=2, under=Mat("skin", "#c9a6d6"), feet=OBS, snout_mat=tone(f, .18), swing=26)
@@ -177,7 +177,7 @@ def _(m):
     m.cbox("tail2", 0, 19, 28, 5, 5, 5, BLOOM)
 
 
-@mob("polilla_end", "Polilla del Vacío", "end", 1.0, 34, 7, .36, particle="REVERSE_PORTAL")
+@mob("polilla_end", "Polilla del Vacío", "end", 1.9, 34, 7, .36, particle="REVERSE_PORTAL")
 def _(m):
     f = Mat("fur", "#3a2b5c", "#5d4590")
     flyer(m, f, (8, 8, 10), (8, 7.4, 7), "insect", 20, 16, Mat("slime", "#7a4fc9", alpha=235), PLATE, (0, 0, 0), 1, True, "abdomen", up=18, attack="bite", special="breath", stripes=PLATE, under=PLATE, flap=1.3)
@@ -202,7 +202,7 @@ def _(m):
     m.cbox("tail2", 0, 18.6, 11.4, 3, 3, 3, MAG)
 
 
-@mob("caparazon_andante", "Caparazón Andante", "end", 1.0, 70, 7, .24, projectile="SHULKER_SHELL", particle="END_ROD", levitate=True)
+@mob("caparazon_andante", "Caparazón Andante", "end", 1.9, 70, 7, .24, projectile="SHULKER_SHELL", particle="END_ROD", levitate=True)
 def _(m):
     def top(m, b, y):
         m.bones[b]["cubes"] = []
@@ -237,7 +237,7 @@ def _(m):
         m.anims[an].keys("tapa", "rotation", (0, (0, 0, 0)), (T * k * .5, (-6, 0, 0)), (T * k, (62, 0, 0)), (T * .82, (50, 0, 0)), (T, (0, 0, 0)))
 
 
-@mob("ojo_portal", "Ojo del Portal", "end", 1.1, 72, 9, .28, projectile="ENDER_EYE", particle="PORTAL")
+@mob("ojo_portal", "Ojo del Portal", "end", 2.0, 72, 9, .28, projectile="ENDER_EYE", particle="PORTAL")
 def _(m):
     up = 14
     m.bone("body", None, (0, up + 13, 0))
@@ -278,7 +278,7 @@ def _(m):
         m.anims[an].keys("head", "scale", (0, (1, 1, 1)), (T * .35, (.86, .86, .86)), (T * .52, (1.2, 1.2, 1.2)), (T, (1, 1, 1)))
 
 
-@mob("caballero_elytra", "Caballero de Élitros", "end", .98, 76, 10, .33, particle="END_ROD")
+@mob("caballero_elytra", "Caballero de Élitros", "end", 1.75, 76, 10, .33, particle="END_ROD")
 def _(m):
     a, k = Mat("metal", "#7a6bb0"), Mat("metal", "#3a3358")
     man(m, VOID, "slash", "leap", face=False, leg=15, lw=4.8, torso=(13.5, 14, 8), head=(9.4, 9.6, 9), arm=16, aw=4.6, chest=a, sleeve=k, pants=k, shin=a, boots=k, gloves=k, pads=PLATE, bracer=a, belt=PLATE, buckle=CRYSTAL, skirt=cloth("#c9b8e8", "#e65cff"))
@@ -308,7 +308,7 @@ def _(m):
         m.anims["attack"].keys("wing_" + s, "rotation", (0, (0, 0, 0)), (T * .5, (-14, 0, sx * 26)), (T, (0, 0, 0)))
 
 
-@mob("astrologo_end", "Astrólogo del End", "end", .98, 66, 9, .26, projectile="ENDER_PEARL", particle="ENCHANT", summon="polilla_end", levitate=True)
+@mob("astrologo_end", "Astrólogo del End", "end", 1.7, 66, 9, .26, projectile="ENDER_PEARL", particle="ENCHANT", summon="polilla_end", levitate=True)
 def _(m):
     man(m, VOID, "cast", "summon", face=False, leg=15, torso=(12.5, 15, 8), head=(9.4, 10, 9), arm=17, aw=4.6, chest=ROBE, sleeve=ROBE, pants=ROBE, skirt=ROBE, boots=OBS, belt=GOLD, buckle=MAG, hunch=5)
     head_box(m, VOID)
@@ -342,7 +342,7 @@ def _(m):
     orbiters(m, planet, 5, 19, 27, "hips")
 
 
-@mob("dragon_end", "Emperador Dragón del End", "end", 1.9, 600, 16, .33, boss=True, summon="centinela_end", particle="REVERSE_PORTAL", second="summon", projectile="DRAGON_BREATH")
+@mob("dragon_end", "Emperador Dragón del End", "end", 3.6, 600, 16, .33, boss=True, summon="centinela_end", particle="REVERSE_PORTAL", second="summon", projectile="DRAGON_BREATH", hitbox=(4.4, 4.8), ground=2.0)
 def _(m):
     s, membrane = Mat("scale", "#2b2145", "#4a3a78"), Mat("leather", "#8a3fc0")
     up = 17
@@ -412,3 +412,9 @@ def _(m):
         m.cbox(b, x, y - 3, z, 2.2, 3, 2.2, MAG)
     orbiters(m, crystal, 6, 27, up + 24, "body")
     m.anims["death"].keys("orbit", "scale", (0, (1, 1, 1)), (.3, (1.3, 1.3, 1.3)), (.6, (.04, .04, .04)), (.9, (.04, .04, .04)))
+    # El centro del cuerpo queda atrás: así la cabeza llega al jugador sin pasarle por encima.
+    for b in m.bones.values():
+        b["pivot"] = (b["pivot"][0], b["pivot"][1], b["pivot"][2] + 10)
+        for c in b["cubes"]:
+            for k in ("f", "t", "org"):
+                c[k] = (c[k][0], c[k][1], c[k][2] + 10)

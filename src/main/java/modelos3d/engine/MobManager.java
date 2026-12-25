@@ -142,6 +142,11 @@ public final class MobManager {
     // ------------------------------------------------------------------ mobs
 
     /** @param showcase null para un mob normal, o la animación que repite en modo exposición. */
+    /** Ancho de la hitbox en bloques. */
+    public double width(String id) {
+        return types.get(id).width;
+    }
+
     /** El sitio más cercano a {@code wanted} donde cabe entero y con suelo debajo; se acerca a {@code from} si hace falta. */
     public Location place(String id, Location from, Location wanted) {
         MobType type = types.get(id);

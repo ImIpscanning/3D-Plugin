@@ -181,12 +181,17 @@ Los 260 primeros, dentro del juego (la familia del End va al final):
 - `caballero_elytra`: dos espadas y saltos con las alas abiertas.
 - `dragon_end` (jefe, 600 de vida): muerde, echa aliento e invoca centinelas.
 
+Son los más grandes del plugin: la mayoría mide entre 4 y 6 bloques de alto, y el dragón vuela con unos
+24 de punta a punta. Necesitan espacio, así que rinden mejor al aire libre.
+
 Prueba `/m3d spawn end` dentro del End.
 
 ## Cambiar o añadir mobs
 
 - **Vida, daño, velocidad, tamaño, habilidad**: edita `plugins/Modelos3D/mobs.yml` y usa
   `/m3d recargar`.
+- **Agrandar o encoger uno**: multiplica por lo mismo `scale`, `hitbox`, `stride` y, si vuela,
+  `ground-offset`.
 - **Efectos**: `levitate: true` hace levitar al golpear, `effect: blink` teletransporta y
   `special2` añade otra habilidad.
 - **Un modelo propio**: guarda `plugins/Modelos3D/models/<id>.bbmodel` con las cinco

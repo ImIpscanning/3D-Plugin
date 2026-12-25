@@ -86,9 +86,10 @@ final class MobCommand implements TabExecutor {
         }
         Location front = p.getLocation();
         front.setPitch(0);
-        front.add(front.getDirection().multiply(4));
+        double gap = Math.max(1.5, mobs.width(id) + 0.3);
+        front.add(front.getDirection().multiply(3.4 + gap));
         for (int i = 0; i < amount; i++) {
-            Location at = front.clone().add(i % 5 * 1.5 - Math.min(amount - 1, 4) * 0.75, 0, i / 5 * 1.5);
+            Location at = front.clone().add((i % 5 - Math.min(amount - 1, 4) / 2.0) * gap, 0, i / 5 * gap);
             at.setYaw(p.getYaw() + 180);
             mobs.spawn(id, mobs.place(id, p.getLocation(), at), null);
         }
@@ -123,11 +124,14 @@ final class MobCommand implements TabExecutor {
         }
         Collection<String> ids = family == null ? mobs.ids() : family;
         int columns = family == null ? 20 : 5;
+        // Una familia de mobs enormes necesita más sitio entre uno y otro.
+        double spacing = family == null ? GALLERY_SPACING
+                : Math.max(GALLERY_SPACING, 1.9 * family.stream().mapToDouble(mobs::width).max().orElse(0));
         double far = 0;
         int i = 0;
         for (String id : ids) {
-            Location at = p.getLocation().add((i % columns - (columns - 1) / 2.0) * GALLERY_SPACING, 0,
-                    8 + i / columns * GALLERY_SPACING * 1.4);
+            Location at = p.getLocation().add((i % columns - (columns - 1) / 2.0) * spacing, 0,
+                    8 + i / columns * spacing * 1.4);
             far = Math.max(far, at.distance(p.getLocation()));
             at.setYaw(180);
             at.setPitch(0);

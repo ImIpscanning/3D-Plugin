@@ -96,6 +96,7 @@ final class ModelMob {
         if (!dead && showcase == null) {
             avoidVoid(dx, dz);
             think();
+            hover();
         } else if (!dead) {
             show();
         }
@@ -188,10 +189,6 @@ final class ModelMob {
         if (inRange) {
             base.getPathfinder().stopPathfinding();
             base.lookAt(target);
-            Vector gap = base.getLocation().subtract(target.getLocation()).toVector().setY(0);
-            if (type.flying && gap.lengthSquared() > 0.001 && gap.length() < standOff() - 0.5) {
-                base.setVelocity(gap.normalize().multiply(0.25)); // no se queda metido dentro del objetivo
-            }
             if (attackCooldown <= 0) {
                 begin(type.attack);
                 attackCooldown = ranged ? 30 : 14;
@@ -276,6 +273,31 @@ final class ModelMob {
                 base.setVelocity(back.normalize().multiply(0.3));
             }
         }
+    }
+
+    /** Peleando de cerca, un volador se mantiene en el aire a su distancia, ni encima ni dentro del objetivo. */
+    private void hover() {
+        if (!type.flying || type.ranged() || target == null || base.isDead()
+                || action != null && (action.effect() == MobType.Effect.LEAP || action.effect() == MobType.Effect.CHARGE)) {
+            return;
+        }
+        Vector out = base.getLocation().subtract(target.getLocation()).toVector().setY(0);
+        if (out.length() > standOff() + 1.5 || !base.hasLineOfSight(target)) {
+            return; // aún está llegando: de eso se encarga el buscador de rutas
+        }
+        if (out.lengthSquared() < 0.01) {
+            out = base.getLocation().getDirection().setY(0).multiply(-1);
+        }
+        if (out.lengthSquared() < 0.01) {
+            return;
+        }
+        Vector move = target.getLocation().toVector().add(out.normalize().multiply(standOff()))
+                .setY(target.getLocation().getY() + Math.max(0.6, type.groundOffset)).subtract(base.getLocation().toVector()).multiply(0.2);
+        if (move.length() > 0.4) {
+            move.normalize().multiply(0.4);
+        }
+        base.getPathfinder().stopPathfinding();
+        base.setVelocity(move);
     }
 
     private void wander() {

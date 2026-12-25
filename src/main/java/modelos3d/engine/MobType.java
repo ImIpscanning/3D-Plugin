@@ -117,7 +117,7 @@ public final class MobType {
         Body body = flying ? FLYING_BODY : BODIES.stream().min(java.util.Comparator.comparingDouble(
                 b -> Math.abs(Math.log(b.width / b.height / (width / height))))).orElseThrow();
         base = body.type;
-        baseScale = Math.clamp(Math.sqrt(width / body.width * (height / body.height)), 0.2, 6);
+        baseScale = Math.clamp(Math.sqrt(width / body.width * (height / body.height)), 0.2, 12);
     }
 
     private static double positive(ConfigurationSection c, String key, double def) {
