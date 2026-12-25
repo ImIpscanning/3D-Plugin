@@ -237,7 +237,7 @@ El golpe hace daño en el fotograma del impacto. Solo usa la API pública de Pap
 
 - En modo **espectador** se ve el mob vanilla translúcido debajo del modelo: Minecraft
   muestra así a los invisibles.
-- Con los 270 vivos a la vez, el servidor de prueba (4 núcleos) usó unos 21 ms de los 50 de
+- Con los 270 vivos a la vez, el servidor de prueba (4 núcleos) usó entre 13 y 28 ms de los 50 de
   cada tick. El resource pack pesa 6 MB.
 - Los mobs no aparecen solos en el mundo, tampoco en el End; hay que usar el comando.
 - Persiguiendo o paseando no se tiran al vacío, pero un jugador sí puede empujarlos.
