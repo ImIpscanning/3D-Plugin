@@ -1,4 +1,5 @@
 """Los mobs 1 a 100. Cada función construye un modelo; el decorador guarda nombre, escala y estadísticas."""
+import fichas
 from core import Mat, Model
 from parts import *
 from creatures import blob, bug, flyer, orbiters, quadruped, serpent
@@ -6,11 +7,23 @@ from creatures import blob, bug, flyer, orbiters, quadruped, serpent
 MOBS = []
 
 
+def talla(faction, boss):
+    """Cuánto se agranda cada mob sobre la escala con la que se diseñó (los del End ya nacieron grandes)."""
+    return 1 if faction == "end" else 1.6 if boss else 1.5
+
+
 def mob(mid, name, faction, scale, hp, dmg, speed, boss=False, mood="hostile", **extra):
+    aumento = talla(faction, boss)
+    scale = round(scale * aumento, 3)
+    if "hitbox" in extra:
+        extra["hitbox"] = tuple(round(v * aumento, 2) for v in extra["hitbox"])
+    if "ground" in extra:
+        extra["ground"] = round(extra["ground"] * aumento, 2)
     def deco(fn):
         def build():
             m = Model(mid, name, scale)
             fn(m)
+            fichas.anima(m)
             return m
         MOBS.append(dict(id=mid, name=name, faction=faction, scale=scale, hp=hp, dmg=dmg, speed=speed, boss=boss,
                          mood=mood, extra=extra, build=build))

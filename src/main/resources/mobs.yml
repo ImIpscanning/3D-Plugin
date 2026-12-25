@@ -3,41 +3,50 @@
 goblin_cuchillero:
   name: "Goblin Cuchillero"
   faction: goblins
-  scale: 0.62
+  scale: 0.93
   health: 22
   damage: 4
   speed: 0.3
-  hitbox: [0.5, 1.26]
-  stride: 0.74
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.74, effect: leap}
+  hitbox: [0.64, 1.88]
+  stride: 0.92
+  attack: {hit: 0.395, effect: melee}
+  special: {hit: 0.725, effect: leap}
+  attack2: {hit: 0.37, effect: melee}
+  attack-rest: 13
+  run-stride: 1.82
   sound: entity.piglin
 
 goblin_arquero:
   name: "Goblin Arquero"
   faction: goblins
-  scale: 0.6
+  scale: 0.9
   health: 18
   damage: 4
   speed: 0.29
-  hitbox: [0.5, 1.11]
-  stride: 0.72
-  attack: {hit: 0.62, effect: projectile}
-  special: {hit: 0.74, effect: leap}
+  hitbox: [0.56, 1.67]
+  stride: 0.89
+  attack: {hit: 0.614, effect: projectile}
+  special: {hit: 0.77, effect: leap}
+  attack2: {hit: 0.755, effect: projectile}
+  attack-rest: 28
+  run-stride: 1.64
   sound: entity.piglin
   projectile: ARROW
 
 goblin_bombardero:
   name: "Goblin Bombardero"
   faction: goblins
-  scale: 0.62
+  scale: 0.93
   health: 20
   damage: 5
   speed: 0.27
-  hitbox: [0.5, 1.3]
-  stride: 0.74
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.6, effect: projectile}
+  hitbox: [0.69, 1.96]
+  stride: 1.17
+  attack: {hit: 0.455, effect: melee}
+  special: {hit: 0.63, effect: projectile}
+  attack2: {hit: 0.39, effect: melee}
+  attack-rest: 9
+  run-stride: 1.82
   sound: entity.piglin
   projectile: TNT
   fuse: true
@@ -45,14 +54,17 @@ goblin_bombardero:
 goblin_chaman:
   name: "Goblin Chamán"
   faction: goblins
-  scale: 0.62
+  scale: 0.93
   health: 24
   damage: 5
   speed: 0.25
-  hitbox: [0.5, 1.33]
-  stride: 0.74
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.704, effect: projectile}
+  hitbox: [0.66, 1.99]
+  stride: 0.92
+  attack: {hit: 0.518, effect: melee}
+  special: {hit: 0.909, effect: projectile}
+  attack2: {hit: 0.447, effect: melee}
+  attack-rest: 10
+  run-stride: 1.75
   sound: entity.piglin
   projectile: SLIME_BALL
   particle: HAPPY_VILLAGER
@@ -60,82 +72,100 @@ goblin_chaman:
 goblin_minero:
   name: "Goblin Minero"
   faction: goblins
-  scale: 0.62
+  scale: 0.93
   health: 26
   damage: 5
   speed: 0.26
-  hitbox: [0.5, 1.15]
-  stride: 0.74
-  attack: {hit: 0.62, effect: melee}
-  special: {hit: 0.6, effect: projectile}
+  hitbox: [0.69, 1.73]
+  stride: 0.85
+  attack: {hit: 0.594, effect: melee}
+  special: {hit: 0.762, effect: projectile}
+  attack2: {hit: 0.445, effect: melee}
+  attack-rest: 14
+  run-stride: 1.29
   sound: entity.piglin
   projectile: COBBLESTONE
 
 goblin_ladron:
   name: "Goblin Ladrón"
   faction: goblins
-  scale: 0.58
+  scale: 0.87
   health: 16
   damage: 4
   speed: 0.36
-  hitbox: [0.5, 0.98]
-  stride: 0.69
-  attack: {hit: 0.33, effect: melee}
-  special: {hit: 0.74, effect: leap}
+  hitbox: [0.53, 1.48]
+  stride: 0.86
+  attack: {hit: 0.763, effect: melee}
+  special: {hit: 0.59, effect: leap}
+  attack2: {hit: 0.364, effect: melee}
+  attack-rest: 7
+  run-stride: 1.58
   sound: entity.piglin
 
 goblin_cocinero:
   name: "Goblin Cocinero"
   faction: goblins
-  scale: 0.64
+  scale: 0.96
   health: 28
   damage: 5
   speed: 0.25
-  hitbox: [0.56, 1.33]
-  stride: 0.76
-  attack: {hit: 0.62, effect: melee}
-  special: {hit: 0.6, effect: projectile}
+  hitbox: [0.84, 2.0]
+  stride: 0.81
+  attack: {hit: 0.502, effect: melee}
+  special: {hit: 0.635, effect: projectile}
+  attack2: {hit: 0.558, effect: melee}
+  attack-rest: 14
+  run-stride: 1.33
   sound: entity.piglin
   projectile: COBBLESTONE
 
 goblin_ingeniero:
   name: "Goblin Ingeniero"
   faction: goblins
-  scale: 0.62
+  scale: 0.93
   health: 26
   damage: 5
   speed: 0.27
-  hitbox: [0.5, 1.09]
-  stride: 0.74
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.6, effect: projectile}
+  hitbox: [0.64, 1.64]
+  stride: 1.05
+  attack: {hit: 0.508, effect: melee}
+  special: {hit: 0.661, effect: projectile}
+  attack2: {hit: 0.437, effect: melee}
+  attack-rest: 10
+  run-stride: 1.96
   sound: entity.piglin
   projectile: FIREWORK_ROCKET
 
 goblin_bruto:
   name: "Goblin Bruto"
   faction: goblins
-  scale: 0.82
+  scale: 1.23
   health: 60
   damage: 8
   speed: 0.24
-  hitbox: [0.89, 1.68]
-  stride: 1.09
-  attack: {hit: 0.744, effect: melee}
-  special: {hit: 0.893, effect: slam}
+  hitbox: [1.34, 2.51]
+  stride: 1.35
+  attack: {hit: 0.655, effect: melee}
+  special: {hit: 0.899, effect: slam}
+  attack2: {hit: 0.655, effect: melee}
+  attack-rest: 14
+  run-stride: 1.99
   sound: entity.piglin
 
 rey_goblin:
   name: "Rey Goblin"
   faction: goblins
-  scale: 1.0
+  scale: 1.6
   health: 260
   damage: 11
   speed: 0.24
-  hitbox: [1.4, 2.39]
-  stride: 1.32
-  attack: {hit: 0.744, effect: melee}
-  special: {hit: 0.72, effect: projectile}
+  hitbox: [2.24, 3.82]
+  stride: 2.12
+  attack: {hit: 0.588, effect: melee}
+  special: {hit: 0.97, effect: projectile}
+  attack2: {hit: 0.616, effect: melee}
+  attack-rest: 14
+  run-stride: 2.59
   sound: entity.piglin
   boss: true
   projectile: POTATO
@@ -144,67 +174,82 @@ rey_goblin:
 orco_guerrero:
   name: "Orco Guerrero"
   faction: orcos
-  scale: 0.82
+  scale: 1.23
   health: 45
   damage: 7
   speed: 0.27
-  hitbox: [0.92, 2.04]
-  stride: 1.52
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.63, effect: roar}
+  hitbox: [1.38, 3.06]
+  stride: 2.37
+  attack: {hit: 0.44, effect: melee}
+  special: {hit: 0.713, effect: roar}
+  attack2: {hit: 0.639, effect: melee}
+  attack-rest: 9
+  run-stride: 3.74
   sound: entity.piglin_brute
 
 orco_berserker:
   name: "Orco Berserker"
   faction: orcos
-  scale: 0.84
+  scale: 1.26
   health: 42
   damage: 9
   speed: 0.33
-  hitbox: [0.94, 2.28]
-  stride: 1.56
-  attack: {hit: 0.42, effect: melee}
-  special: {hit: 0.5, effect: spin}
+  hitbox: [1.42, 3.43]
+  stride: 2.43
+  attack: {hit: 0.492, effect: melee}
+  special: {hit: 0.858, effect: spin}
+  attack2: {hit: 0.38, effect: melee}
+  attack-rest: 12
+  run-stride: 3.84
   sound: entity.piglin_brute
 
 orco_lancero:
   name: "Orco Lancero"
   faction: orcos
-  scale: 0.8
+  scale: 1.2
   health: 38
   damage: 7
   speed: 0.28
-  hitbox: [0.9, 1.97]
-  stride: 1.48
-  attack: {hit: 0.33, effect: melee}
-  special: {hit: 0.6, effect: projectile}
+  hitbox: [1.35, 2.96]
+  stride: 2.29
+  attack: {hit: 0.37, effect: melee}
+  special: {hit: 0.678, effect: projectile}
+  attack2: {hit: 0.495, effect: melee}
+  attack-rest: 9
+  run-stride: 3.93
   sound: entity.piglin_brute
   projectile: TRIDENT
 
 orco_carnicero:
   name: "Orco Carnicero"
   faction: orcos
-  scale: 0.86
+  scale: 1.29
   health: 58
   damage: 8
   speed: 0.24
-  hitbox: [1.16, 2.04]
-  stride: 1.6
-  attack: {hit: 0.47, effect: melee}
-  special: {hit: 0.893, effect: slam}
+  hitbox: [1.74, 3.06]
+  stride: 2.39
+  attack: {hit: 0.56, effect: melee}
+  special: {hit: 0.806, effect: slam}
+  attack2: {hit: 0.442, effect: melee}
+  attack-rest: 12
+  run-stride: 2.92
   sound: entity.piglin_brute
 
 orco_brujo:
   name: "Orco Brujo"
   faction: orcos
-  scale: 0.8
+  scale: 1.2
   health: 40
   damage: 7
   speed: 0.25
-  hitbox: [0.8, 2.13]
-  stride: 1.48
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.704, effect: projectile}
+  hitbox: [1.2, 3.2]
+  stride: 1.7
+  attack: {hit: 0.566, effect: melee}
+  special: {hit: 0.905, effect: projectile}
+  attack2: {hit: 0.594, effect: melee}
+  attack-rest: 7
+  run-stride: 2.58
   sound: entity.piglin_brute
   projectile: FIRE_CHARGE
   particle: FLAME
@@ -212,54 +257,66 @@ orco_brujo:
 ogro_garrote:
   name: "Ogro del Garrote"
   faction: orcos
-  scale: 1.15
+  scale: 1.725
   health: 110
   damage: 12
   speed: 0.22
-  hitbox: [1.85, 2.68]
-  stride: 1.83
-  attack: {hit: 0.744, effect: melee}
-  special: {hit: 0.893, effect: slam}
+  hitbox: [2.6, 4.01]
+  stride: 2.27
+  attack: {hit: 0.739, effect: melee}
+  special: {hit: 1.011, effect: slam}
+  attack2: {hit: 0.643, effect: melee}
+  attack-rest: 13
+  run-stride: 3.35
   sound: entity.piglin_brute
 
 ogro_bicefalo:
   name: "Ogro Bicéfalo"
   faction: orcos
-  scale: 1.2
+  scale: 1.8
   health: 140
   damage: 13
   speed: 0.22
-  hitbox: [2.15, 3.02]
-  stride: 1.91
-  attack: {hit: 0.744, effect: melee}
-  special: {hit: 0.756, effect: roar}
+  hitbox: [2.6, 4.53]
+  stride: 2.37
+  attack: {hit: 0.739, effect: melee}
+  special: {hit: 0.869, effect: roar}
+  attack2: {hit: 0.739, effect: melee}
+  attack-rest: 12
+  run-stride: 3.32
   sound: entity.piglin_brute
 
 trol_puente:
   name: "Trol del Puente"
   faction: orcos
-  scale: 1.1
+  scale: 1.65
   health: 100
   damage: 11
   speed: 0.24
-  hitbox: [1.24, 2.82]
-  stride: 1.57
-  attack: {hit: 0.504, effect: melee}
-  special: {hit: 0.72, effect: projectile}
+  hitbox: [1.86, 4.23]
+  stride: 2.35
+  attack: {hit: 0.588, effect: melee}
+  special: {hit: 1.01, effect: projectile}
+  attack2: {hit: 0.562, effect: melee}
+  attack-rest: 11
+  run-stride: 6.55
   sound: entity.piglin_brute
   projectile: COBBLESTONE
 
 trol_escarcha:
   name: "Trol de Escarcha"
   faction: orcos
-  scale: 1.1
+  scale: 1.65
   health: 110
   damage: 11
   speed: 0.24
-  hitbox: [1.39, 2.66]
-  stride: 1.75
-  attack: {hit: 0.744, effect: melee}
-  special: {hit: 0.72, effect: projectile}
+  hitbox: [2.08, 3.98]
+  stride: 2.6
+  attack: {hit: 0.725, effect: melee}
+  special: {hit: 1.096, effect: projectile}
+  attack2: {hit: 0.545, effect: melee}
+  attack-rest: 14
+  run-stride: 6.05
   sound: entity.piglin_brute
   projectile: SNOWBALL
   particle: SNOWFLAKE
@@ -267,14 +324,17 @@ trol_escarcha:
 jefe_orco:
   name: "Jefe de Guerra Orco"
   faction: orcos
-  scale: 1.1
+  scale: 1.76
   health: 300
   damage: 13
   speed: 0.26
-  hitbox: [1.44, 2.98]
-  stride: 2.33
-  attack: {hit: 0.47, effect: melee}
-  special: {hit: 0.756, effect: roar}
+  hitbox: [2.31, 4.77]
+  stride: 3.73
+  attack: {hit: 0.678, effect: melee}
+  special: {hit: 0.865, effect: roar}
+  attack2: {hit: 0.65, effect: melee}
+  attack-rest: 7
+  run-stride: 6.12
   sound: entity.piglin_brute
   boss: true
   summon: orco_guerrero
@@ -282,41 +342,50 @@ jefe_orco:
 esqueleto_guerrero:
   name: "Esqueleto Guerrero"
   faction: no_muertos
-  scale: 0.85
+  scale: 1.275
   health: 26
   damage: 5
   speed: 0.27
-  hitbox: [0.62, 1.89]
-  stride: 1.46
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.5, effect: spin}
+  hitbox: [0.94, 2.83]
+  stride: 2.26
+  attack: {hit: 0.42, effect: melee}
+  special: {hit: 0.858, effect: spin}
+  attack2: {hit: 0.608, effect: melee}
+  attack-rest: 10
+  run-stride: 2.55
   sound: entity.skeleton
 
 esqueleto_arquero:
   name: "Esqueleto Arquero Real"
   faction: no_muertos
-  scale: 0.85
+  scale: 1.275
   health: 22
   damage: 5
   speed: 0.27
-  hitbox: [0.62, 1.9]
-  stride: 1.46
-  attack: {hit: 0.62, effect: projectile}
-  special: {hit: 0.74, effect: leap}
+  hitbox: [0.94, 2.84]
+  stride: 1.95
+  attack: {hit: 0.651, effect: projectile}
+  special: {hit: 0.756, effect: leap}
+  attack2: {hit: 0.806, effect: projectile}
+  attack-rest: 27
+  run-stride: 3.87
   sound: entity.skeleton
   projectile: ARROW
 
 esqueleto_mago:
   name: "Esqueleto Mago"
   faction: no_muertos
-  scale: 0.85
+  scale: 1.275
   health: 24
   damage: 6
   speed: 0.25
-  hitbox: [0.62, 2.3]
-  stride: 1.46
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.704, effect: projectile}
+  hitbox: [0.94, 3.45]
+  stride: 1.88
+  attack: {hit: 0.682, effect: melee}
+  special: {hit: 0.8, effect: projectile}
+  attack2: {hit: 0.491, effect: melee}
+  attack-rest: 8
+  run-stride: 3.6
   sound: entity.skeleton
   projectile: ENDER_PEARL
   particle: WITCH
@@ -324,54 +393,66 @@ esqueleto_mago:
 caballero_muerte:
   name: "Caballero de la Muerte"
   faction: no_muertos
-  scale: 0.95
+  scale: 1.425
   health: 90
   damage: 10
   speed: 0.26
-  hitbox: [0.95, 2.62]
-  stride: 1.89
-  attack: {hit: 0.47, effect: melee}
-  special: {hit: 0.72, effect: charge}
+  hitbox: [1.43, 3.93]
+  stride: 2.91
+  attack: {hit: 0.605, effect: melee}
+  special: {hit: 1.206, effect: charge}
+  attack2: {hit: 0.605, effect: melee}
+  attack-rest: 9
+  run-stride: 4.65
   sound: entity.wither_skeleton
 
 zombi_granjero:
   name: "Zombi Granjero"
   faction: no_muertos
-  scale: 0.85
+  scale: 1.275
   health: 30
   damage: 5
   speed: 0.24
-  hitbox: [0.69, 2.05]
-  stride: 1.46
-  attack: {hit: 0.33, effect: melee}
-  special: {hit: 0.33, effect: heavy}
+  hitbox: [1.04, 3.07]
+  stride: 1.54
+  attack: {hit: 0.58, effect: melee}
+  special: {hit: 0.739, effect: heavy}
+  attack2: {hit: 0.44, effect: melee}
+  attack-rest: 6
+  run-stride: 2.46
   sound: entity.zombie
 
 zombi_minero:
   name: "Zombi Minero"
   faction: no_muertos
-  scale: 0.85
+  scale: 1.275
   health: 34
   damage: 6
   speed: 0.24
-  hitbox: [0.69, 1.96]
-  stride: 1.46
-  attack: {hit: 0.62, effect: melee}
-  special: {hit: 0.6, effect: projectile}
+  hitbox: [1.04, 2.94]
+  stride: 1.54
+  attack: {hit: 0.588, effect: melee}
+  special: {hit: 0.756, effect: projectile}
+  attack2: {hit: 0.463, effect: melee}
+  attack-rest: 14
+  run-stride: 2.46
   sound: entity.zombie
   projectile: SNOWBALL
 
 momia:
   name: "Momia del Faraón"
   faction: no_muertos
-  scale: 0.9
+  scale: 1.35
   health: 48
   damage: 7
   speed: 0.23
-  hitbox: [0.73, 2.22]
-  stride: 1.67
-  attack: {hit: 0.504, effect: melee}
-  special: {hit: 0.845, effect: projectile}
+  hitbox: [1.1, 3.33]
+  stride: 1.76
+  attack: {hit: 0.65, effect: melee}
+  special: {hit: 0.924, effect: projectile}
+  attack2: {hit: 0.594, effect: melee}
+  attack-rest: 9
+  run-stride: 2.81
   sound: entity.husk
   particle: ASH
   projectile: SNOWBALL
@@ -379,14 +460,17 @@ momia:
 nigromante:
   name: "Nigromante"
   faction: no_muertos
-  scale: 0.9
+  scale: 1.35
   health: 60
   damage: 7
   speed: 0.24
-  hitbox: [0.73, 2.23]
-  stride: 1.67
-  attack: {hit: 0.704, effect: projectile}
-  special: {hit: 0.96, effect: summon}
+  hitbox: [1.1, 3.35]
+  stride: 2.15
+  attack: {hit: 0.588, effect: projectile}
+  special: {hit: 1.139, effect: summon}
+  attack2: {hit: 0.75, effect: projectile}
+  attack-rest: 29
+  run-stride: 4.11
   sound: entity.evoker
   particle: SOUL
   summon: esqueleto_guerrero
@@ -395,28 +479,34 @@ nigromante:
 fantasma:
   name: "Fantasma Encadenado"
   faction: no_muertos
-  scale: 0.9
+  scale: 1.35
   health: 26
   damage: 5
   speed: 0.27
-  hitbox: [0.73, 2.05]
-  stride: 2.25
-  attack: {hit: 0.42, effect: melee}
-  special: {hit: 0.63, effect: roar}
+  hitbox: [1.1, 3.08]
+  stride: 2.87
+  attack: {hit: 0.522, effect: melee}
+  special: {hit: 0.725, effect: roar}
+  attack2: {hit: 0.443, effect: melee}
+  attack-rest: 11
+  run-stride: 3.71
   sound: entity.vex
   particle: SOUL
 
 rey_esqueleto:
   name: "Rey Esqueleto"
   faction: no_muertos
-  scale: 1.15
+  scale: 1.84
   health: 280
   damage: 12
   speed: 0.25
-  hitbox: [1.2, 3.28]
-  stride: 2.44
-  attack: {hit: 0.47, effect: melee}
-  special: {hit: 1.152, effect: summon}
+  hitbox: [1.92, 5.25]
+  stride: 3.34
+  attack: {hit: 0.65, effect: melee}
+  special: {hit: 1.116, effect: summon}
+  attack2: {hit: 0.65, effect: melee}
+  attack-rest: 8
+  run-stride: 6.4
   sound: entity.skeleton
   boss: true
   summon: esqueleto_guerrero
@@ -424,27 +514,33 @@ rey_esqueleto:
 espantapajaros:
   name: "Espantapájaros"
   faction: calabazas
-  scale: 0.92
+  scale: 1.38
   health: 34
   damage: 6
   speed: 0.26
-  hitbox: [0.75, 2.35]
-  stride: 1.83
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.5, effect: spin}
+  hitbox: [1.12, 3.52]
+  stride: 2.43
+  attack: {hit: 0.588, effect: melee}
+  special: {hit: 0.729, effect: spin}
+  attack2: {hit: 0.445, effect: melee}
+  attack-rest: 9
+  run-stride: 4.5
   sound: entity.husk
 
 hombre_calabaza:
   name: "Jinete Calabaza"
   faction: calabazas
-  scale: 0.9
+  scale: 1.35
   health: 44
   damage: 7
   speed: 0.28
-  hitbox: [0.73, 2.32]
-  stride: 1.67
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.6, effect: projectile}
+  hitbox: [1.1, 3.48]
+  stride: 2.15
+  attack: {hit: 0.44, effect: melee}
+  special: {hit: 0.744, effect: projectile}
+  attack2: {hit: 0.639, effect: melee}
+  attack-rest: 9
+  run-stride: 4.11
   sound: entity.vindicator
   projectile: JACK_O_LANTERN
   particle: FLAME
@@ -452,14 +548,17 @@ hombre_calabaza:
 bruja_pantano:
   name: "Bruja del Pantano"
   faction: calabazas
-  scale: 0.85
+  scale: 1.275
   health: 36
   damage: 6
   speed: 0.26
-  hitbox: [0.58, 2.3]
-  stride: 1.35
-  attack: {hit: 0.704, effect: projectile}
-  special: {hit: 0.6, effect: projectile}
+  hitbox: [0.88, 3.45]
+  stride: 1.69
+  attack: {hit: 0.571, effect: projectile}
+  special: {hit: 0.738, effect: projectile}
+  attack2: {hit: 0.571, effect: projectile}
+  attack-rest: 30
+  run-stride: 2.35
   sound: entity.witch
   projectile: SPLASH_POTION
   particle: WITCH
@@ -467,96 +566,117 @@ bruja_pantano:
 vampiro:
   name: "Conde Vampiro"
   faction: calabazas
-  scale: 0.92
+  scale: 1.38
   health: 70
   damage: 8
   speed: 0.29
-  hitbox: [0.81, 2.3]
-  stride: 1.95
-  attack: {hit: 0.42, effect: melee}
-  special: {hit: 0.74, effect: leap}
+  hitbox: [1.21, 3.45]
+  stride: 2.51
+  attack: {hit: 0.443, effect: melee}
+  special: {hit: 0.698, effect: leap}
+  attack2: {hit: 0.522, effect: melee}
+  attack-rest: 11
+  run-stride: 4.47
   sound: entity.witch
   particle: CRIMSON_SPORE
 
 hombre_lobo:
   name: "Hombre Lobo"
   faction: calabazas
-  scale: 1.0
+  scale: 1.5
   health: 80
   damage: 9
   speed: 0.33
-  hitbox: [1.06, 2.51]
-  stride: 1.85
-  attack: {hit: 0.42, effect: melee}
-  special: {hit: 0.74, effect: leap}
+  hitbox: [1.59, 3.77]
+  stride: 2.89
+  attack: {hit: 0.51, effect: melee}
+  special: {hit: 0.655, effect: leap}
+  attack2: {hit: 0.421, effect: melee}
+  attack-rest: 12
+  run-stride: 6.93
   sound: entity.wolf
 
 parca:
   name: "La Parca"
   faction: calabazas
-  scale: 1.0
+  scale: 1.5
   health: 95
   damage: 11
   speed: 0.26
-  hitbox: [0.88, 2.6]
-  stride: 2.5
-  attack: {hit: 0.47, effect: melee}
-  special: {hit: 0.6, effect: spin}
+  hitbox: [1.31, 3.9]
+  stride: 3.19
+  attack: {hit: 0.616, effect: melee}
+  special: {hit: 0.761, effect: spin}
+  attack2: {hit: 0.445, effect: melee}
+  attack-rest: 11
+  run-stride: 4.12
   sound: entity.wither_skeleton
   particle: SOUL
 
 calabaza_saltarina:
   name: "Calabaza Saltarina"
   faction: calabazas
-  scale: 0.8
+  scale: 1.2
   health: 20
   damage: 4
   speed: 0.3
-  hitbox: [0.9, 0.91]
-  stride: 1.2
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.682, effect: slam}
+  hitbox: [1.35, 1.37]
+  stride: 3.6
+  attack: {hit: 0.381, effect: melee}
+  special: {hit: 0.691, effect: slam}
+  attack2: {hit: 0.367, effect: melee}
+  attack-rest: 12
+  run-stride: 4.5
   sound: entity.slime
 
 murcielago_vampiro:
   name: "Murciélago Vampiro"
   faction: calabazas
-  scale: 0.72
+  scale: 1.08
   health: 16
   damage: 4
   speed: 0.3
-  hitbox: [0.63, 0.6]
-  stride: 2.29
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.64, effect: leap}
+  hitbox: [0.95, 0.89]
+  stride: 4.57
+  attack: {hit: 0.346, effect: melee}
+  special: {hit: 0.607, effect: leap}
+  attack2: {hit: 0.426, effect: melee}
+  attack-rest: 12
+  run-stride: 5.71
   sound: entity.bat
   flying: true
-  ground-offset: 1.08
+  ground-offset: 1.62
 
 gato_negro:
   name: "Gato Hechizado"
   faction: calabazas
-  scale: 0.55
+  scale: 0.825
   health: 18
   damage: 4
   speed: 0.36
-  hitbox: [0.5, 1.14]
-  stride: 0.69
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.648, effect: leap}
+  hitbox: [0.5, 1.71]
+  stride: 0.87
+  attack: {hit: 0.373, effect: melee}
+  special: {hit: 0.612, effect: leap}
+  attack2: {hit: 0.351, effect: melee}
+  attack-rest: 13
+  run-stride: 2.62
   sound: entity.cat
 
 rey_calabaza:
   name: "Rey Calabaza"
   faction: calabazas
-  scale: 1.2
+  scale: 1.92
   health: 320
   damage: 13
   speed: 0.24
-  hitbox: [1.27, 3.73]
-  stride: 2.54
-  attack: {hit: 0.47, effect: melee}
-  special: {hit: 0.72, effect: projectile}
+  hitbox: [2.04, 5.96]
+  stride: 4.07
+  attack: {hit: 0.633, effect: melee}
+  special: {hit: 0.78, effect: projectile}
+  attack2: {hit: 0.605, effect: melee}
+  attack-rest: 9
+  run-stride: 4.97
   sound: entity.ravager
   boss: true
   projectile: JACK_O_LANTERN
@@ -566,41 +686,50 @@ rey_calabaza:
 duende_navideno:
   name: "Duende Navideño"
   faction: navidad
-  scale: 0.6
+  scale: 0.9
   health: 18
   damage: 3
   speed: 0.31
-  hitbox: [0.5, 1.41]
-  stride: 0.72
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.6, effect: projectile}
+  hitbox: [0.56, 2.12]
+  stride: 1.13
+  attack: {hit: 0.455, effect: melee}
+  special: {hit: 0.576, effect: projectile}
+  attack2: {hit: 0.34, effect: melee}
+  attack-rest: 10
+  run-stride: 1.69
   sound: entity.pillager
   projectile: SNOWBALL
 
 duende_guardian:
   name: "Duende Guardián"
   faction: navidad
-  scale: 0.64
+  scale: 0.96
   health: 30
   damage: 6
   speed: 0.3
-  hitbox: [0.5, 1.55]
-  stride: 0.76
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.5, effect: spin}
+  hitbox: [0.66, 2.32]
+  stride: 1.18
+  attack: {hit: 0.442, effect: melee}
+  special: {hit: 0.77, effect: spin}
+  attack2: {hit: 0.62, effect: melee}
+  attack-rest: 9
+  run-stride: 1.46
   sound: entity.pillager
 
 muneco_nieve:
   name: "Muñeco de Nieve Rabioso"
   faction: navidad
-  scale: 0.85
+  scale: 1.275
   health: 32
   damage: 5
   speed: 0.25
-  hitbox: [0.96, 1.89]
-  stride: 2.12
-  attack: {hit: 0.42, effect: melee}
-  special: {hit: 0.6, effect: projectile}
+  hitbox: [1.43, 2.83]
+  stride: 2.39
+  attack: {hit: 0.54, effect: melee}
+  special: {hit: 0.65, effect: projectile}
+  attack2: {hit: 0.459, effect: melee}
+  attack-rest: 10
+  run-stride: 3.67
   sound: entity.snow_golem
   projectile: SNOWBALL
   particle: SNOWFLAKE
@@ -608,40 +737,49 @@ muneco_nieve:
 jengibre:
   name: "Galleta de Jengibre"
   faction: navidad
-  scale: 0.66
+  scale: 0.99
   health: 20
   damage: 4
   speed: 0.33
-  hitbox: [0.5, 1.23]
-  stride: 0.87
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.74, effect: leap}
+  hitbox: [0.71, 1.85]
+  stride: 1.38
+  attack: {hit: 0.395, effect: melee}
+  special: {hit: 0.673, effect: leap}
+  attack2: {hit: 0.566, effect: melee}
+  attack-rest: 10
+  run-stride: 1.98
   sound: entity.vex
 
 cascanueces:
   name: "Cascanueces"
   faction: navidad
-  scale: 0.9
+  scale: 1.35
   health: 46
   damage: 7
   speed: 0.26
-  hitbox: [0.7, 2.77]
-  stride: 2.08
-  attack: {hit: 0.33, effect: melee}
-  special: {hit: 0.33, effect: heavy}
+  hitbox: [1.05, 4.16]
+  stride: 2.38
+  attack: {hit: 0.365, effect: melee}
+  special: {hit: 0.65, effect: heavy}
+  attack2: {hit: 0.571, effect: melee}
+  attack-rest: 8
+  run-stride: 3.43
   sound: entity.pillager
 
 krampus:
   name: "Krampus"
   faction: navidad
-  scale: 1.05
+  scale: 1.68
   health: 180
   damage: 11
   speed: 0.28
-  hitbox: [1.17, 2.85]
-  stride: 2.23
-  attack: {hit: 0.47, effect: melee}
-  special: {hit: 0.756, effect: roar}
+  hitbox: [1.87, 4.56]
+  stride: 3.7
+  attack: {hit: 0.532, effect: melee}
+  special: {hit: 0.695, effect: roar}
+  attack2: {hit: 0.442, effect: melee}
+  attack-rest: 13
+  run-stride: 5.85
   sound: entity.ravager
   boss: true
   summon: duende_guardian
@@ -649,27 +787,33 @@ krampus:
 reno_furioso:
   name: "Reno Furioso"
   faction: navidad
-  scale: 0.9
+  scale: 1.35
   health: 40
   damage: 7
   speed: 0.32
-  hitbox: [0.68, 2.43]
-  stride: 1.69
-  attack: {hit: 0.44, effect: melee}
-  special: {hit: 0.7, effect: charge}
+  hitbox: [1.01, 3.64]
+  stride: 2.68
+  attack: {hit: 0.481, effect: melee}
+  special: {hit: 0.818, effect: charge}
+  attack2: {hit: 0.689, effect: melee}
+  attack-rest: 9
+  run-stride: 7.37
   sound: entity.goat
 
 yeti:
   name: "Yeti"
   faction: navidad
-  scale: 1.15
+  scale: 1.725
   health: 120
   damage: 12
   speed: 0.25
-  hitbox: [1.51, 3.03]
-  stride: 1.98
-  attack: {hit: 0.744, effect: melee}
-  special: {hit: 0.72, effect: projectile}
+  hitbox: [2.26, 4.55]
+  stride: 2.46
+  attack: {hit: 0.661, effect: melee}
+  special: {hit: 0.997, effect: projectile}
+  attack2: {hit: 0.556, effect: melee}
+  attack-rest: 14
+  run-stride: 6.85
   sound: entity.polar_bear
   projectile: SNOWBALL
   particle: SNOWFLAKE
@@ -677,27 +821,33 @@ yeti:
 pinguino_guerrero:
   name: "Pingüino Guerrero"
   faction: navidad
-  scale: 0.62
+  scale: 0.93
   health: 20
   damage: 4
   speed: 0.26
-  hitbox: [0.56, 1.11]
-  stride: 0.32
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.74, effect: leap}
+  hitbox: [0.84, 1.66]
+  stride: 0.44
+  attack: {hit: 0.443, effect: melee}
+  special: {hit: 0.7, effect: leap}
+  attack2: {hit: 0.38, effect: melee}
+  attack-rest: 12
+  run-stride: 0.6
   sound: entity.pillager
 
 papa_noel_oscuro:
   name: "Santa Oscuro"
   faction: navidad
-  scale: 1.15
+  scale: 1.84
   health: 340
   damage: 13
   speed: 0.24
-  hitbox: [1.67, 3.62]
-  stride: 2.13
-  attack: {hit: 0.744, effect: melee}
-  special: {hit: 0.72, effect: projectile}
+  hitbox: [2.6, 5.79]
+  stride: 3.41
+  attack: {hit: 0.661, effect: melee}
+  special: {hit: 0.81, effect: projectile}
+  attack2: {hit: 0.627, effect: melee}
+  attack-rest: 14
+  run-stride: 4.16
   sound: entity.pillager
   boss: true
   projectile: TNT
@@ -707,158 +857,194 @@ papa_noel_oscuro:
 lobo_sombrio:
   name: "Lobo Sombrío"
   faction: bestias
-  scale: 0.85
+  scale: 1.275
   health: 34
   damage: 6
   speed: 0.35
-  hitbox: [0.65, 1.73]
-  stride: 1.27
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.648, effect: leap}
+  hitbox: [0.98, 2.6]
+  stride: 2.14
+  attack: {hit: 0.389, effect: melee}
+  special: {hit: 0.684, effect: leap}
+  attack2: {hit: 0.416, effect: melee}
+  attack-rest: 11
+  run-stride: 5.57
   sound: entity.wolf
 
 jabali_acorazado:
   name: "Jabalí Acorazado"
   faction: bestias
-  scale: 0.9
+  scale: 1.35
   health: 52
   damage: 7
   speed: 0.3
-  hitbox: [0.95, 1.4]
-  stride: 0.9
-  attack: {hit: 0.44, effect: melee}
-  special: {hit: 0.7, effect: charge}
+  hitbox: [1.42, 2.1]
+  stride: 1.51
+  attack: {hit: 0.41, effect: melee}
+  special: {hit: 0.812, effect: charge}
+  attack2: {hit: 0.448, effect: melee}
+  attack-rest: 14
+  run-stride: 3.16
   sound: entity.hoglin
 
 oso_pardo:
   name: "Oso Ancestral"
   faction: bestias
-  scale: 1.05
+  scale: 1.575
   health: 95
   damage: 10
   speed: 0.27
-  hitbox: [1.18, 2.25]
-  stride: 1.44
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.704, effect: slam}
+  hitbox: [1.77, 3.37]
+  stride: 1.55
+  attack: {hit: 0.66, effect: melee}
+  special: {hit: 0.902, effect: slam}
+  attack2: {hit: 0.481, effect: melee}
+  attack-rest: 6
+  run-stride: 5.07
   sound: entity.polar_bear
 
 tigre_sable:
   name: "Tigre Dientes de Sable"
   faction: bestias
-  scale: 0.95
+  scale: 1.425
   health: 62
   damage: 9
   speed: 0.34
-  hitbox: [0.73, 1.98]
-  stride: 1.59
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.648, effect: leap}
+  hitbox: [1.1, 2.98]
+  stride: 2.01
+  attack: {hit: 0.465, effect: melee}
+  special: {hit: 0.67, effect: leap}
+  attack2: {hit: 0.405, effect: melee}
+  attack-rest: 9
+  run-stride: 6.22
   sound: entity.ocelot
 
 rinoceronte:
   name: "Rinoceronte de Guerra"
   faction: bestias
-  scale: 1.15
+  scale: 1.725
   health: 130
   damage: 12
   speed: 0.27
-  hitbox: [1.58, 2.65]
-  stride: 1.58
-  attack: {hit: 0.44, effect: melee}
-  special: {hit: 0.7, effect: charge}
+  hitbox: [2.37, 3.98]
+  stride: 1.7
+  attack: {hit: 0.562, effect: melee}
+  special: {hit: 0.893, effect: charge}
+  attack2: {hit: 0.616, effect: melee}
+  attack-rest: 9
+  run-stride: 5.55
   sound: entity.polar_bear
 
 toro_infernal:
   name: "Toro Infernal"
   faction: bestias
-  scale: 1.05
+  scale: 1.575
   health: 90
   damage: 11
   speed: 0.3
-  hitbox: [1.25, 2.33]
-  stride: 1.71
-  attack: {hit: 0.44, effect: melee}
-  special: {hit: 0.7, effect: charge}
+  hitbox: [1.87, 3.49]
+  stride: 2.24
+  attack: {hit: 0.448, effect: melee}
+  special: {hit: 0.818, effect: charge}
+  attack2: {hit: 0.487, effect: melee}
+  attack-rest: 13
+  run-stride: 7.45
   sound: entity.hoglin
   particle: FLAME
 
 raptor:
   name: "Raptor"
   faction: bestias
-  scale: 0.95
+  scale: 1.425
   health: 44
   damage: 7
   speed: 0.36
-  hitbox: [0.59, 2.33]
-  stride: 2.19
-  attack: {hit: 0.33, effect: melee}
-  special: {hit: 0.74, effect: leap}
+  hitbox: [0.89, 3.5]
+  stride: 2.94
+  attack: {hit: 0.378, effect: melee}
+  special: {hit: 0.626, effect: leap}
+  attack2: {hit: 0.51, effect: melee}
+  attack-rest: 11
+  run-stride: 5.0
   sound: entity.ravager
 
 cocodrilo:
   name: "Cocodrilo Gigante"
   faction: bestias
-  scale: 1.0
+  scale: 1.5
   health: 80
   damage: 10
   speed: 0.24
-  hitbox: [1.0, 1.17]
-  stride: 0.55
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.648, effect: leap}
+  hitbox: [1.5, 1.76]
+  stride: 0.82
+  attack: {hit: 0.515, effect: melee}
+  special: {hit: 0.742, effect: leap}
+  attack2: {hit: 0.633, effect: melee}
+  attack-rest: 4
+  run-stride: 1.44
   sound: entity.polar_bear
 
 gorila:
   name: "Gorila Plateado"
   faction: bestias
-  scale: 1.1
+  scale: 1.65
   health: 100
   damage: 11
   speed: 0.27
-  hitbox: [1.44, 2.64]
-  stride: 1.21
-  attack: {hit: 0.744, effect: melee}
-  special: {hit: 0.893, effect: slam}
+  hitbox: [2.17, 3.96]
+  stride: 2.17
+  attack: {hit: 0.661, effect: melee}
+  special: {hit: 1.141, effect: slam}
+  attack2: {hit: 0.556, effect: melee}
+  attack-rest: 14
+  run-stride: 5.04
   sound: entity.polar_bear
 
 tortuga_ancestral:
   name: "Tortuga Ancestral"
   faction: bestias
-  scale: 1.1
+  scale: 1.65
   health: 160
   damage: 8
   speed: 0.19
-  hitbox: [1.82, 2.49]
-  stride: 0.72
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.704, effect: slam}
+  hitbox: [2.6, 3.74]
+  stride: 1.27
+  attack: {hit: 0.562, effect: melee}
+  special: {hit: 1.201, effect: slam}
+  attack2: {hit: 0.577, effect: melee}
+  attack-rest: 4
+  run-stride: 2.22
   sound: entity.turtle
 
 arana_cueva:
   name: "Araña Tejedora"
   faction: insectos
-  scale: 0.85
+  scale: 1.275
   health: 26
   damage: 5
   speed: 0.31
-  hitbox: [0.53, 0.97]
-  stride: 0.64
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.666, effect: leap}
+  hitbox: [0.8, 1.45]
+  stride: 1.93
+  attack: {hit: 0.324, effect: melee}
+  special: {hit: 0.612, effect: leap}
+  attack2: {hit: 0.454, effect: melee}
+  attack-rest: 12
+  run-stride: 2.41
   sound: entity.spider
 
 arana_lava:
   name: "Araña de Lava"
   faction: insectos
-  scale: 0.95
+  scale: 1.425
   health: 40
   damage: 7
   speed: 0.3
-  hitbox: [0.65, 1.07]
-  stride: 0.72
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.45, effect: projectile}
+  hitbox: [0.98, 1.61]
+  stride: 2.16
+  attack: {hit: 0.493, effect: melee}
+  special: {hit: 0.566, effect: projectile}
+  attack2: {hit: 0.356, effect: melee}
+  attack-rest: 11
+  run-stride: 2.69
   sound: entity.spider
   projectile: MAGMA_CREAM
   particle: FLAME
@@ -866,108 +1052,132 @@ arana_lava:
 escorpion:
   name: "Escorpión del Desierto"
   faction: insectos
-  scale: 0.9
+  scale: 1.35
   health: 44
   damage: 8
   speed: 0.28
-  hitbox: [0.68, 0.63]
-  stride: 0.62
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.416, effect: poison}
+  hitbox: [1.01, 0.94]
+  stride: 1.86
+  attack: {hit: 0.41, effect: melee}
+  special: {hit: 0.592, effect: poison}
+  attack2: {hit: 0.454, effect: melee}
+  attack-rest: 12
+  run-stride: 2.32
   sound: entity.spider
   particle: ITEM_SLIME
 
 cangrejo_coloso:
   name: "Cangrejo Coloso"
   faction: insectos
-  scale: 1.0
+  scale: 1.5
   health: 70
   damage: 8
   speed: 0.24
-  hitbox: [1.25, 1.07]
-  stride: 0.83
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.6, effect: slam}
+  hitbox: [1.88, 1.6]
+  stride: 2.48
+  attack: {hit: 0.566, effect: melee}
+  special: {hit: 0.812, effect: slam}
+  attack2: {hit: 0.491, effect: melee}
+  attack-rest: 9
+  run-stride: 3.09
   sound: entity.spider
 
 escarabajo:
   name: "Escarabajo Hércules"
   faction: insectos
-  scale: 0.85
+  scale: 1.275
   health: 56
   damage: 7
   speed: 0.25
-  hitbox: [0.69, 0.98]
-  stride: 0.53
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.6, effect: slam}
+  hitbox: [1.04, 1.48]
+  stride: 1.58
+  attack: {hit: 0.406, effect: melee}
+  special: {hit: 0.738, effect: slam}
+  attack2: {hit: 0.373, effect: melee}
+  attack-rest: 11
+  run-stride: 1.97
   sound: entity.spider
 
 mantis:
   name: "Mantis Segadora"
   faction: insectos
-  scale: 1.0
+  scale: 1.5
   health: 46
   damage: 9
   speed: 0.32
-  hitbox: [0.5, 1.23]
-  stride: 0.76
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.666, effect: leap}
+  hitbox: [0.66, 1.85]
+  stride: 2.27
+  attack: {hit: 0.458, effect: melee}
+  special: {hit: 0.634, effect: leap}
+  attack2: {hit: 0.405, effect: melee}
+  attack-rest: 13
+  run-stride: 2.84
   sound: entity.spider
 
 hormiga_soldado:
   name: "Hormiga Soldado"
   faction: insectos
-  scale: 0.72
+  scale: 1.08
   health: 20
   damage: 4
   speed: 0.32
-  hitbox: [0.5, 0.67]
-  stride: 0.45
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.666, effect: leap}
+  hitbox: [0.5, 1.01]
+  stride: 1.34
+  attack: {hit: 0.27, effect: melee}
+  special: {hit: 0.504, effect: leap}
+  attack2: {hit: 0.296, effect: melee}
+  attack-rest: 14
+  run-stride: 1.67
   sound: entity.spider
 
 avispa_asesina:
   name: "Avispa Asesina"
   faction: insectos
-  scale: 0.75
+  scale: 1.125
   health: 20
   damage: 5
   speed: 0.34
-  hitbox: [0.66, 0.6]
-  stride: 1.0
-  attack: {hit: 0.385, effect: melee}
-  special: {hit: 0.64, effect: leap}
+  hitbox: [0.98, 0.86]
+  stride: 2.0
+  attack: {hit: 0.346, effect: melee}
+  special: {hit: 0.574, effect: leap}
+  attack2: {hit: 0.329, effect: melee}
+  attack-rest: 14
+  run-stride: 2.5
   sound: entity.bee
   flying: true
-  ground-offset: 1.03
+  ground-offset: 1.55
 
 ciempies:
   name: "Ciempiés Devorador"
   faction: insectos
-  scale: 0.95
+  scale: 1.425
   health: 58
   damage: 7
   speed: 0.29
-  hitbox: [1.1, 1.23]
-  stride: 2.06
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.5, effect: spin}
+  hitbox: [1.66, 1.84]
+  stride: 6.18
+  attack: {hit: 0.394, effect: melee}
+  special: {hit: 0.67, effect: spin}
+  attack2: {hit: 0.482, effect: melee}
+  attack-rest: 10
+  run-stride: 7.73
   sound: entity.spider
 
 reina_arana:
   name: "Reina Araña"
   faction: insectos
-  scale: 1.35
+  scale: 2.16
   health: 300
   damage: 12
   speed: 0.27
-  hitbox: [1.1, 2.34]
-  stride: 1.3
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.6, effect: slam}
+  hitbox: [1.76, 3.74]
+  stride: 4.16
+  attack: {hit: 0.666, effect: melee}
+  special: {hit: 0.961, effect: slam}
+  attack2: {hit: 0.481, effect: melee}
+  attack-rest: 5
+  run-stride: 5.2
   sound: entity.spider
   boss: true
   summon: arana_cueva
@@ -975,55 +1185,67 @@ reina_arana:
 golem_piedra:
   name: "Gólem de Piedra"
   faction: elementales
-  scale: 1.1
+  scale: 1.65
   health: 140
   damage: 12
   speed: 0.21
-  hitbox: [1.51, 2.51]
-  stride: 1.45
-  attack: {hit: 0.744, effect: melee}
-  special: {hit: 0.72, effect: projectile}
+  hitbox: [2.27, 3.76]
+  stride: 2.17
+  attack: {hit: 0.8, effect: melee}
+  special: {hit: 1.214, effect: projectile}
+  attack2: {hit: 0.675, effect: melee}
+  attack-rest: 12
+  run-stride: 3.2
   sound: entity.iron_golem
   projectile: COBBLESTONE
 
 golem_hierro_viejo:
   name: "Autómata Oxidado"
   faction: elementales
-  scale: 1.05
+  scale: 1.575
   health: 130
   damage: 11
   speed: 0.23
-  hitbox: [1.44, 2.86]
-  stride: 1.28
-  attack: {hit: 0.744, effect: melee}
-  special: {hit: 0.6, effect: spin}
+  hitbox: [2.17, 4.29]
+  stride: 2.22
+  attack: {hit: 0.657, effect: melee}
+  special: {hit: 0.858, effect: spin}
+  attack2: {hit: 0.679, effect: melee}
+  attack-rest: 14
+  run-stride: 3.2
   sound: entity.iron_golem
 
 golem_lava:
   name: "Gólem de Magma"
   faction: elementales
-  scale: 1.15
+  scale: 1.725
   health: 150
   damage: 13
   speed: 0.22
-  hitbox: [1.58, 2.78]
-  stride: 1.51
-  attack: {hit: 0.744, effect: melee}
-  special: {hit: 0.893, effect: slam}
+  hitbox: [2.37, 4.18]
+  stride: 2.27
+  attack: {hit: 0.667, effect: melee}
+  special: {hit: 0.887, effect: slam}
+  attack2: {hit: 0.502, effect: melee}
+  attack-rest: 14
+  run-stride: 4.5
   sound: entity.iron_golem
   particle: FLAME
 
 golem_hielo:
   name: "Gólem de Hielo"
   faction: elementales
-  scale: 1.1
+  scale: 1.65
   health: 130
   damage: 12
   speed: 0.22
-  hitbox: [1.51, 2.97]
-  stride: 1.45
-  attack: {hit: 0.744, effect: melee}
-  special: {hit: 0.72, effect: projectile}
+  hitbox: [2.27, 4.46]
+  stride: 2.17
+  attack: {hit: 0.632, effect: melee}
+  special: {hit: 1.135, effect: projectile}
+  attack2: {hit: 0.748, effect: melee}
+  attack-rest: 13
+  run-stride: 3.2
   sound: entity.iron_golem
   projectile: ICE
   particle: SNOWFLAKE
@@ -1031,27 +1253,33 @@ golem_hielo:
 ent_ancestral:
   name: "Ent Ancestral"
   faction: elementales
-  scale: 1.25
+  scale: 1.875
   health: 170
   damage: 12
   speed: 0.2
-  hitbox: [1.25, 4.35]
-  stride: 1.91
-  attack: {hit: 0.744, effect: melee}
-  special: {hit: 0.893, effect: slam}
+  hitbox: [1.88, 6.52]
+  stride: 2.84
+  attack: {hit: 0.718, effect: melee}
+  special: {hit: 1.002, effect: slam}
+  attack2: {hit: 0.853, effect: melee}
+  attack-rest: 10
+  run-stride: 4.55
   sound: entity.warden
 
 golem_cristal:
   name: "Gólem de Amatista"
   faction: elementales
-  scale: 1.05
+  scale: 1.575
   health: 120
   damage: 11
   speed: 0.24
-  hitbox: [1.46, 2.53]
-  stride: 1.38
-  attack: {hit: 0.744, effect: melee}
-  special: {hit: 0.845, effect: projectile}
+  hitbox: [2.19, 3.79]
+  stride: 2.15
+  attack: {hit: 0.645, effect: melee}
+  special: {hit: 0.979, effect: projectile}
+  attack2: {hit: 0.502, effect: melee}
+  attack-rest: 14
+  run-stride: 3.06
   sound: entity.iron_golem
   projectile: AMETHYST_SHARD
   particle: WITCH
@@ -1059,14 +1287,17 @@ golem_cristal:
 elemental_fuego:
   name: "Elemental de Fuego"
   faction: elementales
-  scale: 0.95
+  scale: 1.425
   health: 60
   damage: 8
   speed: 0.28
-  hitbox: [0.77, 2.53]
-  stride: 2.38
-  attack: {hit: 0.42, effect: melee}
-  special: {hit: 0.704, effect: projectile}
+  hitbox: [1.16, 3.79]
+  stride: 3.03
+  attack: {hit: 0.51, effect: melee}
+  special: {hit: 0.738, effect: projectile}
+  attack2: {hit: 0.389, effect: melee}
+  attack-rest: 12
+  run-stride: 3.92
   sound: entity.blaze
   projectile: FIRE_CHARGE
   particle: FLAME
@@ -1074,14 +1305,17 @@ elemental_fuego:
 elemental_agua:
   name: "Elemental de Agua"
   faction: elementales
-  scale: 0.95
+  scale: 1.425
   health: 64
   damage: 7
   speed: 0.27
-  hitbox: [0.83, 2.47]
-  stride: 2.38
-  attack: {hit: 0.33, effect: melee}
-  special: {hit: 0.704, effect: projectile}
+  hitbox: [1.25, 3.7]
+  stride: 3.03
+  attack: {hit: 0.52, effect: melee}
+  special: {hit: 0.831, effect: projectile}
+  attack2: {hit: 0.582, effect: melee}
+  attack-rest: 5
+  run-stride: 3.92
   sound: entity.drowned
   projectile: HEART_OF_THE_SEA
   particle: SPLASH
@@ -1089,14 +1323,17 @@ elemental_agua:
 elemental_trueno:
   name: "Elemental de Trueno"
   faction: elementales
-  scale: 0.95
+  scale: 1.425
   health: 66
   damage: 9
   speed: 0.3
-  hitbox: [1.37, 2.17]
-  stride: 2.38
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.704, effect: projectile}
+  hitbox: [2.05, 3.25]
+  stride: 3.03
+  attack: {hit: 0.496, effect: melee}
+  special: {hit: 0.676, effect: projectile}
+  attack2: {hit: 0.513, effect: melee}
+  attack-rest: 8
+  run-stride: 3.92
   sound: entity.breeze
   projectile: BLAZE_ROD
   particle: ELECTRIC_SPARK
@@ -1104,14 +1341,17 @@ elemental_trueno:
 coloso_arena:
   name: "Coloso del Templo"
   faction: elementales
-  scale: 1.45
+  scale: 2.32
   health: 380
   damage: 15
   speed: 0.2
-  hitbox: [2.17, 4.07]
-  stride: 2.06
-  attack: {hit: 0.744, effect: melee}
-  special: {hit: 0.893, effect: slam}
+  hitbox: [3.17, 6.52]
+  stride: 3.56
+  attack: {hit: 0.835, effect: melee}
+  special: {hit: 1.442, effect: slam}
+  attack2: {hit: 0.515, effect: melee}
+  attack-rest: 13
+  run-stride: 5.25
   sound: entity.iron_golem
   boss: true
   particle: ASH
@@ -1119,14 +1359,17 @@ coloso_arena:
 slime_acido:
   name: "Slime Ácido"
   faction: pantano
-  scale: 0.85
+  scale: 1.275
   health: 22
   damage: 4
   speed: 0.27
-  hitbox: [0.95, 0.81]
-  stride: 1.27
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.468, effect: projectile}
+  hitbox: [1.43, 1.21]
+  stride: 3.82
+  attack: {hit: 0.442, effect: melee}
+  special: {hit: 0.599, effect: projectile}
+  attack2: {hit: 0.427, effect: melee}
+  attack-rest: 10
+  run-stride: 4.78
   sound: entity.slime
   projectile: SLIME_BALL
   particle: ITEM_SLIME
@@ -1134,28 +1377,34 @@ slime_acido:
 slime_magma:
   name: "Slime de Magma"
   faction: pantano
-  scale: 0.95
+  scale: 1.425
   health: 34
   damage: 6
   speed: 0.26
-  hitbox: [1.01, 1.0]
-  stride: 1.42
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.682, effect: slam}
+  hitbox: [1.51, 1.51]
+  stride: 4.28
+  attack: {hit: 0.612, effect: melee}
+  special: {hit: 0.838, effect: slam}
+  attack2: {hit: 0.465, effect: melee}
+  attack-rest: 7
+  run-stride: 5.34
   sound: entity.magma_cube
   particle: FLAME
 
 rey_slime:
   name: "Rey Slime"
   faction: pantano
-  scale: 1.6
+  scale: 2.56
   health: 260
   damage: 10
   speed: 0.22
-  hitbox: [2.24, 2.01]
-  stride: 2.4
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.682, effect: slam}
+  hitbox: [3.5, 3.22]
+  stride: 7.68
+  attack: {hit: 0.714, effect: melee}
+  special: {hit: 0.979, effect: slam}
+  attack2: {hit: 0.605, effect: melee}
+  attack-rest: 3
+  run-stride: 9.6
   sound: entity.slime
   boss: true
   summon: slime_acido
@@ -1163,28 +1412,34 @@ rey_slime:
 hongo_rojo:
   name: "Hongo Explosivo"
   faction: pantano
-  scale: 0.75
+  scale: 1.125
   health: 20
   damage: 5
   speed: 0.28
-  hitbox: [1.17, 0.99]
-  stride: 1.12
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.682, effect: slam}
+  hitbox: [1.76, 1.48]
+  stride: 3.38
+  attack: {hit: 0.389, effect: melee}
+  special: {hit: 0.736, effect: slam}
+  attack2: {hit: 0.454, effect: melee}
+  attack-rest: 11
+  run-stride: 4.22
   sound: entity.slime
   particle: CRIMSON_SPORE
 
 hongo_azul:
   name: "Hongo Hechicero"
   faction: pantano
-  scale: 0.85
+  scale: 1.275
   health: 32
   damage: 6
   speed: 0.25
-  hitbox: [0.6, 1.92]
-  stride: 1.01
-  attack: {hit: 0.704, effect: projectile}
-  special: {hit: 0.6, effect: projectile}
+  hitbox: [0.9, 2.88]
+  stride: 1.07
+  attack: {hit: 0.582, effect: projectile}
+  special: {hit: 0.744, effect: projectile}
+  attack2: {hit: 0.738, effect: projectile}
+  attack-rest: 30
+  run-stride: 1.48
   sound: entity.drowned
   projectile: GLOW_INK_SAC
   particle: GLOW
@@ -1192,41 +1447,50 @@ hongo_azul:
 planta_carnivora:
   name: "Planta Carnívora"
   faction: pantano
-  scale: 1.05
+  scale: 1.575
   health: 60
   damage: 9
   speed: 0.16
-  hitbox: [1.68, 1.36]
-  stride: 0.57
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.45, effect: projectile}
+  hitbox: [2.52, 2.04]
+  stride: 1.71
+  attack: {hit: 0.588, effect: melee}
+  special: {hit: 0.706, effect: projectile}
+  attack2: {hit: 0.459, effect: melee}
+  attack-rest: 7
+  run-stride: 2.14
   sound: entity.drowned
   projectile: WHEAT_SEEDS
 
 hombre_sapo:
   name: "Hombre Sapo"
   faction: pantano
-  scale: 0.85
+  scale: 1.275
   health: 36
   damage: 6
   speed: 0.29
-  hitbox: [0.89, 1.61]
-  stride: 1.01
-  attack: {hit: 0.33, effect: melee}
-  special: {hit: 0.74, effect: leap}
+  hitbox: [1.34, 2.41]
+  stride: 1.6
+  attack: {hit: 0.37, effect: melee}
+  special: {hit: 0.727, effect: leap}
+  attack2: {hit: 0.48, effect: melee}
+  attack-rest: 9
+  run-stride: 2.4
   sound: entity.frog
 
 hombre_pez:
   name: "Tritón Abisal"
   faction: pantano
-  scale: 0.9
+  scale: 1.35
   health: 46
   damage: 7
   speed: 0.28
-  hitbox: [0.79, 2.29]
-  stride: 1.67
-  attack: {hit: 0.33, effect: melee}
-  special: {hit: 0.6, effect: projectile}
+  hitbox: [1.18, 3.43]
+  stride: 2.5
+  attack: {hit: 0.515, effect: melee}
+  special: {hit: 0.708, effect: projectile}
+  attack2: {hit: 0.37, effect: melee}
+  attack-rest: 8
+  run-stride: 4.42
   sound: entity.drowned
   projectile: TRIDENT
   particle: SPLASH
@@ -1234,147 +1498,177 @@ hombre_pez:
 capitan_pirata:
   name: "Capitán Pirata"
   faction: pantano
-  scale: 0.92
+  scale: 1.38
   health: 75
   damage: 8
   speed: 0.28
-  hitbox: [0.81, 2.28]
-  stride: 1.71
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.5, effect: spin}
+  hitbox: [1.21, 3.42]
+  stride: 2.56
+  attack: {hit: 0.37, effect: melee}
+  special: {hit: 0.858, effect: spin}
+  attack2: {hit: 0.608, effect: melee}
+  attack-rest: 11
+  run-stride: 4.2
   sound: entity.vindicator
 
 mimico:
   name: "Cofre Mímico"
   faction: pantano
-  scale: 0.95
+  scale: 1.425
   health: 50
   damage: 9
   speed: 0.27
-  hitbox: [1.12, 1.03]
-  stride: 1.3
-  attack: {hit: 0.32, effect: melee}
-  special: {hit: 0.74, effect: leap}
+  hitbox: [1.67, 1.55]
+  stride: 2.6
+  attack: {hit: 0.442, effect: melee}
+  special: {hit: 0.67, effect: leap}
+  attack2: {hit: 0.566, effect: melee}
+  attack-rest: 8
+  run-stride: 3.25
   sound: entity.shulker
 
 dragon_rojo:
   name: "Dragón Rojo Joven"
   faction: mitos
-  scale: 1.05
+  scale: 1.575
   health: 110
   damage: 10
   speed: 0.3
-  hitbox: [1.18, 0.99]
-  stride: 3.56
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.624, effect: breath}
+  hitbox: [1.77, 1.48]
+  stride: 7.11
+  attack: {hit: 0.486, effect: melee}
+  special: {hit: 0.782, effect: breath}
+  attack2: {hit: 0.599, effect: melee}
+  attack-rest: 6
+  run-stride: 8.89
   sound: entity.phantom
   flying: true
-  ground-offset: 1.44
+  ground-offset: 2.17
   particle: FLAME
 
 dragon_hielo:
   name: "Dragón de Escarcha"
   faction: mitos
-  scale: 1.05
+  scale: 1.575
   health: 110
   damage: 10
   speed: 0.3
-  hitbox: [1.18, 0.99]
-  stride: 3.56
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.624, effect: breath}
+  hitbox: [1.77, 1.48]
+  stride: 7.11
+  attack: {hit: 0.47, effect: melee}
+  special: {hit: 0.758, effect: breath}
+  attack2: {hit: 0.638, effect: melee}
+  attack-rest: 6
+  run-stride: 8.89
   sound: entity.phantom
   flying: true
-  ground-offset: 1.44
+  ground-offset: 2.17
   particle: SNOWFLAKE
 
 grifo:
   name: "Grifo Real"
   faction: mitos
-  scale: 1.0
+  scale: 1.5
   health: 90
   damage: 9
   speed: 0.32
-  hitbox: [1.06, 0.94]
-  stride: 3.76
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.64, effect: leap}
+  hitbox: [1.59, 1.41]
+  stride: 7.53
+  attack: {hit: 0.549, effect: melee}
+  special: {hit: 0.785, effect: leap}
+  attack2: {hit: 0.577, effect: melee}
+  attack-rest: 6
+  run-stride: 9.41
   sound: entity.phantom
   flying: true
-  ground-offset: 1.25
+  ground-offset: 1.88
 
 fenix:
   name: "Fénix"
   faction: mitos
-  scale: 0.95
+  scale: 1.425
   health: 80
   damage: 9
   speed: 0.33
-  hitbox: [0.89, 0.78]
-  stride: 3.2
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.624, effect: breath}
+  hitbox: [1.34, 1.17]
+  stride: 6.4
+  attack: {hit: 0.549, effect: melee}
+  special: {hit: 0.682, effect: breath}
+  attack2: {hit: 0.521, effect: melee}
+  attack-rest: 7
+  run-stride: 8.0
   sound: entity.phantom
   flying: true
-  ground-offset: 1.31
+  ground-offset: 1.96
   particle: FLAME
 
 ojo_flotante:
   name: "Observador"
   faction: mitos
-  scale: 0.95
+  scale: 1.425
   health: 56
   damage: 8
   speed: 0.26
-  hitbox: [1.42, 1.23]
-  stride: 2.67
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.572, effect: projectile}
+  hitbox: [2.14, 1.84]
+  stride: 5.33
+  attack: {hit: 0.437, effect: melee}
+  special: {hit: 0.825, effect: projectile}
+  attack2: {hit: 0.41, effect: melee}
+  attack-rest: 10
+  run-stride: 6.67
   sound: entity.guardian
   flying: true
-  ground-offset: 0.95
+  ground-offset: 1.43
   projectile: ENDER_EYE
   particle: WITCH
 
 minotauro:
   name: "Minotauro"
   faction: mitos
-  scale: 1.15
+  scale: 1.725
   health: 130
   damage: 13
   speed: 0.28
-  hitbox: [1.51, 3.35]
-  stride: 2.44
-  attack: {hit: 0.47, effect: melee}
-  special: {hit: 0.72, effect: charge}
+  hitbox: [2.26, 5.02]
+  stride: 3.8
+  attack: {hit: 0.622, effect: melee}
+  special: {hit: 0.792, effect: charge}
+  attack2: {hit: 0.622, effect: melee}
+  attack-rest: 9
+  run-stride: 6.0
   sound: entity.ravager
 
 ciclope:
   name: "Cíclope"
   faction: mitos
-  scale: 1.4
+  scale: 2.1
   health: 180
   damage: 14
   speed: 0.22
-  hitbox: [2.01, 4.13]
-  stride: 2.15
-  attack: {hit: 0.744, effect: melee}
-  special: {hit: 0.72, effect: projectile}
+  hitbox: [2.87, 6.19]
+  stride: 3.22
+  attack: {hit: 0.778, effect: melee}
+  special: {hit: 1.221, effect: projectile}
+  attack2: {hit: 0.68, effect: melee}
+  attack-rest: 12
+  run-stride: 4.75
   sound: entity.ravager
   projectile: COBBLESTONE
 
 gorgona:
   name: "Gorgona"
   faction: mitos
-  scale: 0.98
+  scale: 1.47
   health: 95
   damage: 9
   speed: 0.27
-  hitbox: [0.73, 2.45]
-  stride: 2.08
-  attack: {hit: 0.42, effect: melee}
-  special: {hit: 0.704, effect: projectile}
+  hitbox: [1.1, 3.67]
+  stride: 3.12
+  attack: {hit: 0.498, effect: melee}
+  special: {hit: 0.769, effect: projectile}
+  attack2: {hit: 0.421, effect: melee}
+  attack-rest: 12
+  run-stride: 3.86
   sound: entity.elder_guardian
   projectile: ENDER_EYE
   particle: ITEM_SLIME
@@ -1382,28 +1676,34 @@ gorgona:
 centauro:
   name: "Centauro Guardián"
   faction: mitos
-  scale: 1.0
+  scale: 1.5
   health: 100
   damage: 9
   speed: 0.33
-  hitbox: [0.81, 2.56]
-  stride: 2.25
-  attack: {hit: 0.62, effect: projectile}
-  special: {hit: 0.6, effect: charge}
+  hitbox: [1.22, 3.84]
+  stride: 3.17
+  attack: {hit: 0.614, effect: projectile}
+  special: {hit: 0.655, effect: charge}
+  attack2: {hit: 0.614, effect: projectile}
+  attack-rest: 30
+  run-stride: 7.97
   sound: entity.horse
   projectile: ARROW
 
 senor_demonio:
   name: "Señor Demonio"
   faction: mitos
-  scale: 1.35
+  scale: 2.16
   health: 420
   damage: 16
   speed: 0.27
-  hitbox: [1.77, 4.25]
-  stride: 3.22
-  attack: {hit: 0.47, effect: melee}
-  special: {hit: 0.756, effect: roar}
+  hitbox: [2.83, 6.79]
+  stride: 4.41
+  attack: {hit: 0.61, effect: melee}
+  special: {hit: 0.815, effect: roar}
+  attack2: {hit: 0.61, effect: melee}
+  attack-rest: 9
+  run-stride: 8.46
   sound: entity.ravager
   boss: true
   particle: FLAME
@@ -1412,103 +1712,124 @@ senor_demonio:
 tiburon_aereo:
   name: "Tiburón de Tierra"
   faction: oceano
-  scale: 1.05
+  scale: 1.575
   health: 62
   damage: 9
   speed: 0.33
-  hitbox: [1.12, 1.05]
-  stride: 3.0
-  attack: {hit: 0.338, effect: melee}
-  special: {hit: 0.64, effect: leap}
+  hitbox: [1.67, 1.57]
+  stride: 6.0
+  attack: {hit: 0.437, effect: melee}
+  special: {hit: 0.766, effect: leap}
+  attack2: {hit: 0.594, effect: melee}
+  attack-rest: 8
+  run-stride: 7.5
   sound: entity.dolphin
   flying: true
-  ground-offset: 0.98
+  ground-offset: 1.48
   particle: SPLASH
 
 pez_linterna:
   name: "Pez Linterna Abisal"
   faction: oceano
-  scale: 0.95
+  scale: 1.425
   health: 48
   damage: 8
   speed: 0.27
-  hitbox: [1.25, 1.06]
-  stride: 3.0
-  attack: {hit: 0.338, effect: melee}
-  special: {hit: 0.52, effect: projectile}
+  hitbox: [1.87, 1.59]
+  stride: 6.0
+  attack: {hit: 0.437, effect: melee}
+  special: {hit: 0.874, effect: projectile}
+  attack2: {hit: 0.464, effect: melee}
+  attack-rest: 10
+  run-stride: 7.5
   sound: entity.guardian
   flying: true
-  ground-offset: 0.83
+  ground-offset: 1.25
   projectile: GLOWSTONE_DUST
   particle: GLOW
 
 pulpo_pirata:
   name: "Pulpo Pirata"
   faction: oceano
-  scale: 0.9
+  scale: 1.35
   health: 50
   damage: 7
   speed: 0.28
-  hitbox: [0.96, 1.61]
-  stride: 1.61
-  attack: {hit: 0.416, effect: melee}
-  special: {hit: 0.5, effect: spin}
+  hitbox: [1.43, 2.41]
+  stride: 4.83
+  attack: {hit: 0.504, effect: melee}
+  special: {hit: 0.671, effect: spin}
+  attack2: {hit: 0.56, effect: melee}
+  attack-rest: 11
+  run-stride: 6.03
   sound: entity.squid
 
 medusa_electrica:
   name: "Medusa Eléctrica"
   faction: oceano
-  scale: 0.95
+  scale: 1.425
   health: 40
   damage: 7
   speed: 0.25
-  hitbox: [1.37, 0.78]
-  stride: 3
-  attack: {hit: 0.416, effect: melee}
-  special: {hit: 0.52, effect: projectile}
+  hitbox: [2.05, 1.17]
+  stride: 6
+  attack: {hit: 0.673, effect: melee}
+  special: {hit: 0.961, effect: projectile}
+  attack2: {hit: 0.588, effect: melee}
+  attack-rest: 8
+  run-stride: 7.5
   sound: entity.squid
   flying: true
-  ground-offset: 1.31
+  ground-offset: 1.96
   projectile: PRISMARINE_CRYSTALS
   particle: ELECTRIC_SPARK
 
 cangrejo_ermitano:
   name: "Cangrejo Ermitaño"
   faction: oceano
-  scale: 0.85
+  scale: 1.275
   health: 54
   damage: 6
   speed: 0.24
-  hitbox: [0.58, 1.78]
-  stride: 0.58
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.6, effect: slam}
+  hitbox: [0.88, 2.67]
+  stride: 1.75
+  attack: {hit: 0.394, effect: melee}
+  special: {hit: 0.651, effect: slam}
+  attack2: {hit: 0.394, effect: melee}
+  attack-rest: 13
+  run-stride: 2.19
   sound: entity.drowned
 
 grumete_esqueleto:
   name: "Bucanero Esqueleto"
   faction: oceano
-  scale: 0.85
+  scale: 1.275
   health: 30
   damage: 6
   speed: 0.31
-  hitbox: [0.66, 1.81]
-  stride: 1.46
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.74, effect: leap}
+  hitbox: [0.99, 2.72]
+  stride: 1.95
+  attack: {hit: 0.492, effect: melee}
+  special: {hit: 0.703, effect: leap}
+  attack2: {hit: 0.38, effect: melee}
+  attack-rest: 12
+  run-stride: 3.6
   sound: entity.skeleton
 
 canon_viviente:
   name: "Cañón Viviente"
   faction: oceano
-  scale: 0.95
+  scale: 1.425
   health: 70
   damage: 10
   speed: 0.24
-  hitbox: [0.95, 1.38]
-  stride: 1.68
-  attack: {hit: 0.4, effect: projectile}
-  special: {hit: 0.62, effect: charge}
+  hitbox: [1.43, 2.06]
+  stride: 5.04
+  attack: {hit: 0.545, effect: projectile}
+  special: {hit: 1.339, effect: charge}
+  attack2: {hit: 0.749, effect: projectile}
+  attack-rest: 24
+  run-stride: 6.3
   sound: entity.iron_golem
   projectile: FIRE_CHARGE
   particle: SMOKE
@@ -1516,47 +1837,56 @@ canon_viviente:
 mantarraya:
   name: "Mantarraya Fantasma"
   faction: oceano
-  scale: 1.0
+  scale: 1.5
   health: 46
   damage: 7
   speed: 0.33
-  hitbox: [1.19, 0.6]
-  stride: 4.0
-  attack: {hit: 0.385, effect: melee}
-  special: {hit: 0.64, effect: leap}
+  hitbox: [1.78, 0.88]
+  stride: 8.0
+  attack: {hit: 0.535, effect: melee}
+  special: {hit: 0.884, effect: leap}
+  attack2: {hit: 0.65, effect: melee}
+  attack-rest: 6
+  run-stride: 10.0
   sound: entity.dolphin
   flying: true
-  ground-offset: 1.06
+  ground-offset: 1.59
   particle: BUBBLE_POP
 
 caballito_mar:
   name: "Caballito de Mar Real"
   faction: oceano
-  scale: 0.95
+  scale: 1.425
   health: 44
   damage: 6
   speed: 0.28
-  hitbox: [1.01, 1.95]
-  stride: 2.6
-  attack: {hit: 0.338, effect: melee}
-  special: {hit: 0.52, effect: projectile}
+  hitbox: [1.51, 2.93]
+  stride: 5.2
+  attack: {hit: 0.481, effect: melee}
+  special: {hit: 0.905, effect: projectile}
+  attack2: {hit: 0.616, effect: melee}
+  attack-rest: 7
+  run-stride: 6.5
   sound: entity.dolphin
   flying: true
-  ground-offset: 0.47
+  ground-offset: 0.71
   projectile: NAUTILUS_SHELL
   particle: SPLASH
 
 kraken:
   name: "Kraken"
   faction: oceano
-  scale: 1.7
+  scale: 2.72
   health: 420
   damage: 14
   speed: 0.22
-  hitbox: [2.6, 4.29]
-  stride: 3.74
-  attack: {hit: 0.416, effect: melee}
-  special: {hit: 0.66, effect: slam}
+  hitbox: [3.72, 6.87]
+  stride: 11.97
+  attack: {hit: 0.661, effect: melee}
+  special: {hit: 1.19, effect: slam}
+  attack2: {hit: 0.754, effect: melee}
+  attack-rest: 5
+  run-stride: 14.96
   sound: entity.elder_guardian
   boss: true
   particle: SPLASH
@@ -1565,28 +1895,34 @@ kraken:
 guardia_anubis:
   name: "Guardia de Anubis"
   faction: desierto
-  scale: 0.98
+  scale: 1.47
   health: 64
   damage: 8
   speed: 0.28
-  hitbox: [0.92, 2.75]
-  stride: 2.08
-  attack: {hit: 0.396, effect: melee}
-  special: {hit: 0.6, effect: spin}
+  hitbox: [1.38, 4.13]
+  stride: 3.2
+  attack: {hit: 0.415, effect: melee}
+  special: {hit: 0.858, effect: spin}
+  attack2: {hit: 0.65, effect: melee}
+  attack-rest: 9
+  run-stride: 5.5
   sound: entity.husk
   particle: ASH
 
 sacerdote_horus:
   name: "Sacerdote de Horus"
   faction: desierto
-  scale: 0.92
+  scale: 1.38
   health: 52
   damage: 7
   speed: 0.27
-  hitbox: [0.72, 2.61]
-  stride: 1.71
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.704, effect: projectile}
+  hitbox: [1.08, 3.91]
+  stride: 2.19
+  attack: {hit: 0.535, effect: melee}
+  special: {hit: 0.905, effect: projectile}
+  attack2: {hit: 0.616, effect: melee}
+  attack-rest: 7
+  run-stride: 4.2
   sound: entity.husk
   projectile: GOLD_NUGGET
   particle: WAX_ON
@@ -1594,81 +1930,99 @@ sacerdote_horus:
 guerrero_cobra:
   name: "Guerrero Cobra"
   faction: desierto
-  scale: 0.95
+  scale: 1.425
   health: 58
   damage: 8
   speed: 0.28
-  hitbox: [0.77, 2.02]
-  stride: 2.02
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.33, effect: heavy}
+  hitbox: [1.16, 3.03]
+  stride: 3.03
+  attack: {hit: 0.395, effect: melee}
+  special: {hit: 0.588, effect: heavy}
+  attack2: {hit: 0.539, effect: melee}
+  attack-rest: 11
+  run-stride: 3.74
   sound: entity.husk
 
 esfinge:
   name: "Esfinge"
   faction: desierto
-  scale: 1.15
+  scale: 1.725
   health: 130
   damage: 10
   speed: 0.25
-  hitbox: [1.25, 2.76]
-  stride: 1.29
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.64, effect: slam}
+  hitbox: [1.88, 4.15]
+  stride: 2.06
+  attack: {hit: 0.502, effect: melee}
+  special: {hit: 0.941, effect: slam}
+  attack2: {hit: 0.69, effect: melee}
+  attack-rest: 5
+  run-stride: 5.65
   sound: entity.ravager
   particle: ASH
 
 cactus_boxeador:
   name: "Cactus Boxeador"
   faction: desierto
-  scale: 0.85
+  scale: 1.275
   health: 38
   damage: 6
   speed: 0.28
-  hitbox: [0.84, 1.91]
-  stride: 0.79
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.6, effect: projectile}
+  hitbox: [1.26, 2.86]
+  stride: 1.25
+  attack: {hit: 0.496, effect: melee}
+  special: {hit: 0.52, effect: projectile}
+  attack2: {hit: 0.513, effect: melee}
+  attack-rest: 8
+  run-stride: 1.86
   sound: entity.husk
   projectile: CACTUS
 
 camello_guerra:
   name: "Camello de Guerra"
   faction: desierto
-  scale: 1.05
+  scale: 1.575
   health: 76
   damage: 8
   speed: 0.29
-  hitbox: [1.31, 2.83]
-  stride: 2.23
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.7, effect: charge}
+  hitbox: [1.97, 4.24]
+  stride: 3.55
+  attack: {hit: 0.459, effect: melee}
+  special: {hit: 0.768, effect: charge}
+  attack2: {hit: 0.745, effect: melee}
+  attack-rest: 4
+  run-stride: 5.6
   sound: entity.camel
 
 bandido_dunas:
   name: "Bandido de las Dunas"
   faction: desierto
-  scale: 0.88
+  scale: 1.32
   health: 40
   damage: 7
   speed: 0.32
-  hitbox: [0.69, 2.18]
-  stride: 1.52
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.74, effect: leap}
+  hitbox: [1.03, 3.27]
+  stride: 1.89
+  attack: {hit: 0.57, effect: melee}
+  special: {hit: 0.655, effect: leap}
+  attack2: {hit: 0.498, effect: melee}
+  attack-rest: 10
+  run-stride: 3.47
   sound: entity.pillager
 
 genio_lampara:
   name: "Genio de la Lámpara"
   faction: desierto
-  scale: 1.05
+  scale: 1.575
   health: 86
   damage: 9
   speed: 0.28
-  hitbox: [1.18, 2.82]
-  stride: 2.62
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.704, effect: projectile}
+  hitbox: [1.77, 4.23]
+  stride: 3.35
+  attack: {hit: 0.45, effect: melee}
+  special: {hit: 0.864, effect: projectile}
+  attack2: {hit: 0.57, effect: melee}
+  attack-rest: 8
+  run-stride: 4.33
   sound: entity.evoker
   projectile: ENDER_EYE
   particle: WITCH
@@ -1676,28 +2030,34 @@ genio_lampara:
 gusano_arena:
   name: "Gusano de Arena"
   faction: desierto
-  scale: 1.35
+  scale: 2.025
   health: 120
   damage: 12
   speed: 0.26
-  hitbox: [1.18, 1.74]
-  stride: 2.51
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.5, effect: spin}
+  hitbox: [1.77, 2.62]
+  stride: 7.53
+  attack: {hit: 0.661, effect: melee}
+  special: {hit: 0.88, effect: spin}
+  attack2: {hit: 0.633, effect: melee}
+  attack-rest: 3
+  run-stride: 9.42
   sound: entity.ravager
   particle: ASH
 
 faraon_eterno:
   name: "Faraón Eterno"
   faction: desierto
-  scale: 1.2
+  scale: 1.92
   health: 380
   damage: 13
   speed: 0.25
-  hitbox: [1.27, 4.15]
-  stride: 2.54
-  attack: {hit: 0.47, effect: melee}
-  special: {hit: 1.152, effect: summon}
+  hitbox: [2.04, 6.63]
+  stride: 3.49
+  attack: {hit: 0.61, effect: melee}
+  special: {hit: 1.293, effect: summon}
+  attack2: {hit: 0.7, effect: melee}
+  attack-rest: 7
+  run-stride: 6.68
   sound: entity.husk
   boss: true
   particle: WAX_ON
@@ -1706,27 +2066,33 @@ faraon_eterno:
 vikingo_hachero:
   name: "Vikingo Hachero"
   faction: vikingos
-  scale: 0.92
+  scale: 1.38
   health: 58
   damage: 8
   speed: 0.28
-  hitbox: [0.92, 2.17]
-  stride: 1.58
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.63, effect: roar}
+  hitbox: [1.38, 3.26]
+  stride: 2.38
+  attack: {hit: 0.577, effect: melee}
+  special: {hit: 0.775, effect: roar}
+  attack2: {hit: 0.639, effect: melee}
+  attack-rest: 7
+  run-stride: 3.9
   sound: entity.vindicator
 
 valquiria:
   name: "Valquiria"
   faction: vikingos
-  scale: 0.95
+  scale: 1.425
   health: 72
   damage: 9
   speed: 0.32
-  hitbox: [0.74, 2.44]
-  stride: 1.89
-  attack: {hit: 0.33, effect: melee}
-  special: {hit: 0.6, effect: projectile}
+  hitbox: [1.11, 3.67]
+  stride: 2.43
+  attack: {hit: 0.37, effect: melee}
+  special: {hit: 0.654, effect: projectile}
+  attack2: {hit: 0.564, effect: melee}
+  attack-rest: 10
+  run-stride: 4.65
   sound: entity.vindicator
   projectile: TRIDENT
   particle: END_ROD
@@ -1734,27 +2100,33 @@ valquiria:
 ulfhednar:
   name: "Guerrero Piel de Oso"
   faction: vikingos
-  scale: 0.98
+  scale: 1.47
   health: 80
   damage: 10
   speed: 0.31
-  hitbox: [1.1, 2.58]
-  stride: 1.69
-  attack: {hit: 0.504, effect: melee}
-  special: {hit: 0.756, effect: roar}
+  hitbox: [1.65, 3.87]
+  stride: 2.63
+  attack: {hit: 0.51, effect: melee}
+  special: {hit: 0.67, effect: roar}
+  attack2: {hit: 0.395, effect: melee}
+  attack-rest: 14
+  run-stride: 6.31
   sound: entity.wolf
 
 escaldo:
   name: "Escaldo Tormentoso"
   faction: vikingos
-  scale: 0.88
+  scale: 1.32
   health: 42
   damage: 6
   speed: 0.28
-  hitbox: [0.69, 2.27]
-  stride: 1.52
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.704, effect: projectile}
+  hitbox: [1.03, 3.41]
+  stride: 2.01
+  attack: {hit: 0.543, effect: melee}
+  special: {hit: 0.816, effect: projectile}
+  attack2: {hit: 0.432, effect: melee}
+  attack-rest: 10
+  run-stride: 3.43
   sound: entity.vindicator
   projectile: NOTE_BLOCK
   particle: NOTE
@@ -1762,85 +2134,103 @@ escaldo:
 mamut:
   name: "Mamut Lanudo"
   faction: vikingos
-  scale: 1.35
+  scale: 2.025
   health: 170
   damage: 13
   speed: 0.24
-  hitbox: [1.86, 3.51]
-  stride: 1.65
-  attack: {hit: 0.44, effect: melee}
-  special: {hit: 0.64, effect: slam}
+  hitbox: [2.77, 5.27]
+  stride: 2.18
+  attack: {hit: 0.605, effect: melee}
+  special: {hit: 1.075, effect: slam}
+  attack2: {hit: 0.7, effect: melee}
+  attack-rest: 6
+  run-stride: 7.11
   sound: entity.ravager
 
 morsa_colmillos:
   name: "Morsa Colmilluda"
   faction: vikingos
-  scale: 1.05
+  scale: 1.575
   health: 90
   damage: 9
   speed: 0.21
-  hitbox: [1.18, 1.71]
-  stride: 0.36
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.64, effect: slam}
+  hitbox: [1.77, 2.56]
+  stride: 0.69
+  attack: {hit: 0.459, effect: melee}
+  special: {hit: 0.977, effect: slam}
+  attack2: {hit: 0.566, effect: melee}
+  attack-rest: 7
+  run-stride: 1.21
   sound: entity.polar_bear
 
 gigante_escarcha:
   name: "Gigante de Escarcha"
   faction: vikingos
-  scale: 1.45
+  scale: 2.175
   health: 200
   damage: 14
   speed: 0.21
-  hitbox: [2.45, 4.28]
-  stride: 2.38
-  attack: {hit: 0.744, effect: melee}
-  special: {hit: 0.893, effect: slam}
+  hitbox: [2.98, 6.41]
+  stride: 3.58
+  attack: {hit: 0.79, effect: melee}
+  special: {hit: 1.079, effect: slam}
+  attack2: {hit: 0.79, effect: melee}
+  attack-rest: 10
+  run-stride: 5.27
   sound: entity.vindicator
   particle: SNOWFLAKE
 
 draugr:
   name: "Draugr"
   faction: vikingos
-  scale: 0.95
+  scale: 1.425
   health: 66
   damage: 9
   speed: 0.25
-  hitbox: [0.89, 2.3]
-  stride: 1.76
-  attack: {hit: 0.47, effect: melee}
-  special: {hit: 0.72, effect: charge}
+  hitbox: [1.34, 3.45]
+  stride: 2.02
+  attack: {hit: 0.616, effect: melee}
+  special: {hit: 1.23, effect: charge}
+  attack2: {hit: 0.682, effect: melee}
+  attack-rest: 9
+  run-stride: 4.34
   sound: entity.drowned
   particle: SOUL
 
 drakkar_maldito:
   name: "Drakkar Maldito"
   faction: vikingos
-  scale: 1.15
+  scale: 1.725
   health: 110
   damage: 10
   speed: 0.27
-  hitbox: [1.58, 1.42]
-  stride: 2.6
-  attack: {hit: 0.338, effect: melee}
-  special: {hit: 0.52, effect: projectile}
+  hitbox: [2.37, 2.13]
+  stride: 5.2
+  attack: {hit: 0.556, effect: melee}
+  special: {hit: 1.054, effect: projectile}
+  attack2: {hit: 0.711, effect: melee}
+  attack-rest: 4
+  run-stride: 6.5
   sound: entity.iron_golem
   flying: true
-  ground-offset: 0.86
+  ground-offset: 1.29
   projectile: FIRE_CHARGE
   particle: SNOWFLAKE
 
 serpiente_mundo:
   name: "Serpiente del Fin del Mundo"
   faction: vikingos
-  scale: 1.9
+  scale: 3.04
   health: 460
   damage: 15
   speed: 0.25
-  hitbox: [1.42, 2.46]
-  stride: 5.3
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.45, effect: projectile}
+  hitbox: [2.28, 3.93]
+  stride: 16.96
+  attack: {hit: 0.616, effect: melee}
+  special: {hit: 1.362, effect: projectile}
+  attack2: {hit: 0.75, effect: melee}
+  attack-rest: 3
+  run-stride: 21.2
   sound: entity.elder_guardian
   boss: true
   projectile: SNOWBALL
@@ -1850,17 +2240,17 @@ serpiente_mundo:
 diablillo:
   name: "Diablillo"
   faction: infierno
-  scale: 0.6
+  scale: 0.9
   health: 20
   damage: 4
   speed: 0.34
-  hitbox: [0.5, 1.22]
-  stride: 0.78
+  hitbox: [0.52, 1.83]
+  stride: 1.17
   attack: {hit: 0.298, effect: melee}
   special: {hit: 0.609, effect: projectile}
   attack2: {hit: 0.495, effect: melee}
   attack-rest: 11
-  run-stride: 1.8
+  run-stride: 2.7
   sound: entity.blaze
   projectile: FIRE_CHARGE
   particle: FLAME
@@ -1868,133 +2258,133 @@ diablillo:
 cerbero:
   name: "Cerbero"
   faction: infierno
-  scale: 1.2
+  scale: 1.8
   health: 150
   damage: 12
   speed: 0.3
-  hitbox: [1.43, 2.6]
-  stride: 2.28
+  hitbox: [2.14, 3.9]
+  stride: 3.42
   attack: {hit: 0.437, effect: melee}
   special: {hit: 0.68, effect: breath}
   attack2: {hit: 0.58, effect: melee}
   attack-rest: 6
-  run-stride: 5.52
+  run-stride: 8.28
   sound: entity.wolf
   particle: FLAME
 
 verdugo_infernal:
   name: "Verdugo Infernal"
   faction: infierno
-  scale: 1.08
+  scale: 1.62
   health: 110
   damage: 12
   speed: 0.24
-  hitbox: [1.76, 3.15]
-  stride: 1.62
+  hitbox: [2.6, 4.72]
+  stride: 2.43
   attack: {hit: 0.75, effect: melee}
   special: {hit: 0.736, effect: spin}
   attack2: {hit: 0.594, effect: melee}
   attack-rest: 14
-  run-stride: 2.81
+  run-stride: 4.21
   sound: entity.blaze
 
 calavera_ardiente:
   name: "Calavera Ardiente"
   faction: infierno
-  scale: 0.95
+  scale: 1.425
   health: 34
   damage: 7
   speed: 0.33
-  hitbox: [1.13, 1.0]
-  stride: 2.47
+  hitbox: [1.69, 1.51]
+  stride: 3.71
   attack: {hit: 0.36, effect: melee}
   special: {hit: 0.616, effect: projectile}
   attack2: {hit: 0.55, effect: melee}
   attack-rest: 10
-  run-stride: 2.47
+  run-stride: 3.71
   sound: entity.blaze
   flying: true
-  ground-offset: 1.07
+  ground-offset: 1.6
   projectile: FIRE_CHARGE
   particle: FLAME
 
 gargola:
   name: "Gárgola"
   faction: infierno
-  scale: 1.0
+  scale: 1.5
   health: 90
   damage: 10
   speed: 0.28
-  hitbox: [1.0, 2.16]
-  stride: 1.6
+  hitbox: [1.5, 3.24]
+  stride: 2.4
   attack: {hit: 0.38, effect: melee}
   special: {hit: 0.91, effect: leap}
   attack2: {hit: 0.54, effect: melee}
   attack-rest: 11
-  run-stride: 3.4
+  run-stride: 5.1
   sound: entity.blaze
 
 corcel_pesadilla:
   name: "Corcel de Pesadilla"
   faction: infierno
-  scale: 1.08
+  scale: 1.62
   health: 84
   damage: 9
   speed: 0.36
-  hitbox: [0.85, 2.93]
-  stride: 2.81
+  hitbox: [1.28, 4.4]
+  stride: 4.21
   attack: {hit: 0.609, effect: melee}
   special: {hit: 0.7, effect: charge}
   attack2: {hit: 0.504, effect: melee}
   attack-rest: 9
-  run-stride: 6.48
+  run-stride: 9.72
   sound: entity.skeleton_horse
   particle: FLAME
 
 jaula_almas:
   name: "Jaula de Almas"
   faction: infierno
-  scale: 0.95
+  scale: 1.425
   health: 56
   damage: 7
   speed: 0.25
-  hitbox: [1.25, 1.73]
-  stride: 2.28
+  hitbox: [1.87, 2.6]
+  stride: 3.42
   attack: {hit: 0.55, effect: melee}
   special: {hit: 0.798, effect: projectile}
   attack2: {hit: 0.383, effect: melee}
   attack-rest: 7
-  run-stride: 2.47
+  run-stride: 3.71
   sound: entity.vex
   flying: true
-  ground-offset: 0.83
+  ground-offset: 1.25
   projectile: ENDER_PEARL
   particle: SOUL
 
 demonio_gloton:
   name: "Demonio Glotón"
   faction: infierno
-  scale: 1.15
+  scale: 1.725
   health: 140
   damage: 11
   speed: 0.22
-  hitbox: [1.85, 2.57]
-  stride: 1.26
+  hitbox: [2.6, 3.86]
+  stride: 1.9
   attack: {hit: 0.456, effect: melee}
   special: {hit: 0.824, effect: heavy}
   attack2: {hit: 0.69, effect: melee}
   attack-rest: 14
-  run-stride: 2.18
+  run-stride: 3.28
   sound: entity.hoglin
 
 rueda_infernal:
   name: "Rueda Infernal"
   faction: infierno
-  scale: 1.0
+  scale: 1.5
   health: 66
   damage: 9
   speed: 0.35
-  hitbox: [1.12, 2.29]
+  hitbox: [1.69, 3.44]
   stride: 5.1
   attack: {hit: 0.456, effect: melee}
   special: {hit: 0.748, effect: leap}
@@ -2003,23 +2393,23 @@ rueda_infernal:
   run-stride: 10.2
   sound: entity.blaze
   flying: true
-  ground-offset: 0.25
+  ground-offset: 0.38
   particle: FLAME
 
 carnero_infernal:
   name: "Archiduque de las Llamas"
   faction: infierno
-  scale: 1.4
+  scale: 2.24
   health: 450
   damage: 15
   speed: 0.27
-  hitbox: [1.75, 4.92]
-  stride: 2.8
+  hitbox: [2.8, 7.87]
+  stride: 4.48
   attack: {hit: 0.567, effect: melee}
   special: {hit: 1.14, effect: summon}
   attack2: {hit: 0.824, effect: melee}
   attack-rest: 7
-  run-stride: 5.6
+  run-stride: 8.96
   sound: entity.blaze
   boss: true
   particle: FLAME
@@ -2028,14 +2418,17 @@ carnero_infernal:
 hada:
   name: "Hada Traviesa"
   faction: hadas
-  scale: 0.55
+  scale: 0.825
   health: 14
   damage: 4
   speed: 0.36
-  hitbox: [0.5, 1.24]
-  stride: 1.09
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.704, effect: projectile}
+  hitbox: [0.5, 1.85]
+  stride: 1.73
+  attack: {hit: 0.389, effect: melee}
+  special: {hit: 0.651, effect: projectile}
+  attack2: {hit: 0.566, effect: melee}
+  attack-rest: 11
+  run-stride: 2.48
   sound: entity.allay
   projectile: GLOWSTONE_DUST
   particle: END_ROD
@@ -2043,42 +2436,51 @@ hada:
 fauno:
   name: "Fauno Bailarín"
   faction: hadas
-  scale: 0.85
+  scale: 1.275
   health: 40
   damage: 6
   speed: 0.33
-  hitbox: [0.71, 1.88]
-  stride: 1.46
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.74, effect: leap}
+  hitbox: [1.07, 2.82]
+  stride: 1.95
+  attack: {hit: 0.36, effect: melee}
+  special: {hit: 0.641, effect: leap}
+  attack2: {hit: 0.496, effect: melee}
+  attack-rest: 11
+  run-stride: 3.32
   sound: entity.allay
   particle: NOTE
 
 unicornio:
   name: "Unicornio Lunar"
   faction: hadas
-  scale: 1.0
+  scale: 1.5
   health: 70
   damage: 8
   speed: 0.36
-  hitbox: [0.75, 2.94]
-  stride: 2.35
-  attack: {hit: 0.44, effect: melee}
-  special: {hit: 0.7, effect: charge}
+  hitbox: [1.12, 4.41]
+  stride: 3.18
+  attack: {hit: 0.47, effect: melee}
+  special: {hit: 0.818, effect: charge}
+  attack2: {hit: 0.678, effect: melee}
+  attack-rest: 9
+  run-stride: 8.73
   sound: entity.horse
   particle: END_ROD
 
 driade:
   name: "Dríade"
   faction: hadas
-  scale: 0.92
+  scale: 1.38
   health: 52
   damage: 7
   speed: 0.29
-  hitbox: [0.63, 2.64]
-  stride: 1.83
-  attack: {hit: 0.42, effect: melee}
-  special: {hit: 0.704, effect: projectile}
+  hitbox: [0.95, 3.96]
+  stride: 2.35
+  attack: {hit: 0.534, effect: melee}
+  special: {hit: 0.883, effect: projectile}
+  attack2: {hit: 0.577, effect: melee}
+  attack-rest: 9
+  run-stride: 4.19
   sound: entity.allay
   projectile: SPORE_BLOSSOM
   particle: CHERRY_LEAVES
@@ -2086,72 +2488,87 @@ driade:
 ciervo_espiritu:
   name: "Ciervo Espíritu"
   faction: hadas
-  scale: 1.05
+  scale: 1.575
   health: 66
   damage: 7
   speed: 0.34
-  hitbox: [0.77, 3.35]
-  stride: 2.23
-  attack: {hit: 0.44, effect: melee}
-  special: {hit: 0.648, effect: leap}
+  hitbox: [1.16, 5.03]
+  stride: 3.55
+  attack: {hit: 0.491, effect: melee}
+  special: {hit: 0.734, effect: leap}
+  attack2: {hit: 0.571, effect: melee}
+  attack-rest: 11
+  run-stride: 9.45
   sound: entity.goat
   particle: GLOW
 
 gnomo_jardin:
   name: "Gnomo de Jardín"
   faction: hadas
-  scale: 0.55
+  scale: 0.825
   health: 26
   damage: 5
   speed: 0.29
-  hitbox: [0.5, 1.32]
-  stride: 0.44
-  attack: {hit: 0.62, effect: melee}
-  special: {hit: 0.6, effect: projectile}
+  hitbox: [0.66, 1.99]
+  stride: 0.46
+  attack: {hit: 0.454, effect: melee}
+  special: {hit: 0.812, effect: projectile}
+  attack2: {hit: 0.493, effect: melee}
+  attack-rest: 14
+  run-stride: 0.64
   sound: entity.allay
   projectile: POTATO
 
 tocon_viviente:
   name: "Tocón Refunfuñón"
   faction: hadas
-  scale: 0.85
+  scale: 1.275
   health: 48
   damage: 6
   speed: 0.22
-  hitbox: [1.12, 1.4]
-  stride: 1.27
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.682, effect: slam}
+  hitbox: [1.67, 2.1]
+  stride: 3.82
+  attack: {hit: 0.616, effect: melee}
+  special: {hit: 0.998, effect: slam}
+  attack2: {hit: 0.549, effect: melee}
+  attack-rest: 5
+  run-stride: 4.78
   sound: entity.creaking
 
 buho_sabio:
   name: "Búho Sabio"
   faction: hadas
-  scale: 0.9
+  scale: 1.35
   health: 42
   damage: 6
   speed: 0.3
-  hitbox: [1.01, 1.0]
-  stride: 3.56
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.572, effect: projectile}
+  hitbox: [1.52, 1.51]
+  stride: 7.11
+  attack: {hit: 0.532, effect: melee}
+  special: {hit: 0.868, effect: projectile}
+  attack2: {hit: 0.432, effect: melee}
+  attack-rest: 8
+  run-stride: 8.89
   sound: entity.parrot
   flying: true
-  ground-offset: 0.96
+  ground-offset: 1.43
   projectile: FEATHER
   particle: ENCHANT
 
 caracol_gigante:
   name: "Caracol Fortaleza"
   faction: hadas
-  scale: 1.1
+  scale: 1.65
   health: 110
   damage: 7
   speed: 0.18
-  hitbox: [1.24, 1.42]
-  stride: 0.9
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.45, effect: projectile}
+  hitbox: [1.86, 2.13]
+  stride: 2.69
+  attack: {hit: 0.529, effect: melee}
+  special: {hit: 0.806, effect: projectile}
+  attack2: {hit: 0.644, effect: melee}
+  attack-rest: 5
+  run-stride: 3.36
   sound: entity.slime
   projectile: SLIME_BALL
   particle: ITEM_SLIME
@@ -2159,14 +2576,17 @@ caracol_gigante:
 reina_hadas:
   name: "Reina de las Hadas"
   faction: hadas
-  scale: 1.15
+  scale: 1.84
   health: 340
   damage: 12
   speed: 0.31
-  hitbox: [1.15, 3.22]
-  stride: 2.88
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.96, effect: summon}
+  hitbox: [1.84, 5.15]
+  stride: 3.91
+  attack: {hit: 0.572, effect: melee}
+  special: {hit: 1.216, effect: summon}
+  attack2: {hit: 0.655, effect: melee}
+  attack-rest: 6
+  run-stride: 5.06
   sound: entity.allay
   boss: true
   particle: END_ROD
@@ -2175,14 +2595,17 @@ reina_hadas:
 tiranosaurio:
   name: "Tiranosaurio Rey"
   faction: dinosaurios
-  scale: 1.75
+  scale: 2.8
   health: 420
   damage: 16
   speed: 0.29
-  hitbox: [1.67, 4.43]
-  stride: 3.29
-  attack: {hit: 0.325, effect: melee}
-  special: {hit: 0.7, effect: roar}
+  hitbox: [2.68, 7.08]
+  stride: 4.91
+  attack: {hit: 0.525, effect: melee}
+  special: {hit: 0.929, effect: roar}
+  attack2: {hit: 0.61, effect: melee}
+  attack-rest: 6
+  run-stride: 10.44
   sound: entity.ravager
   boss: true
   summon: dilofosaurio
@@ -2190,81 +2613,99 @@ tiranosaurio:
 triceratops:
   name: "Triceratops"
   faction: dinosaurios
-  scale: 1.25
+  scale: 1.875
   health: 150
   damage: 12
   speed: 0.26
-  hitbox: [1.41, 2.84]
-  stride: 1.37
-  attack: {hit: 0.44, effect: melee}
-  special: {hit: 0.7, effect: charge}
+  hitbox: [2.11, 4.26]
+  stride: 1.68
+  attack: {hit: 0.562, effect: melee}
+  special: {hit: 0.893, effect: charge}
+  attack2: {hit: 0.616, effect: melee}
+  attack-rest: 9
+  run-stride: 5.48
   sound: entity.ravager
 
 estegosaurio:
   name: "Estegosaurio"
   faction: dinosaurios
-  scale: 1.25
+  scale: 1.875
   health: 140
   damage: 10
   speed: 0.23
-  hitbox: [1.25, 2.54]
-  stride: 1.23
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.64, effect: slam}
+  hitbox: [1.88, 3.81]
+  stride: 1.51
+  attack: {hit: 0.706, effect: melee}
+  special: {hit: 1.01, effect: slam}
+  attack2: {hit: 0.484, effect: melee}
+  attack-rest: 4
+  run-stride: 4.93
   sound: entity.ravager
 
 anquilosaurio:
   name: "Anquilosaurio"
   faction: dinosaurios
-  scale: 1.15
+  scale: 1.725
   health: 170
   damage: 11
   speed: 0.21
-  hitbox: [2.23, 1.47]
-  stride: 0.65
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.64, effect: slam}
+  hitbox: [2.6, 2.21]
+  stride: 0.93
+  attack: {hit: 0.644, effect: melee}
+  special: {hit: 0.924, effect: slam}
+  attack2: {hit: 0.442, effect: melee}
+  attack-rest: 6
+  run-stride: 1.99
   sound: entity.ravager
 
 braquiosaurio:
   name: "Braquiosaurio"
   faction: dinosaurios
-  scale: 1.7
+  scale: 2.55
   health: 220
   damage: 13
   speed: 0.2
-  hitbox: [1.81, 5.53]
-  stride: 2.04
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.64, effect: slam}
+  hitbox: [2.71, 8.29]
+  stride: 3.2
+  attack: {hit: 0.778, effect: melee}
+  special: {hit: 1.203, effect: slam}
+  attack2: {hit: 0.599, effect: melee}
+  attack-rest: 3
+  run-stride: 10.44
   sound: entity.ravager
 
 pterodactilo:
   name: "Pterodáctilo"
   faction: dinosaurios
-  scale: 1.05
+  scale: 1.575
   health: 48
   damage: 8
   speed: 0.34
-  hitbox: [0.92, 0.8]
-  stride: 3.56
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.64, effect: leap}
+  hitbox: [1.38, 1.2]
+  stride: 7.11
+  attack: {hit: 0.448, effect: melee}
+  special: {hit: 0.785, effect: leap}
+  attack2: {hit: 0.549, effect: melee}
+  attack-rest: 8
+  run-stride: 8.89
   sound: entity.phantom
   flying: true
-  ground-offset: 1.31
+  ground-offset: 1.97
 
 dilofosaurio:
   name: "Dilofosaurio Escupidor"
   faction: dinosaurios
-  scale: 1.0
+  scale: 1.5
   health: 52
   damage: 7
   speed: 0.33
-  hitbox: [0.58, 2.33]
-  stride: 1.96
-  attack: {hit: 0.325, effect: melee}
-  special: {hit: 0.45, effect: projectile}
+  hitbox: [0.87, 3.49]
+  stride: 2.46
+  attack: {hit: 0.486, effect: melee}
+  special: {hit: 0.638, effect: projectile}
+  attack2: {hit: 0.459, effect: melee}
+  attack-rest: 10
+  run-stride: 5.83
   sound: entity.ravager
   projectile: SLIME_BALL
   particle: ITEM_SLIME
@@ -2272,54 +2713,66 @@ dilofosaurio:
 paquicefalosaurio:
   name: "Paquicefalosaurio"
   faction: dinosaurios
-  scale: 1.0
+  scale: 1.5
   health: 64
   damage: 9
   speed: 0.33
-  hitbox: [0.62, 2.22]
-  stride: 1.82
-  attack: {hit: 0.66, effect: melee}
-  special: {hit: 0.66, effect: slam}
+  hitbox: [0.94, 3.33]
+  stride: 2.44
+  attack: {hit: 0.464, effect: melee}
+  special: {hit: 0.756, effect: slam}
+  attack2: {hit: 0.582, effect: melee}
+  attack-rest: 14
+  run-stride: 5.41
   sound: entity.ravager
 
 espinosaurio:
   name: "Espinosaurio"
   faction: dinosaurios
-  scale: 1.4
+  scale: 2.1
   health: 180
   damage: 13
   speed: 0.27
-  hitbox: [1.14, 3.36]
-  stride: 2.14
-  attack: {hit: 0.325, effect: melee}
-  special: {hit: 0.5, effect: spin}
+  hitbox: [1.71, 5.04]
+  stride: 2.99
+  attack: {hit: 0.473, effect: melee}
+  special: {hit: 0.666, effect: spin}
+  attack2: {hit: 0.683, effect: melee}
+  attack-rest: 6
+  run-stride: 6.36
   sound: entity.ravager
 
 parasaurolofo:
   name: "Parasaurolofo"
   faction: dinosaurios
-  scale: 1.25
+  scale: 1.875
   health: 96
   damage: 8
   speed: 0.3
-  hitbox: [0.96, 3.52]
-  stride: 2.62
-  attack: {hit: 0.66, effect: melee}
-  special: {hit: 0.7, effect: roar}
+  hitbox: [1.44, 5.28]
+  stride: 3.52
+  attack: {hit: 0.577, effect: melee}
+  special: {hit: 0.805, effect: roar}
+  attack2: {hit: 0.661, effect: melee}
+  attack-rest: 14
+  run-stride: 7.81
   sound: entity.ravager
   particle: NOTE
 
 androide_soldado:
   name: "Androide Soldado"
   faction: robots
-  scale: 0.92
+  scale: 1.38
   health: 56
   damage: 8
   speed: 0.29
-  hitbox: [0.81, 2.28]
-  stride: 1.71
-  attack: {hit: 0.62, effect: projectile}
-  special: {hit: 0.6, effect: charge}
+  hitbox: [1.21, 3.42]
+  stride: 2.63
+  attack: {hit: 0.57, effect: projectile}
+  special: {hit: 0.655, effect: charge}
+  attack2: {hit: 0.594, effect: projectile}
+  attack-rest: 30
+  run-stride: 4.52
   sound: entity.iron_golem
   projectile: FIREWORK_ROCKET
   particle: ELECTRIC_SPARK
@@ -2327,31 +2780,37 @@ androide_soldado:
 dron_vigilante:
   name: "Dron Vigilante"
   faction: robots
-  scale: 0.85
+  scale: 1.275
   health: 28
   damage: 5
   speed: 0.33
-  hitbox: [1.49, 0.7]
-  stride: 2.6
-  attack: {hit: 0.338, effect: melee}
-  special: {hit: 0.468, effect: projectile}
+  hitbox: [2.23, 1.05]
+  stride: 5.2
+  attack: {hit: 0.383, effect: melee}
+  special: {hit: 0.52, effect: projectile}
+  attack2: {hit: 0.694, effect: melee}
+  attack-rest: 8
+  run-stride: 6.5
   sound: entity.bee
   flying: true
-  ground-offset: 1.06
+  ground-offset: 1.59
   projectile: FIREWORK_ROCKET
   particle: ELECTRIC_SPARK
 
 tanque_bot:
   name: "Tanque Autónomo"
   faction: robots
-  scale: 1.1
+  scale: 1.65
   health: 140
   damage: 12
   speed: 0.23
-  hitbox: [1.97, 1.95]
-  stride: 1.73
-  attack: {hit: 0.4, effect: projectile}
-  special: {hit: 0.62, effect: charge}
+  hitbox: [2.6, 2.93]
+  stride: 5.18
+  attack: {hit: 0.768, effect: projectile}
+  special: {hit: 1.032, effect: charge}
+  attack2: {hit: 0.562, effect: projectile}
+  attack-rest: 24
+  run-stride: 6.48
   sound: entity.iron_golem
   projectile: FIRE_CHARGE
   particle: SMOKE
@@ -2359,28 +2818,34 @@ tanque_bot:
 robot_sierra:
   name: "Robot Sierra"
   faction: robots
-  scale: 1.0
+  scale: 1.5
   health: 84
   damage: 11
   speed: 0.27
-  hitbox: [1.12, 2.16]
-  stride: 1.59
-  attack: {hit: 0.47, effect: melee}
-  special: {hit: 0.6, effect: spin}
+  hitbox: [1.69, 3.24]
+  stride: 2.11
+  attack: {hit: 0.395, effect: melee}
+  special: {hit: 0.858, effect: spin}
+  attack2: {hit: 0.51, effect: melee}
+  attack-rest: 14
+  run-stride: 3.91
   sound: entity.iron_golem
   particle: ELECTRIC_SPARK
 
 arana_mecanica:
   name: "Araña Mecánica"
   faction: robots
-  scale: 0.95
+  scale: 1.425
   health: 60
   damage: 8
   speed: 0.31
-  hitbox: [0.71, 1.28]
-  stride: 0.78
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.45, effect: projectile}
+  hitbox: [1.07, 1.93]
+  stride: 2.35
+  attack: {hit: 0.532, effect: melee}
+  special: {hit: 0.61, effect: projectile}
+  attack2: {hit: 0.421, effect: melee}
+  attack-rest: 8
+  run-stride: 2.94
   sound: entity.spider
   projectile: FIREWORK_ROCKET
   particle: ELECTRIC_SPARK
@@ -2388,28 +2853,34 @@ arana_mecanica:
 perro_robot:
   name: "Sabueso Mecánico"
   faction: robots
-  scale: 0.85
+  scale: 1.275
   health: 44
   damage: 7
   speed: 0.36
-  hitbox: [0.64, 1.58]
-  stride: 1.17
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.648, effect: leap}
+  hitbox: [0.96, 2.37]
+  stride: 1.43
+  attack: {hit: 0.378, effect: melee}
+  special: {hit: 0.634, effect: leap}
+  attack2: {hit: 0.39, effect: melee}
+  attack-rest: 12
+  run-stride: 2.93
   sound: entity.wolf
   particle: ELECTRIC_SPARK
 
 tostadora_asesina:
   name: "Tostadora Asesina"
   faction: robots
-  scale: 0.8
+  scale: 1.2
   health: 40
   damage: 6
   speed: 0.3
-  hitbox: [1.11, 0.94]
-  stride: 1.2
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.468, effect: projectile}
+  hitbox: [1.66, 1.41]
+  stride: 3.6
+  attack: {hit: 0.414, effect: melee}
+  special: {hit: 0.56, effect: projectile}
+  attack2: {hit: 0.566, effect: melee}
+  attack-rest: 8
+  run-stride: 4.5
   sound: entity.iron_golem
   projectile: BREAD
   particle: SMOKE
@@ -2417,40 +2888,49 @@ tostadora_asesina:
 mecha_minero:
   name: "Mecha Minero"
   faction: robots
-  scale: 1.2
+  scale: 1.8
   health: 160
   damage: 13
   speed: 0.21
-  hitbox: [1.65, 2.74]
-  stride: 1.35
-  attack: {hit: 0.396, effect: melee}
-  special: {hit: 0.893, effect: slam}
+  hitbox: [2.48, 4.1]
+  stride: 2.37
+  attack: {hit: 0.455, effect: melee}
+  special: {hit: 0.918, effect: slam}
+  attack2: {hit: 0.524, effect: melee}
+  attack-rest: 10
+  run-stride: 3.49
   sound: entity.iron_golem
 
 monorrueda:
   name: "Monorrueda Bot"
   faction: robots
-  scale: 0.9
+  scale: 1.35
   health: 46
   damage: 7
   speed: 0.36
-  hitbox: [0.73, 2.05]
-  stride: 1.94
-  attack: {hit: 0.434, effect: melee}
-  special: {hit: 0.5, effect: spin}
+  hitbox: [1.1, 3.08]
+  stride: 5.83
+  attack: {hit: 0.442, effect: melee}
+  special: {hit: 0.929, effect: spin}
+  attack2: {hit: 0.442, effect: melee}
+  attack-rest: 12
+  run-stride: 7.29
   sound: entity.iron_golem
 
 titan_mecanico:
   name: "Titán Mecánico"
   faction: robots
-  scale: 1.6
+  scale: 2.56
   health: 480
   damage: 16
   speed: 0.22
-  hitbox: [2.6, 4.46]
-  stride: 2.44
-  attack: {hit: 0.744, effect: melee}
-  special: {hit: 0.72, effect: projectile}
+  hitbox: [3.5, 7.13]
+  stride: 4.21
+  attack: {hit: 0.708, effect: melee}
+  special: {hit: 1.076, effect: projectile}
+  attack2: {hit: 0.682, effect: melee}
+  attack-rest: 14
+  run-stride: 8.35
   sound: entity.iron_golem
   boss: true
   projectile: FIREWORK_ROCKET
@@ -2460,27 +2940,33 @@ titan_mecanico:
 samurai:
   name: "Samurái Errante"
   faction: oriente
-  scale: 0.95
+  scale: 1.425
   health: 62
   damage: 9
   speed: 0.29
-  hitbox: [1.07, 2.53]
-  stride: 1.76
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.6, effect: charge}
+  hitbox: [1.6, 3.79]
+  stride: 2.26
+  attack: {hit: 0.54, effect: melee}
+  special: {hit: 1.05, effect: charge}
+  attack2: {hit: 0.566, effect: melee}
+  attack-rest: 7
+  run-stride: 4.34
   sound: entity.pillager
 
 ninja_sombra:
   name: "Ninja de las Sombras"
   faction: oriente
-  scale: 0.85
+  scale: 1.275
   health: 34
   damage: 8
   speed: 0.38
-  hitbox: [0.61, 1.91]
-  stride: 1.46
-  attack: {hit: 0.33, effect: melee}
-  special: {hit: 0.6, effect: projectile}
+  hitbox: [0.92, 2.86]
+  stride: 1.83
+  attack: {hit: 0.763, effect: melee}
+  special: {hit: 0.535, effect: projectile}
+  attack2: {hit: 0.57, effect: melee}
+  attack-rest: 4
+  run-stride: 3.35
   sound: entity.pillager
   projectile: FLINT
   particle: SMOKE
@@ -2488,41 +2974,50 @@ ninja_sombra:
 oni:
   name: "Oni Rojo"
   faction: oriente
-  scale: 1.2
+  scale: 1.8
   health: 140
   damage: 13
   speed: 0.25
-  hitbox: [1.58, 3.56]
-  stride: 2.23
-  attack: {hit: 0.744, effect: melee}
-  special: {hit: 0.756, effect: roar}
+  hitbox: [2.38, 5.34]
+  stride: 3.34
+  attack: {hit: 0.672, effect: melee}
+  special: {hit: 0.787, effect: roar}
+  attack2: {hit: 0.672, effect: melee}
+  attack-rest: 14
+  run-stride: 5.48
   sound: entity.pillager
 
 kitsune:
   name: "Kitsune de Nueve Colas"
   faction: oriente
-  scale: 0.95
+  scale: 1.425
   health: 70
   damage: 8
   speed: 0.35
-  hitbox: [0.59, 2.2]
-  stride: 1.59
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.648, effect: leap}
+  hitbox: [0.89, 3.3]
+  stride: 2.01
+  attack: {hit: 0.427, effect: melee}
+  special: {hit: 0.698, effect: leap}
+  attack2: {hit: 0.4, effect: melee}
+  attack-rest: 11
+  run-stride: 6.04
   sound: entity.fox
   particle: SOUL_FIRE_FLAME
 
 dragon_oriental:
   name: "Dragón de Jade"
   faction: oriente
-  scale: 1.15
+  scale: 1.725
   health: 140
   damage: 11
   speed: 0.29
-  hitbox: [1.29, 1.49]
-  stride: 2.85
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.45, effect: projectile}
+  hitbox: [1.94, 2.23]
+  stride: 8.56
+  attack: {hit: 0.588, effect: melee}
+  special: {hit: 0.734, effect: projectile}
+  attack2: {hit: 0.481, effect: melee}
+  attack-rest: 7
+  run-stride: 10.7
   sound: entity.ender_dragon
   projectile: EMERALD
   particle: HAPPY_VILLAGER
@@ -2530,14 +3025,17 @@ dragon_oriental:
 kappa:
   name: "Kappa"
   faction: oriente
-  scale: 0.82
+  scale: 1.23
   health: 46
   damage: 7
   speed: 0.28
-  hitbox: [0.82, 1.61]
-  stride: 1.09
-  attack: {hit: 0.42, effect: melee}
-  special: {hit: 0.6, effect: projectile}
+  hitbox: [1.23, 2.41]
+  stride: 1.15
+  attack: {hit: 0.54, effect: melee}
+  special: {hit: 0.924, effect: projectile}
+  attack2: {hit: 0.513, effect: melee}
+  attack-rest: 9
+  run-stride: 1.89
   sound: entity.turtle
   projectile: WATER_BUCKET
   particle: SPLASH
@@ -2545,27 +3043,33 @@ kappa:
 panda_monje:
   name: "Panda Maestro"
   faction: oriente
-  scale: 1.0
+  scale: 1.5
   health: 96
   damage: 10
   speed: 0.27
-  hitbox: [1.22, 2.55]
-  stride: 1.32
-  attack: {hit: 0.374, effect: melee}
-  special: {hit: 0.6, effect: spin}
+  hitbox: [1.83, 3.82]
+  stride: 1.99
+  attack: {hit: 0.455, effect: melee}
+  special: {hit: 0.77, effect: spin}
+  attack2: {hit: 0.43, effect: melee}
+  attack-rest: 11
+  run-stride: 3.0
   sound: entity.panda
 
 tengu:
   name: "Tengu del Viento"
   faction: oriente
-  scale: 0.98
+  scale: 1.47
   health: 78
   damage: 9
   speed: 0.32
-  hitbox: [0.77, 2.42]
-  stride: 1.95
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.704, effect: projectile}
+  hitbox: [1.15, 3.63]
+  stride: 2.5
+  attack: {hit: 0.385, effect: melee}
+  special: {hit: 0.75, effect: projectile}
+  attack2: {hit: 0.57, effect: melee}
+  attack-rest: 11
+  run-stride: 4.46
   sound: entity.pillager
   projectile: WIND_CHARGE
   particle: CLOUD
@@ -2573,31 +3077,37 @@ tengu:
 farolillo:
   name: "Farolillo Burlón"
   faction: oriente
-  scale: 0.85
+  scale: 1.275
   health: 26
   damage: 5
   speed: 0.3
-  hitbox: [1.12, 1.1]
-  stride: 2.6
-  attack: {hit: 0.338, effect: melee}
-  special: {hit: 0.52, effect: projectile}
+  hitbox: [1.67, 1.65]
+  stride: 5.2
+  attack: {hit: 0.493, effect: melee}
+  special: {hit: 0.849, effect: projectile}
+  attack2: {hit: 0.448, effect: melee}
+  attack-rest: 10
+  run-stride: 6.5
   sound: entity.vex
   flying: true
-  ground-offset: 0.85
+  ground-offset: 1.27
   projectile: FIRE_CHARGE
   particle: FLAME
 
 shogun_dragon:
   name: "Shogun del Dragón"
   faction: oriente
-  scale: 1.25
+  scale: 2.0
   health: 430
   damage: 14
   speed: 0.27
-  hitbox: [2.6, 4.3]
-  stride: 2.82
-  attack: {hit: 0.47, effect: melee}
-  special: {hit: 0.6, effect: spin}
+  hitbox: [2.74, 6.89]
+  stride: 3.86
+  attack: {hit: 0.576, effect: melee}
+  special: {hit: 0.858, effect: spin}
+  attack2: {hit: 0.447, effect: melee}
+  attack-rest: 13
+  run-stride: 7.39
   sound: entity.pillager
   boss: true
   particle: CHERRY_LEAVES
@@ -2606,54 +3116,66 @@ shogun_dragon:
 caballero_real:
   name: "Caballero Real"
   faction: reino
-  scale: 0.95
+  scale: 1.425
   health: 70
   damage: 8
   speed: 0.27
-  hitbox: [0.86, 2.51]
-  stride: 1.76
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.6, effect: charge}
+  hitbox: [1.29, 3.77]
+  stride: 2.72
+  attack: {hit: 0.425, effect: melee}
+  special: {hit: 0.696, effect: charge}
+  attack2: {hit: 0.62, effect: melee}
+  attack-rest: 9
+  run-stride: 4.34
   sound: entity.vindicator
 
 ballestero:
   name: "Ballestero del Muro"
   faction: reino
-  scale: 0.9
+  scale: 1.35
   health: 42
   damage: 7
   speed: 0.28
-  hitbox: [0.7, 2.07]
-  stride: 1.55
-  attack: {hit: 0.62, effect: projectile}
-  special: {hit: 0.74, effect: leap}
+  hitbox: [1.05, 3.11]
+  stride: 1.94
+  attack: {hit: 0.46, effect: projectile}
+  special: {hit: 0.792, effect: leap}
+  attack2: {hit: 0.756, effect: projectile}
+  attack-rest: 29
+  run-stride: 4.1
   sound: entity.vindicator
   projectile: ARROW
 
 portaestandarte:
   name: "Portaestandarte"
   faction: reino
-  scale: 0.92
+  scale: 1.38
   health: 48
   damage: 7
   speed: 0.29
-  hitbox: [0.72, 2.38]
-  stride: 1.71
-  attack: {hit: 0.33, effect: melee}
-  special: {hit: 0.63, effect: roar}
+  hitbox: [1.08, 3.57]
+  stride: 2.63
+  attack: {hit: 0.4, effect: melee}
+  special: {hit: 0.85, effect: roar}
+  attack2: {hit: 0.627, effect: melee}
+  attack-rest: 7
+  run-stride: 4.2
   sound: entity.vindicator
 
 archimago:
   name: "Archimago Real"
   faction: reino
-  scale: 0.95
+  scale: 1.425
   health: 54
   damage: 8
   speed: 0.26
-  hitbox: [0.74, 2.68]
-  stride: 1.76
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.704, effect: projectile}
+  hitbox: [1.11, 4.03]
+  stride: 2.26
+  attack: {hit: 0.545, effect: melee}
+  special: {hit: 0.986, effect: projectile}
+  attack2: {hit: 0.756, effect: melee}
+  attack-rest: 6
+  run-stride: 4.34
   sound: entity.vindicator
   projectile: END_CRYSTAL
   particle: ENCHANT
@@ -2661,14 +3183,17 @@ archimago:
 bufon:
   name: "Bufón Siniestro"
   faction: reino
-  scale: 0.88
+  scale: 1.32
   health: 38
   damage: 7
   speed: 0.35
-  hitbox: [0.82, 2.25]
-  stride: 1.63
-  attack: {hit: 0.33, effect: melee}
-  special: {hit: 0.6, effect: projectile}
+  hitbox: [1.24, 3.38]
+  stride: 2.17
+  attack: {hit: 0.763, effect: melee}
+  special: {hit: 0.53, effect: projectile}
+  attack2: {hit: 0.359, effect: melee}
+  attack-rest: 7
+  run-stride: 3.7
   sound: entity.vindicator
   projectile: FIREWORK_ROCKET
   particle: WITCH
@@ -2676,14 +3201,17 @@ bufon:
 paladin:
   name: "Paladín del Alba"
   faction: reino
-  scale: 1.05
+  scale: 1.575
   health: 120
   damage: 11
   speed: 0.25
-  hitbox: [1.18, 2.83]
-  stride: 2.09
-  attack: {hit: 0.744, effect: melee}
-  special: {hit: 0.845, effect: projectile}
+  hitbox: [1.77, 4.24]
+  stride: 3.22
+  attack: {hit: 0.556, effect: melee}
+  special: {hit: 0.911, effect: projectile}
+  attack2: {hit: 0.61, effect: melee}
+  attack-rest: 14
+  run-stride: 5.14
   sound: entity.vindicator
   projectile: GLOWSTONE_DUST
   particle: END_ROD
@@ -2691,55 +3219,67 @@ paladin:
 catapulta:
   name: "Catapulta Viviente"
   faction: reino
-  scale: 1.1
+  scale: 1.65
   health: 90
   damage: 12
   speed: 0.21
-  hitbox: [1.03, 2.81]
-  stride: 2.16
-  attack: {hit: 0.45, effect: projectile}
-  special: {hit: 0.62, effect: charge}
+  hitbox: [1.55, 4.22]
+  stride: 6.48
+  attack: {hit: 0.942, effect: projectile}
+  special: {hit: 1.339, effect: charge}
+  attack2: {hit: 0.632, effect: projectile}
+  attack-rest: 21
+  run-stride: 8.1
   sound: entity.iron_golem
   projectile: COBBLESTONE
 
 jinete_real:
   name: "Lancero a Caballo"
   faction: reino
-  scale: 1.0
+  scale: 1.5
   health: 110
   damage: 11
   speed: 0.35
-  hitbox: [1.18, 2.91]
-  stride: 2.35
-  attack: {hit: 0.44, effect: melee}
-  special: {hit: 0.7, effect: charge}
+  hitbox: [1.76, 4.37]
+  stride: 3.36
+  attack: {hit: 0.538, effect: melee}
+  special: {hit: 0.818, effect: charge}
+  attack2: {hit: 0.47, effect: melee}
+  attack-rest: 12
+  run-stride: 8.73
   sound: entity.horse
 
 armadura_hechizada:
   name: "Armadura Hechizada"
   faction: reino
-  scale: 0.98
+  scale: 1.47
   health: 80
   damage: 9
   speed: 0.25
-  hitbox: [0.92, 2.36]
-  stride: 1.82
-  attack: {hit: 0.47, effect: melee}
-  special: {hit: 0.6, effect: spin}
+  hitbox: [1.38, 3.54]
+  stride: 2.42
+  attack: {hit: 0.605, effect: melee}
+  special: {hit: 0.788, effect: spin}
+  attack2: {hit: 0.605, effect: melee}
+  attack-rest: 9
+  run-stride: 4.48
   sound: entity.iron_golem
   particle: SOUL
 
 rey_tirano:
   name: "Rey Tirano"
   faction: reino
-  scale: 1.25
+  scale: 2.0
   health: 440
   damage: 14
   speed: 0.25
-  hitbox: [1.72, 3.64]
-  stride: 2.65
-  attack: {hit: 0.47, effect: melee}
-  special: {hit: 1.152, effect: summon}
+  hitbox: [2.74, 5.83]
+  stride: 3.63
+  attack: {hit: 0.633, effect: melee}
+  special: {hit: 0.946, effect: summon}
+  attack2: {hit: 0.701, effect: melee}
+  attack-rest: 8
+  run-stride: 5.17
   sound: entity.vindicator
   boss: true
   summon: caballero_real
@@ -2747,14 +3287,17 @@ rey_tirano:
 marciano:
   name: "Marciano Invasor"
   faction: espacio
-  scale: 0.75
+  scale: 1.125
   health: 26
   damage: 6
   speed: 0.32
-  hitbox: [0.5, 1.74]
-  stride: 0.99
-  attack: {hit: 0.62, effect: projectile}
-  special: {hit: 0.74, effect: leap}
+  hitbox: [0.6, 2.6]
+  stride: 1.24
+  attack: {hit: 0.45, effect: projectile}
+  special: {hit: 0.72, effect: leap}
+  attack2: {hit: 0.6, effect: projectile}
+  attack-rest: 30
+  run-stride: 2.45
   sound: entity.shulker
   projectile: SLIME_BALL
   particle: ELECTRIC_SPARK
@@ -2762,62 +3305,74 @@ marciano:
 platillo_volador:
   name: "Platillo Volador"
   faction: espacio
-  scale: 1.05
+  scale: 1.575
   health: 70
   damage: 8
   speed: 0.31
-  hitbox: [1.58, 1.3]
-  stride: 2.6
-  attack: {hit: 0.338, effect: melee}
-  special: {hit: 0.52, effect: projectile}
+  hitbox: [2.36, 1.94]
+  stride: 5.2
+  attack: {hit: 0.405, effect: melee}
+  special: {hit: 0.763, effect: projectile}
+  attack2: {hit: 0.722, effect: melee}
+  attack-rest: 7
+  run-stride: 6.5
   sound: entity.shulker
   flying: true
-  ground-offset: 1.31
+  ground-offset: 1.97
   projectile: SLIME_BALL
   particle: ELECTRIC_SPARK
 
 astronauta_zombi:
   name: "Astronauta Perdido"
   faction: espacio
-  scale: 0.95
+  scale: 1.425
   health: 52
   damage: 7
   speed: 0.23
-  hitbox: [0.89, 2.22]
-  stride: 1.51
-  attack: {hit: 0.42, effect: melee}
-  special: {hit: 0.74, effect: leap}
+  hitbox: [1.34, 3.33]
+  stride: 1.59
+  attack: {hit: 0.642, effect: melee}
+  special: {hit: 0.857, effect: leap}
+  attack2: {hit: 0.7, effect: melee}
+  attack-rest: 5
+  run-stride: 3.57
   sound: entity.zombie
   particle: ASH
 
 cerebro_flotante:
   name: "Cerebro en Frasco"
   faction: espacio
-  scale: 0.9
+  scale: 1.35
   health: 44
   damage: 8
   speed: 0.27
-  hitbox: [1.24, 1.43]
-  stride: 2.6
-  attack: {hit: 0.338, effect: melee}
-  special: {hit: 0.52, effect: projectile}
+  hitbox: [1.86, 2.14]
+  stride: 5.2
+  attack: {hit: 0.464, effect: melee}
+  special: {hit: 0.787, effect: projectile}
+  attack2: {hit: 0.416, effect: melee}
+  attack-rest: 11
+  run-stride: 6.5
   sound: entity.shulker
   flying: true
-  ground-offset: 0.9
+  ground-offset: 1.35
   projectile: ENDER_EYE
   particle: WITCH
 
 cazador_xeno:
   name: "Cazador Xeno"
   faction: espacio
-  scale: 1.05
+  scale: 1.575
   health: 78
   damage: 10
   speed: 0.35
-  hitbox: [0.59, 2.29]
-  stride: 2.42
-  attack: {hit: 0.325, effect: melee}
-  special: {hit: 0.45, effect: projectile}
+  hitbox: [0.89, 3.44]
+  stride: 2.77
+  attack: {hit: 0.405, effect: melee}
+  special: {hit: 0.56, effect: projectile}
+  attack2: {hit: 0.369, effect: melee}
+  attack-rest: 12
+  run-stride: 6.56
   sound: entity.ravager
   projectile: SLIME_BALL
   particle: ITEM_SLIME
@@ -2825,14 +3380,17 @@ cazador_xeno:
 tripode_marciano:
   name: "Trípode de Guerra"
   faction: espacio
-  scale: 1.3
+  scale: 1.95
   health: 130
   damage: 12
   speed: 0.27
-  hitbox: [1.79, 2.67]
-  stride: 3.13
-  attack: {hit: 0.416, effect: melee}
-  special: {hit: 0.52, effect: projectile}
+  hitbox: [2.67, 4.01]
+  stride: 9.38
+  attack: {hit: 0.532, effect: melee}
+  special: {hit: 0.868, effect: projectile}
+  attack2: {hit: 0.588, effect: melee}
+  attack-rest: 10
+  run-stride: 11.73
   sound: entity.iron_golem
   projectile: FIRE_CHARGE
   particle: ELECTRIC_SPARK
@@ -2840,14 +3398,17 @@ tripode_marciano:
 rover_lunar:
   name: "Rover Rebelde"
   faction: espacio
-  scale: 1.0
+  scale: 1.5
   health: 64
   damage: 7
   speed: 0.3
-  hitbox: [1.69, 1.94]
-  stride: 1.57
-  attack: {hit: 0.4, effect: projectile}
-  special: {hit: 0.434, effect: charge}
+  hitbox: [2.53, 2.91]
+  stride: 4.71
+  attack: {hit: 0.545, effect: projectile}
+  special: {hit: 1.032, effect: charge}
+  attack2: {hit: 0.742, effect: projectile}
+  attack-rest: 24
+  run-stride: 5.89
   sound: entity.iron_golem
   projectile: FIREWORK_ROCKET
   particle: ELECTRIC_SPARK
@@ -2855,30 +3416,36 @@ rover_lunar:
 devorador_estelar:
   name: "Devorador Estelar"
   faction: espacio
-  scale: 1.2
+  scale: 1.8
   health: 96
   damage: 10
   speed: 0.32
-  hitbox: [1.5, 1.27]
-  stride: 3.0
-  attack: {hit: 0.338, effect: melee}
-  special: {hit: 0.64, effect: leap}
+  hitbox: [2.25, 1.9]
+  stride: 6.0
+  attack: {hit: 0.706, effect: melee}
+  special: {hit: 0.805, effect: leap}
+  attack2: {hit: 0.459, effect: melee}
+  attack-rest: 6
+  run-stride: 7.5
   sound: entity.elder_guardian
   flying: true
-  ground-offset: 1.35
+  ground-offset: 2.02
   particle: PORTAL
 
 planta_alien:
   name: "Brote Alienígena"
   faction: espacio
-  scale: 0.9
+  scale: 1.35
   health: 48
   damage: 7
   speed: 0.22
-  hitbox: [1.29, 2.15]
-  stride: 1.36
-  attack: {hit: 0.416, effect: melee}
-  special: {hit: 0.52, effect: projectile}
+  hitbox: [1.94, 3.22]
+  stride: 4.08
+  attack: {hit: 0.603, effect: melee}
+  special: {hit: 0.856, effect: projectile}
+  attack2: {hit: 0.526, effect: melee}
+  attack-rest: 10
+  run-stride: 5.1
   sound: entity.slime
   projectile: CHORUS_FRUIT
   particle: WITCH
@@ -2886,14 +3453,17 @@ planta_alien:
 emperador_galactico:
   name: "Emperador Galáctico"
   faction: espacio
-  scale: 1.25
+  scale: 2.0
   health: 460
   damage: 14
   speed: 0.27
-  hitbox: [1.17, 4.02]
-  stride: 2.82
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.96, effect: summon}
+  hitbox: [1.88, 6.44]
+  stride: 3.86
+  attack: {hit: 0.551, effect: melee}
+  special: {hit: 0.902, effect: summon}
+  attack2: {hit: 0.599, effect: melee}
+  attack-rest: 7
+  run-stride: 7.39
   sound: entity.shulker
   boss: true
   particle: PORTAL
@@ -2902,53 +3472,65 @@ emperador_galactico:
 gallo_pelea:
   name: "Gallo de Pelea"
   faction: granja
-  scale: 0.7
+  scale: 1.05
   health: 26
   damage: 5
   speed: 0.36
-  hitbox: [0.5, 1.35]
-  stride: 0.88
-  attack: {hit: 0.325, effect: melee}
-  special: {hit: 0.72, effect: leap}
+  hitbox: [0.66, 2.03]
+  stride: 1.25
+  attack: {hit: 0.471, effect: melee}
+  special: {hit: 0.576, effect: leap}
+  attack2: {hit: 0.403, effect: melee}
+  attack-rest: 12
+  run-stride: 2.46
   sound: entity.chicken
 
 vaca_loca:
   name: "Vaca Boxeadora"
   faction: granja
-  scale: 1.0
+  scale: 1.5
   health: 80
   damage: 9
   speed: 0.29
-  hitbox: [1.15, 2.5]
-  stride: 1.59
-  attack: {hit: 0.374, effect: melee}
-  special: {hit: 0.72, effect: charge}
+  hitbox: [1.72, 3.75]
+  stride: 2.52
+  attack: {hit: 0.57, effect: melee}
+  special: {hit: 0.726, effect: charge}
+  attack2: {hit: 0.41, effect: melee}
+  attack-rest: 11
+  run-stride: 3.91
   sound: entity.cow
 
 cerdo_mosquetero:
   name: "Cerdo Mosquetero"
   faction: granja
-  scale: 0.85
+  scale: 1.275
   health: 44
   damage: 7
   speed: 0.3
-  hitbox: [0.84, 1.94]
-  stride: 1.01
-  attack: {hit: 0.33, effect: melee}
-  special: {hit: 0.74, effect: leap}
+  hitbox: [1.27, 2.91]
+  stride: 1.52
+  attack: {hit: 0.37, effect: melee}
+  special: {hit: 0.706, effect: leap}
+  attack2: {hit: 0.787, effect: melee}
+  attack-rest: 6
+  run-stride: 2.5
   sound: entity.pig
 
 oveja_explosiva:
   name: "Oveja Explosiva"
   faction: granja
-  scale: 0.85
+  scale: 1.275
   health: 28
   damage: 6
   speed: 0.31
-  hitbox: [1.12, 1.31]
-  stride: 0.85
-  attack: {hit: 0.44, effect: melee}
-  special: {hit: 0.7, effect: charge}
+  hitbox: [1.67, 1.97]
+  stride: 1.12
+  attack: {hit: 0.38, effect: melee}
+  special: {hit: 0.818, effect: charge}
+  attack2: {hit: 0.416, effect: melee}
+  attack-rest: 14
+  run-stride: 3.6
   sound: entity.sheep
   particle: SMOKE
   fuse: true
@@ -2956,81 +3538,99 @@ oveja_explosiva:
 ganso_furioso:
   name: "Ganso Furioso"
   faction: granja
-  scale: 0.8
+  scale: 1.2
   health: 30
   damage: 6
   speed: 0.35
-  hitbox: [0.55, 1.72]
-  stride: 0.67
-  attack: {hit: 0.325, effect: melee}
-  special: {hit: 0.66, effect: charge}
+  hitbox: [0.82, 2.59]
+  stride: 0.73
+  attack: {hit: 0.338, effect: melee}
+  special: {hit: 0.546, effect: charge}
+  attack2: {hit: 0.403, effect: melee}
+  attack-rest: 13
+  run-stride: 1.46
   sound: entity.chicken
 
 cabra_montesa:
   name: "Cabra Kamikaze"
   faction: granja
-  scale: 0.95
+  scale: 1.425
   health: 56
   damage: 9
   speed: 0.35
-  hitbox: [0.65, 1.91]
-  stride: 1.42
-  attack: {hit: 0.44, effect: melee}
-  special: {hit: 0.7, effect: charge}
+  hitbox: [0.98, 2.86]
+  stride: 2.39
+  attack: {hit: 0.354, effect: melee}
+  special: {hit: 0.818, effect: charge}
+  attack2: {hit: 0.683, effect: melee}
+  attack-rest: 11
+  run-stride: 6.04
   sound: entity.goat
 
 granjero_furioso:
   name: "Granjero Furioso"
   faction: granja
-  scale: 0.92
+  scale: 1.38
   health: 56
   damage: 8
   speed: 0.28
-  hitbox: [0.93, 2.22]
-  stride: 1.58
-  attack: {hit: 0.33, effect: melee}
-  special: {hit: 0.6, effect: projectile}
+  hitbox: [1.4, 3.32]
+  stride: 1.81
+  attack: {hit: 0.51, effect: melee}
+  special: {hit: 0.696, effect: projectile}
+  attack2: {hit: 0.571, effect: melee}
+  attack-rest: 6
+  run-stride: 2.76
   sound: entity.vindicator
   projectile: POTATO
 
 conejo_asesino:
   name: "Conejo Asesino"
   faction: granja
-  scale: 0.7
+  scale: 1.05
   health: 30
   damage: 8
   speed: 0.38
-  hitbox: [0.5, 1.46]
-  stride: 0.52
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.648, effect: leap}
+  hitbox: [0.72, 2.19]
+  stride: 1.76
+  attack: {hit: 0.292, effect: melee}
+  special: {hit: 0.511, effect: leap}
+  attack2: {hit: 0.313, effect: melee}
+  attack-rest: 14
+  run-stride: 2.22
   sound: entity.rabbit
 
 tractor_poseido:
   name: "Tractor Poseído"
   faction: granja
-  scale: 1.15
+  scale: 1.725
   health: 130
   damage: 12
   speed: 0.29
-  hitbox: [1.71, 2.03]
-  stride: 1.81
-  attack: {hit: 0.434, effect: melee}
-  special: {hit: 0.62, effect: charge}
+  hitbox: [2.57, 3.04]
+  stride: 5.42
+  attack: {hit: 0.549, effect: melee}
+  special: {hit: 1.339, effect: charge}
+  attack2: {hit: 0.626, effect: melee}
+  attack-rest: 7
+  run-stride: 6.77
   sound: entity.iron_golem
   particle: SMOKE
 
 pavo_rey:
   name: "Rey Pavo"
   faction: granja
-  scale: 1.6
+  scale: 2.56
   health: 360
   damage: 12
   speed: 0.28
-  hitbox: [1.5, 3.93]
-  stride: 2.46
-  attack: {hit: 0.325, effect: melee}
-  special: {hit: 0.7, effect: roar}
+  hitbox: [2.4, 6.29]
+  stride: 3.09
+  attack: {hit: 0.719, effect: melee}
+  special: {hit: 0.906, effect: roar}
+  attack2: {hit: 0.65, effect: melee}
+  attack-rest: 4
+  run-stride: 6.56
   sound: entity.chicken
   boss: true
   summon: gallo_pelea
@@ -3038,14 +3638,17 @@ pavo_rey:
 payaso:
   name: "Payaso Macabro"
   faction: circo
-  scale: 0.9
+  scale: 1.35
   health: 46
   damage: 7
   speed: 0.31
-  hitbox: [0.9, 2.19]
-  stride: 1.55
-  attack: {hit: 0.62, effect: melee}
-  special: {hit: 0.6, effect: projectile}
+  hitbox: [1.35, 3.28]
+  stride: 2.06
+  attack: {hit: 0.513, effect: melee}
+  special: {hit: 0.72, effect: projectile}
+  attack2: {hit: 0.588, effect: melee}
+  attack-rest: 14
+  run-stride: 3.82
   sound: entity.witch
   projectile: FIREWORK_ROCKET
   particle: NOTE
@@ -3053,27 +3656,33 @@ payaso:
 forzudo:
   name: "Forzudo del Circo"
   faction: circo
-  scale: 1.05
+  scale: 1.575
   health: 110
   damage: 12
   speed: 0.25
-  hitbox: [1.38, 2.46]
-  stride: 1.81
-  attack: {hit: 0.744, effect: melee}
-  special: {hit: 0.893, effect: slam}
+  hitbox: [2.07, 3.68]
+  stride: 2.71
+  attack: {hit: 0.455, effect: melee}
+  special: {hit: 0.849, effect: slam}
+  attack2: {hit: 0.644, effect: melee}
+  attack-rest: 14
+  run-stride: 3.31
   sound: entity.vindicator
 
 malabarista:
   name: "Malabarista"
   faction: circo
-  scale: 0.88
+  scale: 1.32
   health: 34
   damage: 6
   speed: 0.32
-  hitbox: [0.63, 2.08]
-  stride: 1.63
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.6, effect: projectile}
+  hitbox: [0.95, 3.13]
+  stride: 2.17
+  attack: {hit: 0.37, effect: melee}
+  special: {hit: 0.57, effect: projectile}
+  attack2: {hit: 0.515, effect: melee}
+  attack-rest: 10
+  run-stride: 3.7
   sound: entity.witch
   projectile: FIRE_CHARGE
   particle: FLAME
@@ -3081,41 +3690,50 @@ malabarista:
 elefante_circo:
   name: "Elefante de Circo"
   faction: circo
-  scale: 1.3
+  scale: 1.95
   health: 170
   damage: 13
   speed: 0.24
-  hitbox: [1.66, 3.69]
-  stride: 1.45
-  attack: {hit: 0.44, effect: melee}
-  special: {hit: 0.64, effect: slam}
+  hitbox: [2.49, 5.54]
+  stride: 2.84
+  attack: {hit: 0.768, effect: melee}
+  special: {hit: 1.05, effect: slam}
+  attack2: {hit: 0.683, effect: melee}
+  attack-rest: 5
+  run-stride: 6.27
   sound: entity.ravager
 
 mono_platillos:
   name: "Mono de los Platillos"
   faction: circo
-  scale: 0.7
+  scale: 1.05
   health: 28
   damage: 5
   speed: 0.33
-  hitbox: [0.5, 1.38]
-  stride: 0.65
-  attack: {hit: 0.42, effect: melee}
-  special: {hit: 0.63, effect: roar}
+  hitbox: [0.72, 2.07]
+  stride: 0.69
+  attack: {hit: 0.335, effect: melee}
+  special: {hit: 0.585, effect: roar}
+  attack2: {hit: 0.51, effect: melee}
+  attack-rest: 13
+  run-stride: 1.6
   sound: entity.fox
   particle: NOTE
 
 mimo:
   name: "Mimo Silencioso"
   faction: circo
-  scale: 0.9
+  scale: 1.35
   health: 36
   damage: 7
   speed: 0.29
-  hitbox: [0.65, 2.2]
-  stride: 1.67
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.704, effect: projectile}
+  hitbox: [0.97, 3.3]
+  stride: 2.08
+  attack: {hit: 0.455, effect: melee}
+  special: {hit: 0.775, effect: projectile}
+  attack2: {hit: 0.513, effect: melee}
+  attack-rest: 7
+  run-stride: 3.78
   sound: entity.witch
   projectile: GLASS_PANE
   particle: CLOUD
@@ -3123,28 +3741,34 @@ mimo:
 leon_aros:
   name: "León del Aro de Fuego"
   faction: circo
-  scale: 1.05
+  scale: 1.575
   health: 90
   damage: 10
   speed: 0.34
-  hitbox: [0.85, 2.25]
-  stride: 1.61
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.648, effect: leap}
+  hitbox: [1.28, 3.38]
+  stride: 1.9
+  attack: {hit: 0.416, effect: melee}
+  special: {hit: 0.684, effect: leap}
+  attack2: {hit: 0.475, effect: melee}
+  attack-rest: 9
+  run-stride: 6.3
   sound: entity.ravager
   particle: FLAME
 
 mago_chistera:
   name: "Mago de la Chistera"
   faction: circo
-  scale: 0.92
+  scale: 1.38
   health: 48
   damage: 7
   speed: 0.28
-  hitbox: [0.72, 2.5]
-  stride: 1.71
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.704, effect: projectile}
+  hitbox: [1.08, 3.75]
+  stride: 2.19
+  attack: {hit: 0.54, effect: melee}
+  special: {hit: 0.941, effect: projectile}
+  attack2: {hit: 0.56, effect: melee}
+  attack-rest: 8
+  run-stride: 4.2
   sound: entity.witch
   projectile: RABBIT_FOOT
   particle: WITCH
@@ -3152,28 +3776,34 @@ mago_chistera:
 caja_sorpresa:
   name: "Caja Sorpresa"
   faction: circo
-  scale: 0.9
+  scale: 1.35
   health: 40
   damage: 8
   speed: 0.27
-  hitbox: [1.2, 1.98]
-  stride: 1.35
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.682, effect: slam}
+  hitbox: [1.81, 2.97]
+  stride: 4.05
+  attack: {hit: 0.482, effect: melee}
+  special: {hit: 0.819, effect: slam}
+  attack2: {hit: 0.454, effect: melee}
+  attack-rest: 9
+  run-stride: 5.06
   sound: entity.witch
   particle: NOTE
 
 maestro_ceremonias:
   name: "Maestro de Ceremonias"
   faction: circo
-  scale: 1.2
+  scale: 1.92
   health: 380
   damage: 13
   speed: 0.28
-  hitbox: [1.12, 3.68]
-  stride: 2.7
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.96, effect: summon}
+  hitbox: [1.8, 5.89]
+  stride: 4.32
+  attack: {hit: 0.571, effect: melee}
+  special: {hit: 0.902, effect: summon}
+  attack2: {hit: 0.599, effect: melee}
+  attack-rest: 7
+  run-stride: 7.1
   sound: entity.witch
   boss: true
   particle: FLAME
@@ -3182,27 +3812,33 @@ maestro_ceremonias:
 hamburguesa:
   name: "Hamburguesa Voraz"
   faction: comida
-  scale: 0.85
+  scale: 1.275
   health: 40
   damage: 7
   speed: 0.29
-  hitbox: [0.99, 1.0]
-  stride: 1.27
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.682, effect: slam}
+  hitbox: [1.48, 1.5]
+  stride: 3.82
+  attack: {hit: 0.448, effect: melee}
+  special: {hit: 0.768, effect: slam}
+  attack2: {hit: 0.558, effect: melee}
+  attack-rest: 9
+  run-stride: 4.78
   sound: entity.slime
 
 pizza_mutante:
   name: "Pizza Mutante"
   faction: comida
-  scale: 0.9
+  scale: 1.35
   health: 34
   damage: 6
   speed: 0.33
-  hitbox: [1.52, 1.91]
-  stride: 1.07
-  attack: {hit: 0.42, effect: melee}
-  special: {hit: 0.6, effect: projectile}
+  hitbox: [2.28, 2.87]
+  stride: 1.14
+  attack: {hit: 0.475, effect: melee}
+  special: {hit: 0.794, effect: projectile}
+  attack2: {hit: 0.529, effect: melee}
+  attack-rest: 9
+  run-stride: 1.87
   sound: entity.slime
   projectile: REDSTONE
   particle: FLAME
@@ -3210,43 +3846,52 @@ pizza_mutante:
 perrito_caliente:
   name: "Perrito Caliente"
   faction: comida
-  scale: 0.85
+  scale: 1.275
   health: 38
   damage: 6
   speed: 0.32
-  hitbox: [0.95, 1.67]
-  stride: 0.9
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.74, effect: leap}
+  hitbox: [1.42, 2.5]
+  stride: 0.96
+  attack: {hit: 0.455, effect: melee}
+  special: {hit: 0.706, effect: leap}
+  attack2: {hit: 0.455, effect: melee}
+  attack-rest: 8
+  run-stride: 2.22
   sound: entity.slime
 
 dona_glaseada:
   name: "Dona Glaseada"
   faction: comida
-  scale: 0.85
+  scale: 1.275
   health: 30
   damage: 5
   speed: 0.33
-  hitbox: [1.38, 1.45]
-  stride: 2.6
-  attack: {hit: 0.338, effect: melee}
-  special: {hit: 0.5, effect: spin}
+  hitbox: [2.07, 2.17]
+  stride: 5.2
+  attack: {hit: 0.722, effect: melee}
+  special: {hit: 0.832, effect: spin}
+  attack2: {hit: 0.493, effect: melee}
+  attack-rest: 5
+  run-stride: 6.5
   sound: entity.slime
   flying: true
-  ground-offset: 0.64
+  ground-offset: 0.96
   particle: NOTE
 
 helado_gigante:
   name: "Helado Derretido"
   faction: comida
-  scale: 0.95
+  scale: 1.425
   health: 44
   damage: 6
   speed: 0.26
-  hitbox: [0.93, 2.72]
-  stride: 1.01
-  attack: {hit: 0.42, effect: melee}
-  special: {hit: 0.6, effect: projectile}
+  hitbox: [1.39, 4.09]
+  stride: 1.15
+  attack: {hit: 0.599, effect: melee}
+  special: {hit: 1.082, effect: projectile}
+  attack2: {hit: 0.713, effect: melee}
+  attack-rest: 5
+  run-stride: 1.75
   sound: entity.slime
   projectile: SNOWBALL
   particle: SNOWFLAKE
@@ -3254,67 +3899,82 @@ helado_gigante:
 zanahoria_lancera:
   name: "Zanahoria Lancera"
   faction: comida
-  scale: 0.72
+  scale: 1.08
   health: 24
   damage: 5
   speed: 0.34
-  hitbox: [0.5, 1.68]
-  stride: 0.76
-  attack: {hit: 0.33, effect: melee}
-  special: {hit: 0.74, effect: leap}
+  hitbox: [0.54, 2.53]
+  stride: 1.21
+  attack: {hit: 0.37, effect: melee}
+  special: {hit: 0.648, effect: leap}
+  attack2: {hit: 0.781, effect: melee}
+  attack-rest: 6
+  run-stride: 1.8
   sound: entity.slime
 
 taco_escorpion:
   name: "Taco Escorpión"
   faction: comida
-  scale: 0.85
+  scale: 1.275
   health: 42
   damage: 7
   speed: 0.3
-  hitbox: [0.89, 1.3]
-  stride: 0.53
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.416, effect: poison}
+  hitbox: [1.34, 1.95]
+  stride: 1.58
+  attack: {hit: 0.493, effect: melee}
+  special: {hit: 0.609, effect: poison}
+  attack2: {hit: 0.47, effect: melee}
+  attack-rest: 11
+  run-stride: 1.97
   sound: entity.slime
   particle: FLAME
 
 sushi_ronin:
   name: "Sushi Ronin"
   faction: comida
-  scale: 0.8
+  scale: 1.2
   health: 38
   damage: 8
   speed: 0.32
-  hitbox: [0.5, 1.32]
-  stride: 0.74
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.74, effect: leap}
+  hitbox: [0.67, 1.97]
+  stride: 0.95
+  attack: {hit: 0.54, effect: melee}
+  special: {hit: 0.662, effect: leap}
+  attack2: {hit: 0.57, effect: melee}
+  attack-rest: 8
+  run-stride: 1.7
   sound: entity.slime
 
 brocoli_bruto:
   name: "Brócoli Bruto"
   faction: comida
-  scale: 1.05
+  scale: 1.575
   health: 96
   damage: 10
   speed: 0.24
-  hitbox: [1.18, 2.78]
-  stride: 1.25
-  attack: {hit: 0.744, effect: melee}
-  special: {hit: 0.893, effect: slam}
+  hitbox: [1.77, 4.16]
+  stride: 1.55
+  attack: {hit: 0.524, effect: melee}
+  special: {hit: 1.197, effect: slam}
+  attack2: {hit: 0.696, effect: melee}
+  attack-rest: 14
+  run-stride: 2.29
   sound: entity.slime
 
 rey_pastel:
   name: "Rey Pastel"
   faction: comida
-  scale: 1.5
+  scale: 2.4
   health: 400
   damage: 13
   speed: 0.23
-  hitbox: [2.42, 2.96]
-  stride: 2.25
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.682, effect: slam}
+  hitbox: [3.28, 4.74]
+  stride: 7.2
+  attack: {hit: 0.588, effect: melee}
+  special: {hit: 0.96, effect: slam}
+  attack2: {hit: 0.622, effect: melee}
+  attack-rest: 4
+  run-stride: 9.0
   sound: entity.slime
   boss: true
   particle: FLAME
@@ -3323,139 +3983,169 @@ rey_pastel:
 guerrero_mascara:
   name: "Guerrero de la Máscara"
   faction: selva
-  scale: 0.88
+  scale: 1.32
   health: 40
   damage: 7
   speed: 0.32
-  hitbox: [0.71, 2.47]
-  stride: 1.52
-  attack: {hit: 0.33, effect: melee}
-  special: {hit: 0.6, effect: projectile}
+  hitbox: [1.07, 3.71]
+  stride: 2.36
+  attack: {hit: 0.37, effect: melee}
+  special: {hit: 0.648, effect: projectile}
+  attack2: {hit: 0.558, effect: melee}
+  attack-rest: 10
+  run-stride: 4.01
   sound: entity.vindicator
   projectile: ARROW
 
 chaman_jaguar:
   name: "Guerrero Jaguar"
   faction: selva
-  scale: 0.95
+  scale: 1.425
   health: 68
   damage: 9
   speed: 0.33
-  hitbox: [0.89, 2.84]
-  stride: 1.76
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.74, effect: leap}
+  hitbox: [1.34, 4.25]
+  stride: 2.75
+  attack: {hit: 0.51, effect: melee}
+  special: {hit: 0.634, effect: leap}
+  attack2: {hit: 0.546, effect: melee}
+  attack-rest: 11
+  run-stride: 4.04
   sound: entity.ravager
 
 mono_ladron:
   name: "Mono Ladrón"
   faction: selva
-  scale: 0.7
+  scale: 1.05
   health: 24
   damage: 5
   speed: 0.38
-  hitbox: [0.5, 1.35]
-  stride: 0.83
-  attack: {hit: 0.42, effect: melee}
-  special: {hit: 0.6, effect: projectile}
+  hitbox: [0.66, 2.02]
+  stride: 1.24
+  attack: {hit: 0.51, effect: melee}
+  special: {hit: 0.594, effect: projectile}
+  attack2: {hit: 0.427, effect: melee}
+  attack-rest: 12
+  run-stride: 3.12
   sound: entity.fox
   projectile: COCOA_BEANS
 
 guacamayo:
   name: "Guacamayo Escarlata"
   faction: selva
-  scale: 0.8
+  scale: 1.2
   health: 24
   damage: 5
   speed: 0.35
-  hitbox: [0.7, 0.66]
-  stride: 2.91
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.64, effect: leap}
+  hitbox: [1.05, 0.99]
+  stride: 5.82
+  attack: {hit: 0.362, effect: melee}
+  special: {hit: 0.634, effect: leap}
+  attack2: {hit: 0.47, effect: melee}
+  attack-rest: 11
+  run-stride: 7.27
   sound: entity.parrot
   flying: true
-  ground-offset: 1.0
+  ground-offset: 1.5
 
 pirana_voladora:
   name: "Piraña Voladora"
   faction: selva
-  scale: 0.75
+  scale: 1.125
   health: 22
   damage: 6
   speed: 0.37
-  hitbox: [0.61, 0.84]
-  stride: 3.0
-  attack: {hit: 0.338, effect: melee}
-  special: {hit: 0.64, effect: leap}
+  hitbox: [0.91, 1.26]
+  stride: 6.0
+  attack: {hit: 0.292, effect: melee}
+  special: {hit: 0.508, effect: leap}
+  attack2: {hit: 0.56, effect: melee}
+  attack-rest: 12
+  run-stride: 7.5
   sound: entity.dolphin
   flying: true
-  ground-offset: 0.66
+  ground-offset: 0.98
 
 rana_venenosa:
   name: "Rana Venenosa"
   faction: selva
-  scale: 0.85
+  scale: 1.275
   health: 34
   damage: 7
   speed: 0.32
-  hitbox: [0.85, 1.21]
-  stride: 0.59
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.648, effect: leap}
+  hitbox: [1.27, 1.82]
+  stride: 1.78
+  attack: {hit: 0.375, effect: melee}
+  special: {hit: 0.569, effect: leap}
+  attack2: {hit: 0.346, effect: melee}
+  attack-rest: 12
+  run-stride: 2.25
   sound: entity.frog
   particle: ITEM_SLIME
 
 camaleon:
   name: "Camaleón Tirador"
   faction: selva
-  scale: 0.95
+  scale: 1.425
   health: 44
   damage: 7
   speed: 0.25
-  hitbox: [0.55, 1.84]
-  stride: 0.8
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.65, effect: breath}
+  hitbox: [0.83, 2.75]
+  stride: 1.41
+  attack: {hit: 0.525, effect: melee}
+  special: {hit: 0.715, effect: breath}
+  attack2: {hit: 0.711, effect: melee}
+  attack-rest: 3
+  run-stride: 2.47
   sound: entity.turtle
 
 hipopotamo:
   name: "Hipopótamo Territorial"
   faction: selva
-  scale: 1.2
+  scale: 1.8
   health: 150
   damage: 13
   speed: 0.26
-  hitbox: [1.5, 2.02]
-  stride: 0.85
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.7, effect: charge}
+  hitbox: [2.25, 3.02]
+  stride: 1.13
+  attack: {hit: 0.502, effect: melee}
+  special: {hit: 0.84, effect: charge}
+  attack2: {hit: 0.61, effect: melee}
+  attack-rest: 4
+  run-stride: 3.68
   sound: entity.hoglin
 
 totem_viviente:
   name: "Tótem Viviente"
   faction: selva
-  scale: 1.05
+  scale: 1.575
   health: 110
   damage: 10
   speed: 0.23
-  hitbox: [0.92, 2.62]
-  stride: 1.58
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.682, effect: slam}
+  hitbox: [1.38, 3.92]
+  stride: 4.72
+  attack: {hit: 0.594, effect: melee}
+  special: {hit: 0.922, effect: slam}
+  attack2: {hit: 0.491, effect: melee}
+  attack-rest: 6
+  run-stride: 5.91
   sound: entity.creaking
   particle: HAPPY_VILLAGER
 
 serpiente_emplumada:
   name: "Serpiente Emplumada"
   faction: selva
-  scale: 1.8
+  scale: 2.88
   health: 430
   damage: 14
   speed: 0.28
-  hitbox: [2.6, 2.33]
-  stride: 4.46
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.45, effect: projectile}
+  hitbox: [3.94, 3.72]
+  stride: 14.28
+  attack: {hit: 0.567, effect: melee}
+  special: {hit: 1.266, effect: projectile}
+  attack2: {hit: 0.694, effect: melee}
+  attack-rest: 3
+  run-stride: 17.86
   sound: entity.ravager
   boss: true
   projectile: FEATHER
@@ -3465,28 +4155,34 @@ serpiente_emplumada:
 sombra:
   name: "Sombra Acechante"
   faction: vacio
-  scale: 0.98
+  scale: 1.47
   health: 40
   damage: 8
   speed: 0.33
-  hitbox: [0.67, 2.8]
-  stride: 2.21
-  attack: {hit: 0.42, effect: melee}
-  special: {hit: 0.74, effect: leap}
+  hitbox: [1.01, 4.2]
+  stride: 2.76
+  attack: {hit: 0.498, effect: melee}
+  special: {hit: 0.67, effect: leap}
+  attack2: {hit: 0.427, effect: melee}
+  attack-rest: 12
+  run-stride: 5.06
   sound: entity.enderman
   particle: SMOKE
 
 cultista:
   name: "Cultista del Vacío"
   faction: vacio
-  scale: 0.9
+  scale: 1.35
   health: 44
   damage: 7
   speed: 0.28
-  hitbox: [0.7, 2.07]
-  stride: 1.55
-  attack: {hit: 0.33, effect: melee}
-  special: {hit: 0.704, effect: projectile}
+  hitbox: [1.05, 3.11]
+  stride: 1.99
+  attack: {hit: 0.787, effect: melee}
+  special: {hit: 0.883, effect: projectile}
+  attack2: {hit: 0.405, effect: melee}
+  attack-rest: 5
+  run-stride: 2.7
   sound: entity.enderman
   projectile: ENDER_PEARL
   particle: PORTAL
@@ -3494,14 +4190,17 @@ cultista:
 sabio_tentaculos:
   name: "Sabio de los Tentáculos"
   faction: vacio
-  scale: 1.0
+  scale: 1.5
   health: 82
   damage: 9
   speed: 0.27
-  hitbox: [0.81, 2.69]
-  stride: 1.99
-  attack: {hit: 0.42, effect: melee}
-  special: {hit: 0.704, effect: projectile}
+  hitbox: [1.22, 4.04]
+  stride: 2.55
+  attack: {hit: 0.589, effect: melee}
+  special: {hit: 0.992, effect: projectile}
+  attack2: {hit: 0.618, effect: melee}
+  attack-rest: 7
+  run-stride: 4.89
   sound: entity.enderman
   projectile: ENDER_EYE
   particle: WITCH
@@ -3509,79 +4208,94 @@ sabio_tentaculos:
 libro_maldito:
   name: "Libro Maldito"
   faction: vacio
-  scale: 0.85
+  scale: 1.275
   health: 30
   damage: 7
   speed: 0.3
-  hitbox: [1.27, 1.15]
-  stride: 2.6
-  attack: {hit: 0.338, effect: melee}
-  special: {hit: 0.52, effect: projectile}
+  hitbox: [1.91, 1.72]
+  stride: 5.2
+  attack: {hit: 0.437, effect: melee}
+  special: {hit: 0.75, effect: projectile}
+  attack2: {hit: 0.373, effect: melee}
+  attack-rest: 12
+  run-stride: 6.5
   sound: entity.vex
   flying: true
-  ground-offset: 0.96
+  ground-offset: 1.43
   projectile: PAPER
   particle: ENCHANT
 
 espejo_embrujado:
   name: "Espejo Embrujado"
   faction: vacio
-  scale: 0.95
+  scale: 1.425
   health: 48
   damage: 7
   speed: 0.26
-  hitbox: [1.42, 2.07]
-  stride: 2.6
-  attack: {hit: 0.338, effect: melee}
-  special: {hit: 0.52, effect: projectile}
+  hitbox: [2.14, 3.1]
+  stride: 5.2
+  attack: {hit: 0.554, effect: melee}
+  special: {hit: 0.905, effect: projectile}
+  attack2: {hit: 0.526, effect: melee}
+  attack-rest: 8
+  run-stride: 6.5
   sound: entity.enderman
   flying: true
-  ground-offset: 0.47
+  ground-offset: 0.71
   projectile: GLASS
   particle: END_ROD
 
 cristal_vacio:
   name: "Cristal del Vacío"
   faction: vacio
-  scale: 0.95
+  scale: 1.425
   health: 52
   damage: 8
   speed: 0.27
-  hitbox: [1.13, 1.84]
-  stride: 2.6
-  attack: {hit: 0.338, effect: melee}
-  special: {hit: 0.52, effect: projectile}
+  hitbox: [1.69, 2.76]
+  stride: 5.2
+  attack: {hit: 0.722, effect: melee}
+  special: {hit: 0.843, effect: projectile}
+  attack2: {hit: 0.497, effect: melee}
+  attack-rest: 5
+  run-stride: 6.5
   sound: entity.enderman
   flying: true
-  ground-offset: 0.71
+  ground-offset: 1.07
   projectile: AMETHYST_SHARD
   particle: PORTAL
 
 sabueso_vacio:
   name: "Sabueso del Vacío"
   faction: vacio
-  scale: 1.0
+  scale: 1.5
   health: 64
   damage: 9
   speed: 0.37
-  hitbox: [0.73, 2.0]
-  stride: 1.91
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.648, effect: leap}
+  hitbox: [1.09, 3.0]
+  stride: 2.29
+  attack: {hit: 0.43, effect: melee}
+  special: {hit: 0.619, effect: leap}
+  attack2: {hit: 0.351, effect: melee}
+  attack-rest: 11
+  run-stride: 7.1
   sound: entity.wolf
   particle: PORTAL
 
 reloj_maldito:
   name: "Reloj Maldito"
   faction: vacio
-  scale: 1.05
+  scale: 1.575
   health: 72
   damage: 9
   speed: 0.25
-  hitbox: [1.25, 2.9]
-  stride: 1.58
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.468, effect: projectile}
+  hitbox: [1.87, 4.35]
+  stride: 4.72
+  attack: {hit: 0.543, effect: melee}
+  special: {hit: 0.858, effect: projectile}
+  attack2: {hit: 0.47, effect: melee}
+  attack-rest: 8
+  run-stride: 5.91
   sound: entity.enderman
   projectile: CLOCK
   particle: ENCHANT
@@ -3589,14 +4303,17 @@ reloj_maldito:
 horror_reptante:
   name: "Horror Reptante"
   faction: vacio
-  scale: 1.15
+  scale: 1.725
   health: 120
   damage: 11
   speed: 0.27
-  hitbox: [1.64, 1.82]
-  stride: 2.21
-  attack: {hit: 0.416, effect: melee}
-  special: {hit: 0.52, effect: projectile}
+  hitbox: [2.46, 2.74]
+  stride: 6.64
+  attack: {hit: 0.633, effect: melee}
+  special: {hit: 0.93, effect: projectile}
+  attack2: {hit: 0.655, effect: melee}
+  attack-rest: 7
+  run-stride: 8.3
   sound: entity.guardian
   projectile: ENDER_EYE
   particle: WITCH
@@ -3604,14 +4321,17 @@ horror_reptante:
 heraldo_vacio:
   name: "Heraldo del Vacío"
   faction: vacio
-  scale: 1.4
+  scale: 2.24
   health: 480
   damage: 16
   speed: 0.27
-  hitbox: [1.49, 4.63]
-  stride: 3.5
-  attack: {hit: 0.47, effect: melee}
-  special: {hit: 1.152, effect: summon}
+  hitbox: [2.38, 7.41]
+  stride: 4.76
+  attack: {hit: 0.644, effect: melee}
+  special: {hit: 1.056, effect: summon}
+  attack2: {hit: 0.44, effect: melee}
+  attack-rest: 11
+  run-stride: 6.16
   sound: entity.wither
   boss: true
   particle: PORTAL
@@ -3620,124 +4340,151 @@ heraldo_vacio:
 soldado_plomo:
   name: "Soldadito de Plomo"
   faction: juguetes
-  scale: 0.8
+  scale: 1.2
   health: 32
   damage: 6
   speed: 0.29
-  hitbox: [0.63, 1.64]
-  stride: 1.27
-  attack: {hit: 0.62, effect: projectile}
-  special: {hit: 0.6, effect: charge}
+  hitbox: [0.95, 2.45]
+  stride: 1.69
+  attack: {hit: 0.445, effect: projectile}
+  special: {hit: 0.672, effect: charge}
+  attack2: {hit: 0.725, effect: projectile}
+  attack-rest: 29
+  run-stride: 2.44
   sound: entity.pillager
   projectile: IRON_NUGGET
 
 muneca_trapo:
   name: "Muñeca de Trapo"
   faction: juguetes
-  scale: 0.82
+  scale: 1.23
   health: 34
   damage: 7
   speed: 0.31
-  hitbox: [0.51, 1.74]
-  stride: 1.3
-  attack: {hit: 0.33, effect: melee}
-  special: {hit: 0.63, effect: roar}
+  hitbox: [0.77, 2.61]
+  stride: 2.06
+  attack: {hit: 0.437, effect: melee}
+  special: {hit: 0.79, effect: roar}
+  attack2: {hit: 0.54, effect: melee}
+  attack-rest: 8
+  run-stride: 2.27
   sound: entity.vex
   particle: SMOKE
 
 robot_cuerda:
   name: "Robot de Cuerda"
   faction: juguetes
-  scale: 0.82
+  scale: 1.23
   health: 40
   damage: 7
   speed: 0.26
-  hitbox: [0.72, 1.71]
-  stride: 0.87
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.5, effect: spin}
+  hitbox: [1.08, 2.56]
+  stride: 1.15
+  attack: {hit: 0.527, effect: melee}
+  special: {hit: 0.77, effect: spin}
+  attack2: {hit: 0.455, effect: melee}
+  attack-rest: 8
+  run-stride: 1.67
   sound: entity.iron_golem
   particle: ELECTRIC_SPARK
 
 tren_juguete:
   name: "Tren Descarrilado"
   faction: juguetes
-  scale: 1.0
+  scale: 1.5
   health: 84
   damage: 10
   speed: 0.33
-  hitbox: [1.06, 1.45]
-  stride: 1.37
-  attack: {hit: 0.434, effect: melee}
-  special: {hit: 0.62, effect: charge}
+  hitbox: [1.59, 2.17]
+  stride: 4.12
+  attack: {hit: 0.543, effect: melee}
+  special: {hit: 1.032, effect: charge}
+  attack2: {hit: 0.626, effect: melee}
+  attack-rest: 8
+  run-stride: 5.15
   sound: entity.iron_golem
   particle: SMOKE
 
 dino_goma:
   name: "Dinosaurio de Goma"
   faction: juguetes
-  scale: 0.9
+  scale: 1.35
   health: 46
   damage: 7
   speed: 0.31
-  hitbox: [0.78, 2.01]
-  stride: 0.9
-  attack: {hit: 0.325, effect: melee}
-  special: {hit: 0.5, effect: spin}
+  hitbox: [1.16, 3.02]
+  stride: 1.18
+  attack: {hit: 0.359, effect: melee}
+  special: {hit: 0.588, effect: spin}
+  attack2: {hit: 0.521, effect: melee}
+  attack-rest: 11
+  run-stride: 2.52
   sound: entity.turtle
 
 caballito_balancin:
   name: "Caballito Balancín"
   faction: juguetes
-  scale: 0.95
+  scale: 1.425
   health: 58
   damage: 8
   speed: 0.31
-  hitbox: [0.69, 2.14]
-  stride: 1.7
-  attack: {hit: 0.38, effect: melee}
-  special: {hit: 0.68, effect: charge}
+  hitbox: [1.03, 3.21]
+  stride: 3.4
+  attack: {hit: 0.47, effect: melee}
+  special: {hit: 0.756, effect: charge}
+  attack2: {hit: 0.515, effect: melee}
+  attack-rest: 10
+  run-stride: 4.25
   sound: entity.horse
   particle: NOTE
 
 marioneta:
   name: "Marioneta Endemoniada"
   faction: juguetes
-  scale: 0.88
+  scale: 1.32
   health: 42
   damage: 8
   speed: 0.3
-  hitbox: [0.63, 2.26]
-  stride: 1.52
-  attack: {hit: 0.42, effect: melee}
-  special: {hit: 0.74, effect: leap}
+  hitbox: [0.95, 3.4]
+  stride: 2.01
+  attack: {hit: 0.534, effect: melee}
+  special: {hit: 0.706, effect: leap}
+  attack2: {hit: 0.42, effect: melee}
+  attack-rest: 11
+  run-stride: 3.73
   sound: entity.vex
   particle: SOUL
 
 monstruo_bloques:
   name: "Monstruo de Bloques"
   faction: juguetes
-  scale: 1.0
+  scale: 1.5
   health: 90
   damage: 10
   speed: 0.24
-  hitbox: [1.95, 2.14]
-  stride: 1.46
-  attack: {hit: 0.744, effect: melee}
-  special: {hit: 0.893, effect: slam}
+  hitbox: [2.6, 3.21]
+  stride: 1.81
+  attack: {hit: 0.638, effect: melee}
+  special: {hit: 1.106, effect: slam}
+  attack2: {hit: 0.62, effect: melee}
+  attack-rest: 14
+  run-stride: 3.45
   sound: entity.iron_golem
 
 patito_goma:
   name: "Patito de Goma Gigante"
   faction: juguetes
-  scale: 0.95
+  scale: 1.425
   health: 50
   damage: 6
   speed: 0.27
-  hitbox: [1.13, 1.31]
-  stride: 1.42
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.468, effect: projectile}
+  hitbox: [1.69, 1.96]
+  stride: 4.28
+  attack: {hit: 0.383, effect: melee}
+  special: {hit: 0.543, effect: projectile}
+  attack2: {hit: 0.566, effect: melee}
+  attack-rest: 9
+  run-stride: 5.34
   sound: entity.chicken
   projectile: WATER_BUCKET
   particle: BUBBLE_POP
@@ -3745,14 +4492,17 @@ patito_goma:
 oso_peluche:
   name: "Gran Oso Remendado"
   faction: juguetes
-  scale: 1.5
+  scale: 2.4
   health: 400
   damage: 13
   speed: 0.24
-  hitbox: [2.03, 4.09]
-  stride: 1.53
-  attack: {hit: 0.744, effect: melee}
-  special: {hit: 0.893, effect: slam}
+  hitbox: [3.24, 6.54]
+  stride: 2.63
+  attack: {hit: 0.771, effect: melee}
+  special: {hit: 1.023, effect: slam}
+  attack2: {hit: 0.745, effect: melee}
+  attack-rest: 11
+  run-stride: 3.69
   sound: entity.polar_bear
   boss: true
   summon: soldado_plomo
