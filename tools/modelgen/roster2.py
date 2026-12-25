@@ -1,6 +1,7 @@
 """Mobs 101 a 180: océano, desierto, vikingos, infierno, hadas, dinosaurios, robots y oriente."""
 import math
 
+import nether
 from bodies import *
 from core import Mat
 from creatures import blob, bug, flyer, orbiters, quadruped, serpent
@@ -590,6 +591,8 @@ def _(m):
     m.cbox("tailx", 0, 7, 14.4, 4, 3.4, 3, tone(RED, -.3))
     held(m, "trident", mat=glow("#ff9a2e"), mat2=BLACK, n=.8)
     done(m)
+    nether.diablillo(m)
+    nether.zancadas(m, 1.3, 3.0)
 
 
 @mob("cerbero", "Cerbero", "infierno", 1.2, 150, 12, .30, particle="FLAME", projectile="FIRE_CHARGE")
@@ -607,6 +610,8 @@ def _(m):
         wag(m, "jaw" + k, (-8, 0, 0), .3 if sx > 0 else .6)
         m.anims["attack"].keys("head" + k, "rotation", (0, (0, 0, 0)), (.18, (16, 0, 0)), (.3, (-6, sx * 14, 0)), (.6, (0, 0, 0)))
         m.anims["attack"].keys("jaw" + k, "rotation", (0, (0, 0, 0)), (.18, (-38, 0, 0)), (.3, (0, 0, 0)), (.6, (0, 0, 0)))
+    nether.cerbero(m)
+    nether.zancadas(m, 1.9, 4.6)
 
 
 @mob("verdugo_infernal", "Verdugo Infernal", "infierno", 1.08, 110, 12, .24)
@@ -624,6 +629,8 @@ def _(m):
         ts(m, sx * 11, 18, 0, 1.6, 4, 1.6, IRON)
     held(m, "greataxe", mat=Mat("metal", "#6a3a3a"), n=1.4)
     done(m, heavy=True)
+    nether.verdugo(m)
+    nether.zancadas(m, 1.5, 2.6)
 
 
 @mob("calavera_ardiente", "Calavera Ardiente", "infierno", .95, 34, 7, .33, projectile="FIRE_CHARGE", particle="FLAME")
@@ -650,6 +657,8 @@ def _(m):
     hover(m, up, "bite", "cast", 1.8)
     m.anims["idle"].fn("fire", "scale", lambda p: (0, .16 * math.sin(6.283 * p), 0), 3)
     m.anims["walk"].fn("fire", "scale", lambda p: (0, .22 * math.sin(6.283 * p), .1), 3)
+    nether.calavera(m)
+    nether.zancadas(m, 2.6, 2.6)
 
 
 @mob("gargola", "Gárgola", "infierno", 1.0, 90, 10, .28, projectile="COBBLESTONE")
@@ -665,6 +674,8 @@ def _(m):
     m.cbox("tailx", 0, 9, 10, 2.6, 2.6, 13, s)
     m.cbox("tailx", 0, 8, 17, 5, 4, 3, tone(s, -.2))
     done(m, heavy=True)
+    nether.gargola(m)
+    nether.zancadas(m, 1.6, 3.4)
 
 
 @mob("corcel_pesadilla", "Corcel de Pesadilla", "infierno", 1.08, 84, 9, .36, particle="FLAME")
@@ -683,6 +694,8 @@ def _(m):
         hd(m, sx * 2.4, h, 3, 1.8, 3.4, 1.4, f)
         fc(m, sx * 1.6, 1, .8, .8, a, 10)
     m.cbox("body", 0, 28, 0, 12.6, 2, 9, DARKLEATHER)
+    nether.corcel(m)
+    nether.zancadas(m, 2.6, 6.0)
 
 
 @mob("jaula_almas", "Jaula de Almas", "infierno", .95, 56, 7, .25, projectile="ENDER_PEARL", particle="SOUL")
@@ -716,6 +729,8 @@ def _(m):
     hover(m, up, "ram", "cast", 1.6, (4, 0, 6))
     m.anims["idle"].wave("head", "position", (0, 1.6, 0), .4).wave("head", "rotation", (0, 24, 0))
     m.anims["walk"].wave("head", "position", (0, 1.6, 0), .4)
+    nether.jaula(m)
+    nether.zancadas(m, 2.4, 2.6)
 
 
 @mob("demonio_gloton", "Demonio Glotón", "infierno", 1.15, 140, 11, .22, projectile="MAGMA_CREAM")
@@ -737,6 +752,8 @@ def _(m):
     held2(m, "drumstick", "l", n=1.1)
     done(m, heavy=True, swing=24)
     wag(m, "tongue", (8, 8, 0), .2)
+    nether.gloton(m)
+    nether.zancadas(m, 1.1, 1.9)
 
 
 @mob("rueda_infernal", "Rueda Infernal", "infierno", 1.0, 66, 9, .35, particle="FLAME")
@@ -772,6 +789,7 @@ def _(m):
     hover(m, up, "ram", "dive", .8, (0, 0, 5))
     for a_, n_ in (("idle", 1), ("walk", 2)):
         m.anims[a_].fn("wheel", "rotation", lambda p, n_=n_: (-360 * n_ * p, 0, 0), n_)
+    nether.rueda(m)
 
 
 @mob("carnero_infernal", "Archiduque de las Llamas", "infierno", 1.4, 450, 15, .27, boss=True, projectile="FIRE_CHARGE", summon="diablillo", particle="FLAME")
@@ -792,6 +810,8 @@ def _(m):
     back(m, "batwings", Mat("leather", "#5a1a28"), BLACK)
     held(m, "scythe", mat=glow("#ff9a2e"), mat2=BLACK, n=1.35)
     done(m, heavy=True)
+    nether.archiduque(m)
+    nether.zancadas(m, 2.0, 4.0)
 
 
 # =============================================================== 15. BOSQUE DE HADAS

@@ -41,6 +41,7 @@ public final class MobManager {
     static final NamespacedKey SHOW_KEY = ModelMob.key("exposicion");
     static final NamespacedKey PART_KEY = ModelMob.key("pieza");
     static final NamespacedKey DAMAGE_KEY = ModelMob.key("dano");
+    static final NamespacedKey NEW_KEY = ModelMob.key("nuevo");
     static final NamespacedKey HEALTH_KEY = ModelMob.key("vida");
     static final NamespacedKey FUSE_KEY = ModelMob.key("mecha");
 
@@ -176,6 +177,8 @@ public final class MobManager {
             m.getPersistentDataContainer().set(MOB_KEY, PersistentDataType.STRING, id);
             if (showcase != null) {
                 m.getPersistentDataContainer().set(SHOW_KEY, PersistentDataType.STRING, showcase);
+            } else {
+                m.getPersistentDataContainer().set(NEW_KEY, PersistentDataType.BYTE, (byte) 1);
             }
             dress(m, type);
             attribute(m, Attribute.MAX_HEALTH, type.health);
@@ -255,7 +258,13 @@ public final class MobManager {
         String showcase = base.getPersistentDataContainer().get(SHOW_KEY, PersistentDataType.STRING);
         base.setAware(showcase == null);
         base.setGravity(showcase == null);
-        alive.put(base.getUniqueId(), new ModelMob(this, type, base, showcase));
+        ModelMob mob = new ModelMob(this, type, base, showcase);
+        alive.put(base.getUniqueId(), mob);
+        // Solo la primera vez: al recargar un chunk o el servidor no vuelve a salir del suelo.
+        if (base.getPersistentDataContainer().has(NEW_KEY)) {
+            base.getPersistentDataContainer().remove(NEW_KEY);
+            mob.arrive();
+        }
     }
 
     private void detach(Entity entity) {
@@ -326,8 +335,8 @@ public final class MobManager {
     public int animateNear(Location center, double radius, String animation) {
         int n = 0;
         for (ModelMob mob : all()) {
-            if (mob.base.getWorld() == center.getWorld() && mob.base.getLocation().distanceSquared(center) <= radius * radius) {
-                mob.playAnimation(animation);
+            if (mob.base.getWorld() == center.getWorld() && mob.base.getLocation().distanceSquared(center) <= radius * radius
+                    && mob.playAnimation(animation)) {
                 n++;
             }
         }

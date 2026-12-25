@@ -56,7 +56,25 @@ public final class Pose {
                 if (animation.sample(b, c, time, sample)) {
                     float[] v = local[b][c.ordinal()];
                     for (int k = 0; k < 3; k++) {
-                        v[k] += (sample[k] - v[k]) * weight;
+                        float gap = sample[k] - v[k];
+                        if (c == Channel.ROTATION && weight < 1) {
+                            gap = (float) Math.IEEEremainder(gap, 360); // tras una vuelta entera no la deshace al revés
+                        }
+                        v[k] += gap * weight;
+                    }
+                }
+            }
+        }
+    }
+
+    /** Suma la animación encima de la pose, sin taparla: sirve para sacudidas mientras anda o pega. */
+    public void add(Animation animation, float time) {
+        for (int b = 0; b < local.length; b++) {
+            for (Channel c : CHANNELS) {
+                if (animation.sample(b, c, time, sample)) {
+                    float[] v = local[b][c.ordinal()];
+                    for (int k = 0; k < 3; k++) {
+                        v[k] = c == Channel.SCALE ? v[k] * sample[k] : v[k] + sample[k];
                     }
                 }
             }

@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /* Dibuja .bbmodel animados en una hoja de contacto.
- * Uso: node render.cjs salida.png [--cols 5] [--size 300] [--dpr 1] celda...
- * Celda: id[:animacion[:segundos[:camara_en_grados]]]   ej. rey_goblin:special:0.5:60
+ * Uso: node render.cjs salida.png [--cols 5] [--size 300] [--dpr 1] [--label 0] celda...
+ * Celda: id[:animacion[:segundos[:camara_en_grados[:lejos]]]]   ej. rey_goblin:special:0.5:60 (lejos 1.5 = se ve más campo)
  * Si la salida es un directorio, guarda cada celda por separado. */
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
-const args = process.argv.slice(2), out = args.shift(), opt = { cols: 5, size: 300, dpr: 1, frames: 1 }, cells = [];
+const args = process.argv.slice(2), out = args.shift(), opt = { cols: 5, size: 300, dpr: 1, label: 1 }, cells = [];
 while (args.length) { const a = args.shift(); if (a.startsWith('--')) opt[a.slice(2)] = +args.shift(); else cells.push(a); }
 const MODELS = path.join(__dirname, '../../src/main/resources/models');
 const THREE_DIR = path.join(path.dirname(require.resolve('three', { paths: [__dirname, process.cwd()] })));
@@ -57,12 +57,12 @@ window.draw = async (cells, S, cols, dpr) => {
   r.setPixelRatio(dpr); r.setSize(S * cols, S * rows); document.body.replaceChildren(r.domElement); r.setScissorTest(true); r.setClearColor('#3a3e4a');
   document.body.style.position = 'relative';
   for (let i = 0; i < cells.length; i++) {
-    const [id, an = 'idle', t = '0', cam = '30'] = cells[i].split(':');
+    const [id, an = 'idle', t = '0', cam = '30', far = '1'] = cells[i].split(':');
     const m = cache[id] ||= await build(await (await fetch('http://preview/models/' + id + '.bbmodel')).json());
     const sc = new THREE.Scene(); sc.add(new THREE.HemisphereLight('#ffffff', '#8a86a0', 2.1)); const L = new THREE.DirectionalLight('#fff4e0', 1.9); sc.add(L, L.target);
     if (!m.box) { m.pose('idle', 0); m.root.updateMatrixWorld(true); m.box = new THREE.Box3().setFromObject(m.root); }
     m.pose(an, +t); sc.add(m.root);
-    const c = m.box.getCenter(new THREE.Vector3()), z = m.box.getSize(new THREE.Vector3()), h = Math.max(z.y, z.x * .8, z.z * .62) * .66;
+    const c = m.box.getCenter(new THREE.Vector3()), z = m.box.getSize(new THREE.Vector3()), h = Math.max(z.y, z.x * .8, z.z * .62) * .66 * far;
     const k = new THREE.OrthographicCamera(-h, h, h * 1.1, -h * .9, 1, 2000), a = +cam * rad, el = 14 * rad;
     const dir = new THREE.Vector3(Math.sin(a) * Math.cos(el), Math.sin(el), -Math.cos(a) * Math.cos(el));
     k.position.copy(c).addScaledVector(dir, 500); k.lookAt(c); L.position.copy(c).add(new THREE.Vector3(Math.sin(a - .6) * 90, 120, -Math.cos(a - .6) * 90)); L.target.position.copy(c);
@@ -85,7 +85,7 @@ window.ready = true;
     r.fulfill({ body: fs.readFileSync(f), contentType: f.endsWith('.js') ? 'text/javascript' : 'application/json' });
   });
   await p.goto('http://preview/'); await p.waitForFunction('window.ready');
-  const rows = n => Math.ceil(n / opt.cols);
+  const rows = n => Math.ceil(n / opt.cols); if (!opt.label) await p.evaluate('window.nolabel = true');
   if (out.endsWith('.png')) {
     await p.setViewportSize({ width: opt.cols * opt.size, height: rows(cells.length) * opt.size });
     await p.evaluate(([c, s, k, d]) => window.draw(c, s, k, d), [cells, opt.size, opt.cols, opt.dpr]);

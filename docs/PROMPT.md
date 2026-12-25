@@ -52,6 +52,22 @@ Los jugadores no instalan ningún mod.
 `idle`, `walk`, `attack`, `special` y `death`. `walk` avanza según la velocidad real
 para que los pies no patinen. Las de acción se mezclan por encima del movimiento.
 
+Opcionales, y el motor las usa solo si el modelo las trae:
+
+- `run`: sustituye a `walk` al perseguir, con su propia zancada (`run-stride`).
+- `attack2`: otro golpe, que se alterna con `attack` y tiene su propio fotograma de impacto.
+- `idle2`: un gesto suelto de vez en cuando, que se corta si aparece un objetivo.
+- `hurt`: una sacudida corta que se suma a lo que esté haciendo.
+- `spawn`: la entrada en escena. Solo al nacer, nunca al recargar un chunk o el servidor.
+
+Una animación hecha a mano (`nether.py`) cumple esto:
+
+- Cada mob se mueve según lo que es: el peso, el carácter y lo que lleva encima.
+- Anticipación lenta, golpe rápido y recuperación con inercia. Lo que cuelga llega tarde.
+- Las partes repetidas (cabezas, llamas, alas) nunca van a la vez.
+- Ningún hueso gira más de unos 90° por tick, porque la interpolación del cliente tomaría el
+  camino corto y parecería ir al revés.
+
 ## Reglas de calidad
 
 - La silueta sola debe distinguir a cada mob.

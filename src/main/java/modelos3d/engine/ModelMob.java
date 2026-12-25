@@ -36,6 +36,10 @@ import org.bukkit.util.Vector;
 final class ModelMob {
 
     private static final int MAX_MINIONS = 4;
+    private static final List<String> LOOPS = List.of("idle", "walk", "run");
+    private static final List<String> SHOWN = List.of("idle", "walk", "attack", "special", "run", "attack2", "idle2");
+    /** Lo que dura cada animación en la exposición automática. */
+    private static final int SHOW_TICKS = 60;
     private static final double CHARGE_SPEED = 0.62;
 
     final MobType type;
@@ -54,6 +58,8 @@ final class ModelMob {
     private int specialCooldown;
     private int wanderCooldown;
     private int hurtTicks;
+    /** Ticks que le quedan de la animación de aparecer; mientras tanto no decide nada. */
+    private int arriving;
     private int age;
     /** Último sitio con suelo debajo: ahí vuelve si se asoma al vacío. */
     private Location home;
@@ -95,8 +101,14 @@ final class ModelMob {
         remember();
         if (!dead && showcase == null) {
             avoidVoid(dx, dz);
-            think();
-            hover();
+            if (arriving > 0) {
+                if (--arriving == 0) {
+                    chooseTarget();
+                }
+            } else {
+                think();
+                hover();
+            }
         } else if (!dead) {
             show();
         }
@@ -107,11 +119,16 @@ final class ModelMob {
             turn(speed);
         }
         // Un teletransporte no es una zancada.
-        model.advance(showcase != null ? (showcase.equals("walk") || showcase.equals("auto") && age / 60 % 4 == 1 ? type.speed * 0.45 : 0)
-                : Math.min(speed, 1));
-        if ((age % manager.interval() == 0) && !base.getTrackedBy().isEmpty()) {
+        if (showcase != null) {
+            String now = shown();
+            model.advance(now.equals("walk") || now.equals("run") ? type.speed * 0.45 : 0, now.equals("run"));
+        } else {
+            model.advance(Math.min(speed, 1), target != null);
+        }
+        int pace = model.busy() ? Math.max(1, manager.interval() / 2) : manager.interval();
+        if (age % pace == 0 && !base.getTrackedBy().isEmpty()) {
             model.render();
-            if (type.particle != null && !dead && age % 6 < manager.interval()) {
+            if (type.particle != null && !dead && age % 6 == 0) {
                 Location at = base.getLocation().add(0, type.height * 0.5, 0);
                 base.getWorld().spawnParticle(type.particle, at, 1, type.width * 0.4, type.height * 0.3, type.width * 0.4, 0);
             }
@@ -136,7 +153,9 @@ final class ModelMob {
         float wanted = model.yaw();
         if (target != null && (action != null || distance(target) < 5)) {
             wanted = yawTo(target.getLocation());
-        } else if (speed > 0.01 || showcase != null) {
+        } else if (showcase != null) {
+            wanted = base.getYaw();
+        } else if (speed > 0.01) {
             wanted = base.getBodyYaw();
         }
         float diff = wrap(wanted - model.yaw());
@@ -152,12 +171,39 @@ final class ModelMob {
     }
 
     private void show() {
-        String wanted = showcase;
-        if (showcase.equals("auto")) {
-            wanted = List.of("idle", "walk", "attack", "special").get(age / 60 % 4);
+        String wanted = shown();
+        if (LOOPS.contains(wanted)) {
+            return;
         }
-        if (!wanted.equals("idle") && !wanted.equals("walk") && age % (wanted.equals("death") ? 60 : 30) == 0) {
-            model.play(wanted, wanted.equals("death"));
+        boolean hold = wanted.equals("death");
+        int length = type.ticks(wanted);
+        int every = Math.max(hold ? SHOW_TICKS : SHOW_TICKS / 2, length + 4);
+        boolean auto = showcase.equals("auto");
+        int clock = auto ? age % SHOW_TICKS : age;
+        // En automático solo repite si le da tiempo a acabar antes de que toque la siguiente.
+        if (clock % every == 0 && (!auto || clock == 0 || clock + length <= SHOW_TICKS)) {
+            model.play(wanted, hold);
+        }
+    }
+
+    /** La animación que toca en la exposición. En automático pasa por todas las que tenga el modelo. */
+    private String shown() {
+        if (!showcase.equals("auto")) {
+            return showcase;
+        }
+        List<String> has = SHOWN.stream().filter(type.model.animations()::containsKey).toList();
+        return has.get(age / SHOW_TICKS % has.size());
+    }
+
+    /** Acaba de nacer: enseña su entrada, si la tiene. */
+    void arrive() {
+        if (!model.play("spawn", false)) {
+            return;
+        }
+        arriving = type.ticks("spawn");
+        sound(type.ambientSound, 1);
+        if (type.particle != null) {
+            base.getWorld().spawnParticle(type.particle, base.getLocation(), 30, type.width * 0.6, 0.2, type.width * 0.6, 0.02);
         }
     }
 
@@ -177,6 +223,7 @@ final class ModelMob {
             wander();
             return;
         }
+        model.stop("idle2");
         double distance = distance(target);
         if (specialCooldown <= 0 && base.hasLineOfSight(target) && chooseSpecial(distance) instanceof Action special) {
             begin(special);
@@ -190,7 +237,7 @@ final class ModelMob {
             base.getPathfinder().stopPathfinding();
             base.lookAt(target);
             if (attackCooldown <= 0) {
-                begin(type.attack);
+                begin(type.attack2 != null && ThreadLocalRandom.current().nextBoolean() ? type.attack2 : type.attack);
                 attackCooldown = ranged ? 30 : 14;
             }
         } else if (age % 5 == 0) {
@@ -306,6 +353,11 @@ final class ModelMob {
         }
         ThreadLocalRandom random = ThreadLocalRandom.current();
         wanderCooldown = random.nextInt(80, 220);
+        if (type.ticks("idle2") > 0 && random.nextInt(3) == 0) {
+            base.getPathfinder().stopPathfinding();
+            model.play("idle2", false);
+            return;
+        }
         Location to = base.getLocation().add(random.nextDouble(-8, 8), type.flying ? random.nextDouble(-1.5, 2) : 0, random.nextDouble(-8, 8));
         if (to.isChunkLoaded() && !MobType.overVoid(to)) {
             base.getPathfinder().moveTo(to, 0.7);
@@ -362,7 +414,7 @@ final class ModelMob {
         actionLength = Math.max(next.hitTick() + 1, Math.round(type.model.animations().get(next.animation()).length() * 20));
         base.getPathfinder().stopPathfinding();
         model.play(next.animation(), false);
-        if (next != type.attack) {
+        if (next != type.attack && next != type.attack2) {
             sound(type.ambientSound, 1.2f);
         }
     }
@@ -624,6 +676,7 @@ final class ModelMob {
     void onHurt(LivingEntity attacker) {
         hurtTicks = 5;
         model.setHurt(true);
+        model.flinch();
         sound(type.hurtSound, 1);
         if (showcase == null && attacker != null && attacker != base && attackable(attacker) && manager.find(attacker) == null) {
             target = attacker;
@@ -647,8 +700,8 @@ final class ModelMob {
         }
     }
 
-    void playAnimation(String name) {
-        model.play(name, false);
+    boolean playAnimation(String name) {
+        return model.play(name, false);
     }
 
     void remove() {

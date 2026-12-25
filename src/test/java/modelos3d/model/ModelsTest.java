@@ -72,6 +72,10 @@ class ModelsTest {
             assertTrue(hit > 0 && hit < m.animations().get("attack").length(), m.id() + " golpe fuera de la animación");
             hit = (float) yml.getDouble(m.id() + ".special.hit");
             assertTrue(hit > 0 && hit < m.animations().get("special").length(), m.id() + " especial fuera de la animación");
+            if (m.animations().containsKey("attack2")) {
+                hit = (float) yml.getDouble(m.id() + ".attack2.hit");
+                assertTrue(hit > 0 && hit < m.animations().get("attack2").length(), m.id() + " segundo golpe fuera de la animación");
+            }
             String summon = yml.getString(m.id() + ".summon");
             assertTrue(summon == null || yml.contains(summon), m.id() + " invoca a " + summon);
         }
@@ -107,6 +111,46 @@ class ModelsTest {
                     }
                 }
                 assertTrue(moves, m.id() + "/" + an.name() + " no se mueve");
+            }
+        }
+    }
+
+    /** Las opcionales entran y salen del reposo: si no acaban en él, el mob da un tirón. */
+    @Test
+    void optionalAnimationsStartAndEndAtRest() {
+        YamlConfiguration yml = YamlConfiguration.loadConfiguration(RESOURCES.resolve("mobs.yml").toFile());
+        Set<String> all = Set.of("idle", "walk", "run", "attack", "attack2", "special", "idle2", "hurt", "spawn", "death");
+        for (BbModel m : ALL) {
+            if ("infierno".equals(yml.getString(m.id() + ".faction"))) {
+                assertEquals(all, m.animations().keySet(), m.id());
+            }
+            for (String name : List.of("attack2", "idle2", "hurt", "spawn")) {
+                BbModel.Animation an = m.animations().get(name);
+                if (an == null) {
+                    continue;
+                }
+                assertTrue(!an.loop(), m.id() + "/" + name + " no debe repetirse");
+                if (!name.equals("spawn")) {
+                    assertRest(m, an, 0);
+                }
+                assertRest(m, an, an.length());
+            }
+            BbModel.Animation run = m.animations().get("run");
+            assertTrue(run == null || run.loop() && yml.getDouble(m.id() + ".run-stride") > 0, m.id() + " corre mal");
+        }
+    }
+
+    private static void assertRest(BbModel m, BbModel.Animation an, float time) {
+        float[] v = new float[3];
+        for (int i = 0; i < m.bones().size(); i++) {
+            for (Channel c : Channel.values()) {
+                if (!an.sample(i, c, time, v)) {
+                    continue;
+                }
+                for (float k : v) {
+                    double off = c == Channel.SCALE ? k - 1 : c == Channel.ROTATION ? Math.IEEEremainder(k, 360) : k;
+                    assertEquals(0, off, 0.01, m.id() + "/" + an.name() + "/" + m.bones().get(i).name() + " en " + time);
+                }
             }
         }
     }
@@ -187,6 +231,24 @@ class ModelsTest {
         pose.reset();
         pose.compute();
         assertEquals(4, pose.position(m.boneIndex("mano")).y, 1e-4f);
+    }
+
+    /** La sacudida se suma a la postura; una acción, en cambio, la sustituye. */
+    @Test
+    void additiveAnimationKeepsThePoseUnderneath() {
+        BbModel m = BbModelParser.parse("t", new StringReader(model("[0,0,0]",
+                "{\"channel\":\"rotation\",\"time\":0,\"data_points\":[{\"x\":\"-90\",\"y\":0,\"z\":0}]}")));
+        BbModel.Animation quarter = m.animations().get("idle");
+        Pose pose = new Pose(m);
+        pose.blend(quarter, 0, 1);
+        pose.add(quarter, 0);
+        pose.compute();
+        assertEquals(16, pose.position(m.boneIndex("mano")).y, 1e-4f); // dos cuartos de vuelta: apunta arriba
+        pose.reset();
+        pose.blend(quarter, 0, 1);
+        pose.blend(quarter, 0, 1);
+        pose.compute();
+        assertEquals(10, pose.position(m.boneIndex("mano")).y, 1e-4f);
     }
 
     @Test

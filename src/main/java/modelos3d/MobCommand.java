@@ -21,7 +21,7 @@ import org.bukkit.entity.Player;
 final class MobCommand implements TabExecutor {
 
     private static final List<String> SUBCOMMANDS = List.of("spawn", "galeria", "anim", "lista", "borrar", "pack", "recargar");
-    private static final List<String> ANIMATIONS = List.of("idle", "walk", "attack", "special", "death");
+    private static final List<String> ANIMATIONS = List.of("idle", "walk", "run", "attack", "attack2", "special", "idle2", "hurt", "spawn", "death");
     private static final int MAX_AT_ONCE = 50;
     private static final double GALLERY_SPACING = 5;
 

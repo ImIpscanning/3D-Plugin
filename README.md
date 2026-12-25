@@ -6,6 +6,8 @@ resource pack al entrar.
 
 ![Emperador Dragón del End](docs/renders/dragon_end.gif)
 
+![El Archiduque de las Llamas surge del suelo y ataca](docs/renders/archiduque.gif)
+
 ![Rey Goblin y goblins cuchilleros](docs/renders/combate.gif)
 
 ![Tiranosaurio Rey](docs/renders/tiranosaurio.gif) ![Lancero a Caballo](docs/renders/lancero.gif)
@@ -30,8 +32,9 @@ Necesitas un servidor **Paper 1.21.4** con **Java 21**.
 Si los mobs no se ven, casi siempre es ese puerto. En un hosting, pon en `pack.url` la
 dirección pública, por ejemplo `http://mi-ip:8163`.
 
-**Si ya tenías una versión con menos mobs**, borra o renombra `plugins/Modelos3D/mobs.yml` antes
-de reiniciar: el plugin respeta ese archivo y, si se queda el viejo, solo verás los de antes.
+**Si ya tenías una versión anterior**, borra o renombra `plugins/Modelos3D/mobs.yml` antes de
+reiniciar. El plugin respeta ese archivo y, si se queda el viejo, no verás los mobs ni los golpes
+nuevos, y el daño puede caer a destiempo.
 
 ## Comandos
 
@@ -51,8 +54,9 @@ Requieren ser operador o tener el permiso `modelos3d.admin`.
 
 Familias: `goblins`, `orcos`, `no_muertos`, `calabazas`, `navidad`, `bestias`, `insectos`, `elementales`, `pantano`, `mitos`, `oceano`, `desierto`, `vikingos`, `infierno`, `hadas`, `dinosaurios`, `robots`, `oriente`, `reino`, `espacio`, `granja`, `circo`, `comida`, `selva`, `vacio`, `juguetes`, `end`.
 
-Animaciones: `idle`, `walk`, `attack`, `special` y `death`. Desde la consola, añade el nombre
-del jugador al final. En modo creativo los mobs no te atacan.
+Animaciones: `idle`, `walk`, `attack`, `special` y `death` en todos, y además `run`, `attack2`, `idle2`,
+`hurt` y `spawn` en la familia `infierno`. Desde la consola, añade el nombre del jugador al final. En
+modo creativo los mobs no te atacan.
 
 ## Los 270
 
@@ -115,6 +119,24 @@ Los 260 primeros, dentro del juego (la familia del End va al final):
 ### Infierno
 
 ![Infierno](docs/renders/infierno.png)
+
+![Las animaciones de los diez mobs del Nether](docs/renders/infierno_anim.gif)
+
+![El Corcel de Pesadilla galopa y se encabrita](docs/renders/corcel.gif) ![La Gárgola se lanza en picado](docs/renders/gargola.gif)
+
+Cada uno tiene diez animaciones hechas a mano: reposo, gesto en reposo, paso, carrera, dos golpes que se
+alternan, habilidad, sacudida al recibir daño, aparición y muerte.
+
+- `diablillo`: corretea a saltos, clava el tridente girando en el aire y se ríe a carcajadas.
+- `cerbero`: las tres cabezas miran, muerden y aúllan cada una por su lado, y al morir caen de una en una.
+- `verdugo_infernal`: camina con el hacha al hombro, y le cuesta arrancarla del suelo tras cada golpe.
+- `calavera_ardiente`: nace de una llama, sacude lo que muerde y se hincha antes de escupir fuego.
+- `gargola`: llega como estatua envuelta en sus alas, galopa a cuatro patas y al morir se rompe.
+- `corcel_pesadilla`: trota, galopa, se encabrita y da coces, con la crin de fuego al viento.
+- `jaula_almas`: el alma empuja los barrotes, saca los brazos y levanta la tapa para gritarte.
+- `demonio_gloton`: la boca de la barriga mastica sola, y su lengua te engancha.
+- `rueda_infernal`: rueda sin patinar y barre tumbada, y cuando muere baila como una moneda.
+- `carnero_infernal` (jefe): surge de rodillas, persigue volando e invoca diablillos.
 
 ### Bosque de hadas
 
@@ -190,21 +212,25 @@ Prueba `/m3d spawn end` dentro del End.
 
 - **Vida, daño, velocidad, tamaño, habilidad**: edita `plugins/Modelos3D/mobs.yml` y usa
   `/m3d recargar`.
-- **Agrandar o encoger uno**: multiplica por lo mismo `scale`, `hitbox`, `stride` y, si vuela,
-  `ground-offset`.
+- **Agrandar o encoger uno**: multiplica por lo mismo `scale`, `hitbox`, `stride`, `run-stride` si lo
+  tiene y, si vuela, `ground-offset`.
 - **Efectos**: `levitate: true` hace levitar al golpear, `effect: blink` teletransporta y
   `special2` añade otra habilidad.
 - **Un modelo propio**: guarda `plugins/Modelos3D/models/<id>.bbmodel` con las cinco
   animaciones y añade su entrada en `mobs.yml`. Si el id ya existe, reemplaza al original.
+- **Animaciones opcionales**: si el modelo trae `run`, `idle2`, `hurt` o `spawn`, se usan solas.
+  `attack2` necesita además su línea en `mobs.yml`, por ejemplo `attack2: {hit: 0.5, effect: melee}`.
 - **Regenerar los incluidos**: `python3 tools/modelgen/generate.py`. Los diseños están en
-  `roster.py` a `roster4.py`, dentro de `tools/modelgen/`.
+  `roster.py` a `roster4.py`, dentro de `tools/modelgen/`, y las animaciones a mano del Nether en
+  `nether.py`.
 
 El prompt con el que se construyó todo está en [docs/PROMPT.md](docs/PROMPT.md).
 
 ## Cómo funciona
 
 Un mob vanilla invisible pone la física, la vida y el camino. Encima lleva una
-`ItemDisplay` por hueso, y cada dos ticks se manda la pose nueva, que el cliente interpola.
+`ItemDisplay` por hueso, y cada dos ticks se manda la pose nueva, que el cliente interpola. Mientras
+dura un golpe o cualquier otra acción se manda en cada tick.
 El golpe hace daño en el fotograma del impacto. Solo usa la API pública de Paper.
 
 ## Límites conocidos

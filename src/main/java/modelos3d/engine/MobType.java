@@ -64,6 +64,9 @@ public final class MobType {
     final boolean hostile;
     final boolean fuse;
     final Action attack;
+    /** Otro golpe que se alterna con el primero, o null. */
+    final Action attack2;
+    final double runStride;
     final Action special;
     /** Otra habilidad que comparte la animación de la primera, o null. */
     final Action second;
@@ -98,6 +101,8 @@ public final class MobType {
         hostile = c.getBoolean("hostile", true);
         fuse = c.getBoolean("fuse");
         attack = action(c, "attack", "attack");
+        attack2 = c.contains("attack2") ? action(c, "attack2", "attack2") : null;
+        runStride = c.getDouble("run-stride", stride * 1.4);
         special = action(c, "special", "special");
         second = c.contains("special2") ? action(c, "special2", "special") : null;
         levitate = c.getBoolean("levitate");
@@ -180,6 +185,12 @@ public final class MobType {
             }
         }
         return false;
+    }
+
+    /** Duración en ticks de una animación, 0 si el modelo no la tiene. */
+    int ticks(String animation) {
+        BbModel.Animation a = model.animations().get(animation);
+        return a == null ? 0 : Math.round(a.length() * 20);
     }
 
     boolean ranged() {

@@ -1855,9 +1855,11 @@ diablillo:
   damage: 4
   speed: 0.34
   hitbox: [0.5, 1.22]
-  stride: 0.72
-  attack: {hit: 0.33, effect: melee}
-  special: {hit: 0.6, effect: projectile}
+  stride: 0.78
+  attack: {hit: 0.298, effect: melee}
+  special: {hit: 0.609, effect: projectile}
+  attack2: {hit: 0.495, effect: melee}
+  run-stride: 1.8
   sound: entity.blaze
   projectile: FIRE_CHARGE
   particle: FLAME
@@ -1870,9 +1872,11 @@ cerbero:
   damage: 12
   speed: 0.3
   hitbox: [1.43, 2.6]
-  stride: 1.8
-  attack: {hit: 0.3, effect: melee}
-  special: {hit: 0.65, effect: breath}
+  stride: 2.28
+  attack: {hit: 0.437, effect: melee}
+  special: {hit: 0.68, effect: breath}
+  attack2: {hit: 0.58, effect: melee}
+  run-stride: 5.52
   sound: entity.wolf
   particle: FLAME
 
@@ -1884,9 +1888,11 @@ verdugo_infernal:
   damage: 12
   speed: 0.24
   hitbox: [1.76, 3.15]
-  stride: 2.0
-  attack: {hit: 0.744, effect: melee}
-  special: {hit: 0.6, effect: spin}
+  stride: 1.62
+  attack: {hit: 0.75, effect: melee}
+  special: {hit: 0.736, effect: spin}
+  attack2: {hit: 0.594, effect: melee}
+  run-stride: 2.81
   sound: entity.blaze
 
 calavera_ardiente:
@@ -1897,9 +1903,11 @@ calavera_ardiente:
   damage: 7
   speed: 0.33
   hitbox: [1.13, 1.0]
-  stride: 2.6
-  attack: {hit: 0.338, effect: melee}
-  special: {hit: 0.52, effect: projectile}
+  stride: 2.47
+  attack: {hit: 0.36, effect: melee}
+  special: {hit: 0.616, effect: projectile}
+  attack2: {hit: 0.55, effect: melee}
+  run-stride: 2.47
   sound: entity.blaze
   flying: true
   ground-offset: 1.07
@@ -1914,9 +1922,11 @@ gargola:
   damage: 10
   speed: 0.28
   hitbox: [1.0, 2.16]
-  stride: 1.59
-  attack: {hit: 0.504, effect: melee}
-  special: {hit: 0.888, effect: leap}
+  stride: 1.6
+  attack: {hit: 0.38, effect: melee}
+  special: {hit: 0.91, effect: leap}
+  attack2: {hit: 0.54, effect: melee}
+  run-stride: 3.4
   sound: entity.blaze
 
 corcel_pesadilla:
@@ -1927,9 +1937,11 @@ corcel_pesadilla:
   damage: 9
   speed: 0.36
   hitbox: [0.85, 2.93]
-  stride: 2.83
-  attack: {hit: 0.44, effect: melee}
+  stride: 2.81
+  attack: {hit: 0.609, effect: melee}
   special: {hit: 0.7, effect: charge}
+  attack2: {hit: 0.504, effect: melee}
+  run-stride: 6.48
   sound: entity.skeleton_horse
   particle: FLAME
 
@@ -1941,9 +1953,11 @@ jaula_almas:
   damage: 7
   speed: 0.25
   hitbox: [1.25, 1.73]
-  stride: 2.6
-  attack: {hit: 0.338, effect: melee}
-  special: {hit: 0.52, effect: projectile}
+  stride: 2.28
+  attack: {hit: 0.55, effect: melee}
+  special: {hit: 0.798, effect: projectile}
+  attack2: {hit: 0.383, effect: melee}
+  run-stride: 2.47
   sound: entity.vex
   flying: true
   ground-offset: 0.83
@@ -1958,9 +1972,11 @@ demonio_gloton:
   damage: 11
   speed: 0.22
   hitbox: [1.85, 2.57]
-  stride: 1.05
-  attack: {hit: 0.744, effect: melee}
-  special: {hit: 0.396, effect: heavy}
+  stride: 1.26
+  attack: {hit: 0.456, effect: melee}
+  special: {hit: 0.824, effect: heavy}
+  attack2: {hit: 0.69, effect: melee}
+  run-stride: 2.18
   sound: entity.hoglin
 
 rueda_infernal:
@@ -1971,9 +1987,11 @@ rueda_infernal:
   damage: 9
   speed: 0.35
   hitbox: [1.12, 2.29]
-  stride: 2.6
-  attack: {hit: 0.338, effect: melee}
-  special: {hit: 0.64, effect: leap}
+  stride: 5.1
+  attack: {hit: 0.456, effect: melee}
+  special: {hit: 0.748, effect: leap}
+  attack2: {hit: 0.525, effect: melee}
+  run-stride: 10.2
   sound: entity.blaze
   flying: true
   ground-offset: 0.25
@@ -1987,9 +2005,11 @@ carnero_infernal:
   damage: 15
   speed: 0.27
   hitbox: [1.75, 4.92]
-  stride: 3.34
-  attack: {hit: 0.47, effect: melee}
-  special: {hit: 1.152, effect: summon}
+  stride: 2.8
+  attack: {hit: 0.567, effect: melee}
+  special: {hit: 1.14, effect: summon}
+  attack2: {hit: 0.824, effect: melee}
+  run-stride: 5.6
   sound: entity.blaze
   boss: true
   particle: FLAME
