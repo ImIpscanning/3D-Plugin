@@ -12,6 +12,7 @@ sys.path.insert(0, HERE)
 from roster import MOBS  # noqa: E402
 import roster2  # noqa: E402,F401
 import roster3  # noqa: E402,F401
+import roster4  # noqa: E402,F401
 
 EFFECT = dict(throw="projectile", shoot="projectile", cast="projectile", spit="projectile", leap="leap", dive="leap",
               slam="slam", smash="slam", stomp="slam", spin="spin", charge="charge", roar="roar", screech="roar",
@@ -23,7 +24,7 @@ SOUND = dict(goblins="entity.piglin", orcos="entity.piglin_brute", no_muertos="e
              pantano="entity.drowned", mitos="entity.ravager", oceano="entity.drowned", desierto="entity.husk",
              vikingos="entity.vindicator", infierno="entity.blaze", hadas="entity.allay", dinosaurios="entity.ravager", robots="entity.iron_golem",
              oriente="entity.pillager", reino="entity.vindicator", espacio="entity.shulker", granja="entity.ravager", circo="entity.witch",
-             comida="entity.slime", selva="entity.ravager", vacio="entity.enderman", juguetes="entity.vex")
+             comida="entity.slime", selva="entity.ravager", vacio="entity.enderman", juguetes="entity.vex", end="entity.enderman")
 SOUNDS = dict(momia="entity.husk", zombi_granjero="entity.zombie", zombi_minero="entity.zombie", fantasma="entity.vex", nigromante="entity.evoker",
               caballero_muerte="entity.wither_skeleton", hombre_lobo="entity.wolf", parca="entity.wither_skeleton", murcielago_vampiro="entity.bat",
               calabaza_saltarina="entity.slime", gato_negro="entity.cat", rey_calabaza="entity.ravager", espantapajaros="entity.husk", hombre_calabaza="entity.vindicator",
@@ -49,7 +50,9 @@ SOUNDS = dict(momia="entity.husk", zombi_granjero="entity.zombie", zombi_minero=
               guerrero_mascara="entity.vindicator", mono_ladron="entity.fox", guacamayo="entity.parrot", pirana_voladora="entity.dolphin", rana_venenosa="entity.frog",
               camaleon="entity.turtle", hipopotamo="entity.hoglin", totem_viviente="entity.creaking", sabueso_vacio="entity.wolf", libro_maldito="entity.vex",
               horror_reptante="entity.guardian", heraldo_vacio="entity.wither", soldado_plomo="entity.pillager", robot_cuerda="entity.iron_golem", tren_juguete="entity.iron_golem",
-              dino_goma="entity.turtle", caballito_balancin="entity.horse", monstruo_bloques="entity.iron_golem", patito_goma="entity.chicken", oso_peluche="entity.polar_bear")
+              dino_goma="entity.turtle", caballito_balancin="entity.horse", monstruo_bloques="entity.iron_golem", patito_goma="entity.chicken", oso_peluche="entity.polar_bear",
+              golem_purpur="entity.iron_golem", bestia_chorus="entity.ravager", polilla_end="entity.phantom", caparazon_andante="entity.shulker",
+              ojo_portal="entity.elder_guardian", caballero_elytra="entity.vindicator", astrologo_end="entity.evoker", dragon_end="entity.ender_dragon")
 
 
 def hitbox(m):
@@ -85,19 +88,21 @@ def build(i):
     ex, x = spec["extra"], []
     a, s = m.info["attack"], m.info["special"]
     ranged = a["kind"] in ("shoot", "cast", "throw")
-    eff = EFFECT[s["kind"]]
+    eff = ex.get("effect") or EFFECT[s["kind"]]
     y = [f"{m.id}:", f"  name: \"{spec['name']}\"", f"  faction: {spec['faction']}", f"  scale: {m.scale}",
          f"  health: {spec['hp']}", f"  damage: {spec['dmg']}", f"  speed: {spec['speed']}",
          f"  hitbox: [{hb[0]}, {hb[1]}]", f"  stride: {round(m.info['stride'], 2)}",
          f"  attack: {{hit: {a['hit']}, effect: {'projectile' if ranged else 'melee'}}}",
          f"  special: {{hit: {s['hit']}, effect: {eff}}}"]
+    if "second" in ex:  # otra habilidad con la misma animación
+        y.append(f"  special2: {{hit: {s['hit']}, effect: {ex['second']}}}")
     y.append(f"  sound: {SOUNDS.get(m.id, SOUND[spec['faction']])}")
     if m.A.get("lower") == "fly":
         y.append("  flying: true")
         y.append(f"  ground-offset: {round(m.A['leg'] * m.scale / 16, 2)}")
     if spec["boss"]:
         y.append("  boss: true")
-    for k in ("projectile", "particle", "summon", "fuse"):
+    for k in ("projectile", "particle", "summon", "fuse", "levitate"):
         if k in ex and (k != "projectile" or ranged or eff == "projectile"):
             y.append(f"  {k}: {str(ex[k]).lower() if isinstance(ex[k], bool) else ex[k]}")
     if (ranged or eff == "projectile") and "projectile" not in ex:

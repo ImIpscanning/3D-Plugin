@@ -3726,3 +3726,158 @@ oso_peluche:
   sound: entity.polar_bear
   boss: true
   summon: soldado_plomo
+
+centinela_end:
+  name: "Centinela del End"
+  faction: end
+  scale: 1.0
+  health: 80
+  damage: 10
+  speed: 0.29
+  hitbox: [1.48, 3.0]
+  stride: 2.25
+  attack: {hit: 0.33, effect: melee}
+  special: {hit: 0.6, effect: charge}
+  sound: entity.enderman
+  particle: PORTAL
+
+acechador_end:
+  name: "Acechador Cuadrumano"
+  faction: end
+  scale: 1.05
+  health: 64
+  damage: 10
+  speed: 0.34
+  hitbox: [0.72, 3.57]
+  stride: 3.34
+  attack: {hit: 0.42, effect: melee}
+  special: {hit: 0.74, effect: blink}
+  sound: entity.enderman
+  particle: REVERSE_PORTAL
+
+golem_purpur:
+  name: "Gólem de Purpur"
+  faction: end
+  scale: 1.25
+  health: 170
+  damage: 14
+  speed: 0.22
+  hitbox: [1.95, 2.94]
+  stride: 1.82
+  attack: {hit: 0.744, effect: melee}
+  special: {hit: 0.893, effect: slam}
+  sound: entity.iron_golem
+  particle: END_ROD
+
+bestia_chorus:
+  name: "Bestia de Chorus"
+  faction: end
+  scale: 1.15
+  health: 120
+  damage: 12
+  speed: 0.27
+  hitbox: [1.81, 2.81]
+  stride: 1.39
+  attack: {hit: 0.44, effect: melee}
+  special: {hit: 0.64, effect: slam}
+  sound: entity.ravager
+  particle: WITCH
+
+polilla_end:
+  name: "Polilla del Vacío"
+  faction: end
+  scale: 1.0
+  health: 34
+  damage: 7
+  speed: 0.36
+  hitbox: [0.88, 0.76]
+  stride: 2.46
+  attack: {hit: 0.312, effect: melee}
+  special: {hit: 0.624, effect: breath}
+  sound: entity.phantom
+  flying: true
+  ground-offset: 1.12
+  particle: REVERSE_PORTAL
+
+caparazon_andante:
+  name: "Caparazón Andante"
+  faction: end
+  scale: 1.0
+  health: 70
+  damage: 7
+  speed: 0.24
+  hitbox: [1.19, 1.97]
+  stride: 1.5
+  attack: {hit: 0.52, effect: projectile}
+  special: {hit: 0.682, effect: slam}
+  sound: entity.shulker
+  projectile: SHULKER_SHELL
+  particle: END_ROD
+  levitate: true
+
+ojo_portal:
+  name: "Ojo del Portal"
+  faction: end
+  scale: 1.1
+  health: 72
+  damage: 9
+  speed: 0.28
+  hitbox: [1.65, 2.0]
+  stride: 2.6
+  attack: {hit: 0.52, effect: projectile}
+  special: {hit: 0.676, effect: breath}
+  sound: entity.elder_guardian
+  flying: true
+  ground-offset: 0.96
+  projectile: ENDER_EYE
+  particle: PORTAL
+
+caballero_elytra:
+  name: "Caballero de Élitros"
+  faction: end
+  scale: 0.98
+  health: 76
+  damage: 10
+  speed: 0.33
+  hitbox: [0.83, 2.65]
+  stride: 1.95
+  attack: {hit: 0.392, effect: melee}
+  special: {hit: 0.74, effect: leap}
+  sound: entity.vindicator
+  particle: END_ROD
+
+astrologo_end:
+  name: "Astrólogo del End"
+  faction: end
+  scale: 0.98
+  health: 66
+  damage: 9
+  speed: 0.26
+  hitbox: [0.98, 2.83]
+  stride: 1.95
+  attack: {hit: 0.704, effect: projectile}
+  special: {hit: 0.96, effect: summon}
+  sound: entity.evoker
+  projectile: ENDER_PEARL
+  particle: ENCHANT
+  summon: polilla_end
+  levitate: true
+
+dragon_end:
+  name: "Emperador Dragón del End"
+  faction: end
+  scale: 1.9
+  health: 600
+  damage: 16
+  speed: 0.33
+  hitbox: [2.38, 2.01]
+  stride: 5.16
+  attack: {hit: 0.312, effect: melee}
+  special: {hit: 0.624, effect: breath}
+  special2: {hit: 0.624, effect: summon}
+  sound: entity.ender_dragon
+  flying: true
+  ground-offset: 2.02
+  boss: true
+  particle: REVERSE_PORTAL
+  summon: centinela_end

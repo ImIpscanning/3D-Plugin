@@ -1,4 +1,4 @@
-# Prompt maestro: 260 mobs 3D animados para Paper 1.21.4
+# Prompt maestro: 270 mobs 3D animados para Paper 1.21.4
 
 Este es el prompt con el que se construyó el proyecto. Sirve también para pedir más
 mobs: pégalo en una sesión nueva sobre este repo y cambia la sección «Pedido».
@@ -17,8 +17,8 @@ Eres dos personas a la vez:
 
 ## Pedido
 
-Crea 260 mobs **originales** y distintos (no recolores), al estilo de un goblin rey con
-corona y capa o un goblin con cuchillo que salta. Van en 26 familias de 10, cada una con su jefe o
+Crea 270 mobs **originales** y distintos (no recolores), al estilo de un goblin rey con
+corona y capa o un goblin con cuchillo que salta. Van en 27 familias de 10, cada una con su jefe o
 su figura fuerte. Tienen que funcionar como mobs de
 verdad: caminan, persiguen, atacan, reciben daño y mueren, cada cosa con su animación.
 Los jugadores no instalan ningún mod.
@@ -62,13 +62,15 @@ para que los pies no patinen. Las de acción se mezclan por encima del movimient
 
 ## Verificación (no se da por hecho nada)
 
-1. Pruebas unitarias del parser, las animaciones y el pack, incluidos los 260 modelos.
-2. Hoja de contacto con los 260 modelos y revisión visual uno a uno.
-3. Servidor Paper real: aparecen los 260, cero errores en consola.
+1. Pruebas unitarias del parser, las animaciones y el pack, incluidos los 270 modelos.
+2. Hoja de contacto con los 270 modelos y revisión visual uno a uno.
+3. Servidor Paper real: aparecen los 270, cero errores en consola.
 4. Cliente Minecraft real: capturas de mobs quietos, caminando, atacando y muriendo.
-5. Medidas: distancia recorrida, daño hecho al jugador, MSPT con los 260 a la vez y
+5. Medidas: distancia recorrida, daño hecho al jugador, MSPT con los 270 a la vez y
    entidades restantes después de borrarlos.
 6. Cada habilidad especial se prueba con un jugador delante: tiene que alcanzarlo, no solo
    reproducir la animación.
 7. Reinicio del servidor con todos vivos: las mismas piezas antes y después.
-8. Lo que no se pueda comprobar se dice tal cual.
+8. La familia del End se prueba en la dimensión del End, en terreno irregular y al borde del
+   vacío: nadie aparece dentro de la roca ni se cae al embestir o saltar.
+9. Lo que no se pueda comprobar se dice tal cual.

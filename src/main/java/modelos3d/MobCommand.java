@@ -90,7 +90,7 @@ final class MobCommand implements TabExecutor {
         for (int i = 0; i < amount; i++) {
             Location at = front.clone().add(i % 5 * 1.5 - Math.min(amount - 1, 4) * 0.75, 0, i / 5 * 1.5);
             at.setYaw(p.getYaw() + 180);
-            mobs.spawn(id, ground(at), null);
+            mobs.spawn(id, mobs.place(id, p.getLocation(), at), null);
         }
         reply(sender, "Aparece " + id + (amount > 1 ? " x" + amount : "") + ".");
     }
@@ -102,7 +102,8 @@ final class MobCommand implements TabExecutor {
             List<String> ring = left.subList(0, Math.min(left.size(), (int) (Math.PI * 2 * radius / 4)));
             for (int i = 0; i < ring.size(); i++) {
                 double angle = Math.PI * 2 * i / ring.size();
-                mobs.spawn(ring.get(i), ground(center.clone().add(Math.cos(angle) * radius, 0, Math.sin(angle) * radius)), null);
+                Location at = center.clone().add(Math.cos(angle) * radius, 0, Math.sin(angle) * radius);
+                mobs.spawn(ring.get(i), mobs.place(ring.get(i), center, at), null);
             }
             ring.clear();
         }
@@ -183,18 +184,6 @@ final class MobCommand implements TabExecutor {
         if (p != null) {
             reply(sender, mobs.clear(p.getLocation(), radius) + " mobs borrados.");
         }
-    }
-
-    /** Busca suelo cerca de esa altura para no enterrar al mob ni soltarlo desde muy alto. */
-    private static Location ground(Location at) {
-        for (int dy = 3; dy >= -6; dy--) {
-            Location l = at.clone().add(0, dy, 0);
-            if (l.getBlock().isPassable() && !l.clone().subtract(0, 1, 0).getBlock().isPassable()) {
-                l.setY(l.getBlockY());
-                return l;
-            }
-        }
-        return at;
     }
 
     private static Player player(CommandSender sender, String[] args, int index) {

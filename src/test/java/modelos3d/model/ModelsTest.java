@@ -61,7 +61,7 @@ class ModelsTest {
     @Test
     void modelsMatchConfigAndHaveEveryAnimation() {
         YamlConfiguration yml = YamlConfiguration.loadConfiguration(RESOURCES.resolve("mobs.yml").toFile());
-        assertEquals(260, ALL.size());
+        assertEquals(270, ALL.size());
         assertEquals(yml.getKeys(false), Set.copyOf(ALL.stream().map(BbModel::id).toList()));
         for (BbModel m : ALL) {
             for (String a : List.of("idle", "walk", "attack", "special", "death")) {

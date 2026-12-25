@@ -32,6 +32,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.entity.Vindicator;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.util.Vector;
 
 /** Carga los tipos de mob y lleva la cuenta de los que están vivos. */
 public final class MobManager {
@@ -40,6 +41,7 @@ public final class MobManager {
     static final NamespacedKey SHOW_KEY = ModelMob.key("exposicion");
     static final NamespacedKey PART_KEY = ModelMob.key("pieza");
     static final NamespacedKey DAMAGE_KEY = ModelMob.key("dano");
+    static final NamespacedKey HEALTH_KEY = ModelMob.key("vida");
     static final NamespacedKey FUSE_KEY = ModelMob.key("mecha");
 
     private final JavaPlugin plugin;
@@ -140,6 +142,22 @@ public final class MobManager {
     // ------------------------------------------------------------------ mobs
 
     /** @param showcase null para un mob normal, o la animación que repite en modo exposición. */
+    /** El sitio más cercano a {@code wanted} donde cabe entero y con suelo debajo; se acerca a {@code from} si hace falta. */
+    public Location place(String id, Location from, Location wanted) {
+        MobType type = types.get(id);
+        Vector step = from.toVector().subtract(wanted.toVector()).multiply(0.125);
+        for (int i = 0; i <= 8; i++) {
+            Location column = wanted.clone().add(step.clone().multiply(i));
+            for (int n = 0; n <= 8; n++) {
+                Location at = column.clone().add(0, n % 2 == 0 ? -n / 2 : n / 2 + 1, 0); // 0, 1, -1, 2, -2…
+                if (type.fits(at) && MobType.floorBelow(at, 2)) {
+                    return at;
+                }
+            }
+        }
+        return from.clone();
+    }
+
     public ModelMob spawn(String id, Location at, String showcase) {
         MobType type = types.get(id);
         if (type == null) {
@@ -223,6 +241,12 @@ public final class MobManager {
         }
         Bukkit.getMobGoals().removeAllGoals(base);
         dress(base, type);
+        // Al cargar, un lobo sin domar vuelve a la vida de lobo: se le devuelve la que tenía.
+        Double health = base.getPersistentDataContainer().get(HEALTH_KEY, PersistentDataType.DOUBLE);
+        if (health != null && base.getHealth() < health) {
+            attribute(base, Attribute.MAX_HEALTH, type.health);
+            base.setHealth(Math.min(health, type.health));
+        }
         String showcase = base.getPersistentDataContainer().get(SHOW_KEY, PersistentDataType.STRING);
         base.setAware(showcase == null);
         base.setGravity(showcase == null);

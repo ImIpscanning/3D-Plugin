@@ -50,6 +50,10 @@ public final class MobListener implements Listener {
             event.setCancelled(true);
         } else {
             event.setDamage(damage);
+            ModelMob shooter = projectile.getShooter() instanceof Entity e ? manager.find(e) : null;
+            if (shooter != null && event.getEntity() instanceof LivingEntity victim) {
+                shooter.touch(victim);
+            }
         }
     }
 

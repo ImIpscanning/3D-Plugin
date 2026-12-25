@@ -1,8 +1,10 @@
 # Modelos3D
 
-Plugin de Paper 1.21.4 con **260 mobs 3D animados**, repartidos en 26 familias. Caminan, persiguen, atacan, usan
+Plugin de Paper 1.21.4 con **270 mobs 3D animados**, repartidos en 27 familias. Caminan, persiguen, atacan, usan
 habilidades, reciben daño y mueren. Los jugadores no instalan ningún mod: solo aceptan el
 resource pack al entrar.
+
+![Emperador Dragón del End](docs/renders/dragon_end.gif)
 
 ![Rey Goblin y goblins cuchilleros](docs/renders/combate.gif)
 
@@ -28,8 +30,8 @@ Necesitas un servidor **Paper 1.21.4** con **Java 21**.
 Si los mobs no se ven, casi siempre es ese puerto. En un hosting, pon en `pack.url` la
 dirección pública, por ejemplo `http://mi-ip:8163`.
 
-**Si ya tenías la versión de 100 mobs**, borra o renombra `plugins/Modelos3D/mobs.yml` antes
-de reiniciar: el plugin respeta ese archivo y, si se queda el viejo, solo verás los 100.
+**Si ya tenías una versión con menos mobs**, borra o renombra `plugins/Modelos3D/mobs.yml` antes
+de reiniciar: el plugin respeta ese archivo y, si se queda el viejo, solo verás los de antes.
 
 ## Comandos
 
@@ -39,7 +41,7 @@ Requieren ser operador o tener el permiso `modelos3d.admin`.
 |---|---|
 | `/m3d spawn <mob> [cantidad]` | Aparece un mob delante de ti |
 | `/m3d spawn <familia>` | Los 10 de esa familia a tu alrededor |
-| `/m3d spawn todos` | Los 260 a tu alrededor, y vienen por ti |
+| `/m3d spawn todos` | Los 270 a tu alrededor, y vienen por ti |
 | `/m3d galeria [animación] [familia]` | Todos, o una familia, en filas, quietos y animados |
 | `/m3d anim <animación>` | Reproduce una animación en los mobs cercanos |
 | `/m3d lista [familia]` | Las familias, o los mobs de una |
@@ -47,14 +49,16 @@ Requieren ser operador o tener el permiso `modelos3d.admin`.
 | `/m3d pack` | Vuelve a enviarte el pack |
 | `/m3d recargar` | Relee la configuración y los modelos |
 
-Familias: `goblins`, `orcos`, `no_muertos`, `calabazas`, `navidad`, `bestias`, `insectos`, `elementales`, `pantano`, `mitos`, `oceano`, `desierto`, `vikingos`, `infierno`, `hadas`, `dinosaurios`, `robots`, `oriente`, `reino`, `espacio`, `granja`, `circo`, `comida`, `selva`, `vacio`, `juguetes`.
+Familias: `goblins`, `orcos`, `no_muertos`, `calabazas`, `navidad`, `bestias`, `insectos`, `elementales`, `pantano`, `mitos`, `oceano`, `desierto`, `vikingos`, `infierno`, `hadas`, `dinosaurios`, `robots`, `oriente`, `reino`, `espacio`, `granja`, `circo`, `comida`, `selva`, `vacio`, `juguetes`, `end`.
 
 Animaciones: `idle`, `walk`, `attack`, `special` y `death`. Desde la consola, añade el nombre
 del jugador al final. En modo creativo los mobs no te atacan.
 
-## Los 260
+## Los 270
 
-![Los 260 dentro del juego](docs/renders/galeria.png)
+Los 260 primeros, dentro del juego (la familia del End va al final):
+
+![Los 260 primeros dentro del juego](docs/renders/galeria.png)
 
 ### Goblins
 
@@ -160,14 +164,35 @@ del jugador al final. En modo creativo los mobs no te atacan.
 
 ![Juguetes](docs/renders/juguetes.png)
 
+### End
+
+![Familia del End](docs/renders/end.png)
+
+![La familia dentro del End](docs/renders/end_juego.png)
+
+![El Acechador se teletransporta a tu espalda](docs/renders/acechador.gif)
+
+- `centinela_end`: embiste con alabarda y escudo, y frena antes de caerse al vacío.
+- `acechador_end`: se teletransporta a tu espalda y golpea con cuatro brazos.
+- `golem_purpur` y `bestia_chorus`: lentos y pesados, golpean el suelo.
+- `polilla_end`: vuela y echa polvo del vacío.
+- `caparazon_andante` y `astrologo_end`: sus proyectiles te hacen levitar. El astrólogo invoca polillas.
+- `ojo_portal`: dispara desde el centro de un marco de portal que gira.
+- `caballero_elytra`: dos espadas y saltos con las alas abiertas.
+- `dragon_end` (jefe, 600 de vida): muerde, echa aliento e invoca centinelas.
+
+Prueba `/m3d spawn end` dentro del End.
+
 ## Cambiar o añadir mobs
 
 - **Vida, daño, velocidad, tamaño, habilidad**: edita `plugins/Modelos3D/mobs.yml` y usa
   `/m3d recargar`.
+- **Efectos**: `levitate: true` hace levitar al golpear, `effect: blink` teletransporta y
+  `special2` añade otra habilidad.
 - **Un modelo propio**: guarda `plugins/Modelos3D/models/<id>.bbmodel` con las cinco
   animaciones y añade su entrada en `mobs.yml`. Si el id ya existe, reemplaza al original.
 - **Regenerar los incluidos**: `python3 tools/modelgen/generate.py`. Los diseños están en
-  `roster.py`, `roster2.py` y `roster3.py`, dentro de `tools/modelgen/`.
+  `roster.py` a `roster4.py`, dentro de `tools/modelgen/`.
 
 El prompt con el que se construyó todo está en [docs/PROMPT.md](docs/PROMPT.md).
 
@@ -181,7 +206,8 @@ El golpe hace daño en el fotograma del impacto. Solo usa la API pública de Pap
 
 - En modo **espectador** se ve el mob vanilla translúcido debajo del modelo: Minecraft
   muestra así a los invisibles.
-- Con los 260 vivos a la vez, el servidor de prueba (4 núcleos) usó unos 20 ms de los 50 de
-  cada tick. El resource pack pesa 5,8 MB.
-- Los mobs no aparecen solos en el mundo; hay que usar el comando.
+- Con los 270 vivos a la vez, el servidor de prueba (4 núcleos) usó unos 21 ms de los 50 de
+  cada tick. El resource pack pesa 6 MB.
+- Los mobs no aparecen solos en el mundo, tampoco en el End; hay que usar el comando.
+- Persiguiendo o paseando no se tiran al vacío, pero un jugador sí puede empujarlos.
 - Los `.bbmodel` siguen el formato de Blockbench, pero no se han abierto en el programa.

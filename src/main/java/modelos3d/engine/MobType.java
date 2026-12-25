@@ -6,6 +6,8 @@ import modelos3d.model.BbModel;
 import modelos3d.model.BbModel.Bone;
 import modelos3d.model.PackBuilder;
 import org.bukkit.Color;
+import org.bukkit.FluidCollisionMode;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
@@ -22,11 +24,13 @@ import org.bukkit.entity.Wolf;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.components.CustomModelDataComponent;
+import org.bukkit.util.BoundingBox;
+import org.bukkit.util.Vector;
 
 /** Un mob de mobs.yml con su modelo ya preparado. Inmutable y compartido por todas sus copias. */
 public final class MobType {
 
-    public enum Effect { MELEE, HEAVY, POISON, PROJECTILE, LEAP, SLAM, SPIN, CHARGE, ROAR, BREATH, SUMMON }
+    public enum Effect { MELEE, HEAVY, POISON, PROJECTILE, LEAP, SLAM, SPIN, CHARGE, ROAR, BREATH, SUMMON, BLINK }
 
     /** {@code hitTick}: tick de la animación en el que se aplica el efecto. */
     public record Action(String animation, int hitTick, Effect effect) { }
@@ -61,6 +65,9 @@ public final class MobType {
     final boolean fuse;
     final Action attack;
     final Action special;
+    /** Otra habilidad que comparte la animación de la primera, o null. */
+    final Action second;
+    final boolean levitate;
     final Material projectile;
     final Particle particle;
     final String summon;
@@ -90,8 +97,10 @@ public final class MobType {
         boss = c.getBoolean("boss");
         hostile = c.getBoolean("hostile", true);
         fuse = c.getBoolean("fuse");
-        attack = action(c, "attack");
-        special = action(c, "special");
+        attack = action(c, "attack", "attack");
+        special = action(c, "special", "special");
+        second = c.contains("special2") ? action(c, "special2", "special") : null;
+        levitate = c.getBoolean("levitate");
         projectile = c.contains("projectile") ? Material.matchMaterial(c.getString("projectile", "")) : Material.SNOWBALL;
         if (projectile == null || !projectile.isItem()) {
             throw new IllegalArgumentException(id + ": projectile no es un item válido: " + c.getString("projectile"));
@@ -119,11 +128,11 @@ public final class MobType {
         return v;
     }
 
-    private Action action(ConfigurationSection c, String key) {
-        if (!model.animations().containsKey(key)) {
-            throw new IllegalArgumentException(id + ": al modelo le falta la animación «" + key + "»");
+    private Action action(ConfigurationSection c, String key, String animation) {
+        if (!model.animations().containsKey(animation)) {
+            throw new IllegalArgumentException(id + ": al modelo le falta la animación «" + animation + "»");
         }
-        return new Action(key, Math.max(1, (int) Math.round(c.getDouble(key + ".hit", 0.4) * 20)),
+        return new Action(animation, Math.max(1, (int) Math.round(c.getDouble(key + ".hit", 0.4) * 20)),
                 Effect.valueOf(c.getString(key + ".effect", "melee").toUpperCase(Locale.ROOT)));
     }
 
@@ -147,6 +156,30 @@ public final class MobType {
         meta.setCustomModelDataComponent(data);
         item.setItemMeta(meta);
         return item;
+    }
+
+    /** El cuerpo entero cabe ahí sin tocar bloques. */
+    boolean fits(Location at) {
+        double y = at.getY() + (flying ? groundOffset : 0);
+        return !at.getWorld().hasCollisionsIn(new BoundingBox(at.getX() - width / 2, y + 0.05, at.getZ() - width / 2,
+                at.getX() + width / 2, y + height, at.getZ() + width / 2));
+    }
+
+    /** No hay ni un bloque debajo hasta el fondo del mundo. */
+    static boolean overVoid(Location at) {
+        double depth = at.getY() - at.getWorld().getMinHeight();
+        return depth <= 0 || !floorBelow(at, 4)
+                && at.getWorld().rayTraceBlocks(at, new Vector(0, -1, 0), depth, FluidCollisionMode.ALWAYS, true) == null;
+    }
+
+    /** Hay suelo a {@code depth} bloques o menos: lo contrario es un precipicio o el vacío. */
+    static boolean floorBelow(Location at, int depth) {
+        for (int y = 0; y <= depth; y++) {
+            if (!at.clone().subtract(0, y, 0).getBlock().isPassable()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     boolean ranged() {

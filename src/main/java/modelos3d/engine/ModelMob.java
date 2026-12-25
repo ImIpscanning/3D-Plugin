@@ -1,5 +1,6 @@
 package modelos3d.engine;
 
+import io.papermc.paper.entity.TeleportFlag;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -54,6 +55,9 @@ final class ModelMob {
     private int wanderCooldown;
     private int hurtTicks;
     private int age;
+    /** Último sitio con suelo debajo: ahí vuelve si se asoma al vacío. */
+    private Location home;
+    private double savedHealth;
     private double lastX;
     private double lastY;
     private double lastZ;
@@ -71,7 +75,7 @@ final class ModelMob {
         ThreadLocalRandom random = ThreadLocalRandom.current();
         // Las habilidades que necesitan distancia abren la pelea: cuerpo a cuerpo ya no habría hueco para usarlas.
         specialCooldown = switch (type.special.effect()) {
-            case LEAP, CHARGE, PROJECTILE -> random.nextInt(5, 25);
+            case LEAP, CHARGE, PROJECTILE, BLINK -> random.nextInt(5, 25);
             default -> random.nextInt(60, 120);
         };
         wanderCooldown = random.nextInt(20, 100);
@@ -90,6 +94,7 @@ final class ModelMob {
         double speed = Math.sqrt(dx * dx + dz * dz + (type.flying ? dy * dy : 0));
         remember();
         if (!dead && showcase == null) {
+            avoidVoid(dx, dz);
             think();
         } else if (!dead) {
             show();
@@ -109,6 +114,10 @@ final class ModelMob {
                 Location at = base.getLocation().add(0, type.height * 0.5, 0);
                 base.getWorld().spawnParticle(type.particle, at, 1, type.width * 0.4, type.height * 0.3, type.width * 0.4, 0);
             }
+        }
+        if (!dead && age % 10 == 0 && base.getHealth() != savedHealth) {
+            savedHealth = base.getHealth();
+            base.getPersistentDataContainer().set(MobManager.HEALTH_KEY, PersistentDataType.DOUBLE, savedHealth);
         }
         if (bar != null && age % 10 == 0) {
             updateBar();
@@ -168,8 +177,8 @@ final class ModelMob {
             return;
         }
         double distance = distance(target);
-        if (specialCooldown <= 0 && specialFits(distance) && base.hasLineOfSight(target)) {
-            begin(type.special);
+        if (specialCooldown <= 0 && base.hasLineOfSight(target) && chooseSpecial(distance) instanceof Action special) {
+            begin(special);
             specialCooldown = ThreadLocalRandom.current().nextInt(100, 180);
             return;
         }
@@ -179,6 +188,10 @@ final class ModelMob {
         if (inRange) {
             base.getPathfinder().stopPathfinding();
             base.lookAt(target);
+            Vector gap = base.getLocation().subtract(target.getLocation()).toVector().setY(0);
+            if (type.flying && gap.lengthSquared() > 0.001 && gap.length() < standOff() - 0.5) {
+                base.setVelocity(gap.normalize().multiply(0.25)); // no se queda metido dentro del objetivo
+            }
             if (attackCooldown <= 0) {
                 begin(type.attack);
                 attackCooldown = ranged ? 30 : 14;
@@ -188,9 +201,17 @@ final class ModelMob {
                 // Se queda delante en vez de volar hasta meterse dentro del objetivo.
                 Vector gap = base.getLocation().subtract(target.getLocation()).toVector().setY(0);
                 if (gap.lengthSquared() > 0.01) {
-                    gap.normalize().multiply(type.width / 2 + 1);
+                    gap.normalize().multiply(standOff());
                 }
-                base.getPathfinder().moveTo(target.getLocation().add(gap).add(0, Math.max(0.6, type.groundOffset), 0), 1.2);
+                Location to = target.getLocation().add(gap).add(0, Math.max(0.6, type.groundOffset), 0);
+                if (!to.getBlock().isPassable()) {
+                    to = target.getEyeLocation(); // pegado a una pared: ese hueco es roca
+                }
+                base.getPathfinder().moveTo(to, 1.2);
+                // Los cuerpos anchos no siempre encuentran ruta entre rocas: si se atascan a la vista, van directos.
+                if (distance < 6 && base.getVelocity().lengthSquared() < 0.01 && base.hasLineOfSight(target)) {
+                    base.setVelocity(target.getEyeLocation().subtract(base.getLocation()).toVector().normalize().multiply(0.25));
+                }
             } else {
                 base.getPathfinder().moveTo(target, 1.0);
             }
@@ -227,6 +248,36 @@ final class ModelMob {
                 && !(e instanceof Player p && (p.getGameMode() == GameMode.CREATIVE || p.getGameMode() == GameMode.SPECTATOR));
     }
 
+    /** Paseando no se tira al vacío. Si lo empuja un jugador, en cambio, se cae como cualquiera. */
+    private void avoidVoid(double dx, double dz) {
+        Location at = base.getLocation();
+        double step = Math.hypot(dx, dz);
+        double ahead = type.flying || step < 0.005 ? 0 : (type.width / 2 + 0.2) / step;
+        if (!MobType.overVoid(at.clone().add(dx * ahead, 0, dz * ahead))) {
+            if (type.flying || base.isOnGround()) {
+                home = at;
+            }
+            return;
+        }
+        if (home == null || home.getWorld() != at.getWorld()) {
+            return;
+        }
+        if (type.flying && at.getY() < at.getWorld().getMinHeight()) {
+            base.teleport(home, TeleportFlag.EntityState.RETAIN_PASSENGERS);
+        } else if (type.flying ? target == null : base.isOnGround() && action == null) {
+            Vector back = home.toVector().subtract(at.toVector());
+            if (type.flying) {
+                back.setY(back.getY() + 1.5);
+            } else {
+                back.setY(0);
+            }
+            if (back.lengthSquared() > 0.001) {
+                base.getPathfinder().stopPathfinding();
+                base.setVelocity(back.normalize().multiply(0.3));
+            }
+        }
+    }
+
     private void wander() {
         if (--wanderCooldown > 0) {
             return;
@@ -234,7 +285,7 @@ final class ModelMob {
         ThreadLocalRandom random = ThreadLocalRandom.current();
         wanderCooldown = random.nextInt(80, 220);
         Location to = base.getLocation().add(random.nextDouble(-8, 8), type.flying ? random.nextDouble(-1.5, 2) : 0, random.nextDouble(-8, 8));
-        if (to.isChunkLoaded()) {
+        if (to.isChunkLoaded() && !MobType.overVoid(to)) {
             base.getPathfinder().moveTo(to, 0.7);
         }
         if (random.nextInt(4) == 0) {
@@ -242,8 +293,18 @@ final class ModelMob {
         }
     }
 
-    private boolean specialFits(double distance) {
-        return switch (type.special.effect()) {
+    /** La habilidad que encaja a esa distancia; si encajan las dos, una al azar. */
+    private Action chooseSpecial(double distance) {
+        boolean first = fits(type.special, distance);
+        if (type.second != null && fits(type.second, distance) && (!first || ThreadLocalRandom.current().nextBoolean())) {
+            return type.second;
+        }
+        return first ? type.special : null;
+    }
+
+    private boolean fits(Action special, double distance) {
+        return switch (special.effect()) {
+            case BLINK -> distance > 3 && distance < 16;
             case MELEE, HEAVY, POISON -> distance <= reach();
             case PROJECTILE -> distance > 1 && distance < 16;
             case LEAP -> distance > 2.5 && distance < 9;
@@ -261,6 +322,11 @@ final class ModelMob {
         return type.special.hitTick() - type.special.hitTick() / 3 + 1;
     }
 
+    /** A qué distancia se planta un volador: los grandes necesitan sitio para la cabeza, sin salirse de su alcance. */
+    private double standOff() {
+        return Math.max(type.width / 2 + 1, Math.min(type.width * 1.3, 1.1 + type.width * 0.85));
+    }
+
     private double reach() {
         return 1.1 + type.width * 0.35;
     }
@@ -274,7 +340,7 @@ final class ModelMob {
         actionLength = Math.max(next.hitTick() + 1, Math.round(type.model.animations().get(next.animation()).length() * 20));
         base.getPathfinder().stopPathfinding();
         model.play(next.animation(), false);
-        if (next == type.special) {
+        if (next != type.attack) {
             sound(type.ambientSound, 1.2f);
         }
     }
@@ -289,6 +355,8 @@ final class ModelMob {
                 leap(hit - launch);
             } else if (action.effect() == MobType.Effect.CHARGE && actionTick >= hit / 3 && actionTick <= hit && !chargeHit) {
                 charge();
+            } else if (action.effect() == MobType.Effect.BLINK && actionTick == Math.max(1, hit - 4)) {
+                blink();
             } else if (action.effect() == MobType.Effect.BREATH && actionTick > hit && actionTick <= hit + 12) {
                 breathe();
             }
@@ -308,7 +376,7 @@ final class ModelMob {
                     hurt(target, type.damage);
                 }
             }
-            case HEAVY, POISON -> {
+            case HEAVY, POISON, BLINK -> {
                 if (distance(target) <= reach() + 0.7) {
                     hurt(target, type.damage * 1.4);
                     if (action.effect() == MobType.Effect.POISON) {
@@ -335,11 +403,45 @@ final class ModelMob {
 
     private void hurt(LivingEntity victim, double amount) {
         victim.damage(amount, base);
+        touch(victim);
         if (type.particle == Particle.FLAME) {
             victim.setFireTicks(Math.max(victim.getFireTicks(), 50));
         } else if (type.particle == Particle.SNOWFLAKE) {
             victim.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 50, 1));
         }
+    }
+
+    /** Lo que deja un golpe o un proyectil además del daño. */
+    void touch(LivingEntity victim) {
+        if (type.levitate) {
+            victim.addPotionEffect(new PotionEffect(PotionEffectType.LEVITATION, 30, 1));
+        }
+    }
+
+    /** Reaparece pegado al objetivo: a su espalda si hay sitio, si no a un lado o enfrente. */
+    private void blink() {
+        Vector away = target.getLocation().getDirection().setY(0);
+        if (away.lengthSquared() < 0.01) {
+            return;
+        }
+        away.normalize().multiply(-(type.width / 2 + 1.1));
+        for (int i = 0; i < 4; i++) {
+            Location to = target.getLocation().add(away.clone().rotateAroundY(Math.PI / 2 * (i == 2 ? 3 : i == 3 ? 2 : i)));
+            if (!type.fits(to) || !type.flying && !MobType.floorBelow(to, 3)) {
+                continue;
+            }
+            to.setDirection(target.getLocation().subtract(to).toVector());
+            poof();
+            base.teleport(to, TeleportFlag.EntityState.RETAIN_PASSENGERS);
+            poof();
+            return;
+        }
+    }
+
+    private void poof() {
+        base.getWorld().spawnParticle(Particle.REVERSE_PORTAL, base.getLocation().add(0, type.height / 2, 0), 40,
+                type.width * 0.4, type.height * 0.3, type.width * 0.4, 0.05);
+        playAt(Sound.ENTITY_ENDERMAN_TELEPORT, 0.8f);
     }
 
     /** Daña a los jugadores cercanos y al objetivo actual; nunca a otros mobs 3D. */
@@ -368,7 +470,9 @@ final class ModelMob {
             // Cuánto avanza por cada unidad de impulso: el aire frena 0.91 por tick y el despegue, desde el suelo, 0.546.
             double takeOff = type.flying ? 0.91 : 0.546;
             double travel = 1 + takeOff * (1 - Math.pow(0.91, ticks - 1)) / 0.09;
-            v.normalize().multiply(Math.min(2.4, flat / travel));
+            v.normalize();
+            boolean safe = type.flying || MobType.floorBelow(base.getLocation().add(v.clone().multiply(flat)), 6);
+            v.multiply(safe ? Math.min(2.4, flat / travel) : 0); // al borde del vacío salta en el sitio
         }
         v.setY(type.flying ? Math.clamp(to.getY() * 0.12, -0.5, 0.5) : 0.04 * ticks + Math.clamp(to.getY() * 0.08, 0, 0.4));
         base.setVelocity(v);
@@ -390,6 +494,10 @@ final class ModelMob {
             return;
         }
         double y = base.getVelocity().getY();
+        if (!type.flying && !MobType.floorBelow(base.getLocation().add(to.clone().setY(0).normalize().multiply(type.width / 2 + 1)), 5)) {
+            base.setVelocity(new Vector(0, y, 0)); // frena antes de caerse al vacío
+            return;
+        }
         base.setVelocity(to.setY(0).normalize().multiply(CHARGE_SPEED).setY(type.flying ? 0 : y));
         base.getWorld().spawnParticle(Particle.CLOUD, base.getLocation(), 2, 0.3, 0.05, 0.3, 0.01);
     }
@@ -467,9 +575,11 @@ final class ModelMob {
     private void summon() {
         ThreadLocalRandom random = ThreadLocalRandom.current();
         for (int i = 0; i < 2 && livingMinions() < MAX_MINIONS; i++) {
-            Location at = base.getLocation().add(random.nextDouble(-2.5, 2.5), 0.2, random.nextDouble(-2.5, 2.5));
-            if (!at.getBlock().isPassable()) {
-                at = base.getLocation();
+            // Un volador puede estar sobre el vacío: sus refuerzos salen junto al objetivo.
+            Location center = type.flying ? target.getLocation() : base.getLocation();
+            Location at = center.clone().add(random.nextDouble(-2.5, 2.5), 0.2, random.nextDouble(-2.5, 2.5));
+            if (!at.getBlock().isPassable() || !MobType.floorBelow(at, 4)) {
+                at = center;
             }
             ModelMob minion = manager.spawn(type.summon, at, null);
             if (minion == null) {
