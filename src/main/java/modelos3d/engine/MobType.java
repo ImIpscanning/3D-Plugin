@@ -68,6 +68,8 @@ public final class MobType {
     final Action attack2;
     /** Ticks de espera entre golpes, contados desde que acaba la animación. */
     final int attackRest;
+    /** A qué distancia de su hitbox llega cuerpo a cuerpo. */
+    final double reach;
     final double runStride;
     final Action special;
     /** Otra habilidad que comparte la animación de la primera, o null. */
@@ -105,6 +107,7 @@ public final class MobType {
         attack = action(c, "attack", "attack");
         attack2 = c.contains("attack2") ? action(c, "attack2", "attack2") : null;
         attackRest = Math.max(1, c.getInt("attack-rest", usualRest()));
+        reach = c.getDouble("reach", 1.1 + width * 0.35);
         runStride = c.getDouble("run-stride", stride * 1.4);
         special = action(c, "special", "special");
         second = c.contains("special2") ? action(c, "special2", "special") : null;

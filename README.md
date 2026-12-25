@@ -237,8 +237,8 @@ Prueba `/m3d spawn end` dentro del End.
 
 - **Vida, daño, velocidad, tamaño, habilidad**: edita `plugins/Modelos3D/mobs.yml` y usa
   `/m3d recargar`.
-- **Agrandar o encoger uno**: multiplica por lo mismo `scale`, `hitbox`, `stride`, `run-stride` si lo
-  tiene y, si vuela, `ground-offset`.
+- **Agrandar o encoger uno**: multiplica por lo mismo `scale`, `hitbox`, `stride`, `run-stride`, `reach`
+  (hasta dónde llega su golpe) si lo tiene y, si vuela, `ground-offset`.
 - **Efectos**: `levitate: true` hace levitar al golpear, `effect: blink` teletransporta y
   `special2` añade otra habilidad.
 - **Un modelo propio**: guarda `plugins/Modelos3D/models/<id>.bbmodel` con `idle`, `walk`, `attack`,

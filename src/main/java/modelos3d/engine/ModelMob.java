@@ -403,7 +403,7 @@ final class ModelMob {
     }
 
     private double reach() {
-        return 1.1 + type.width * 0.35;
+        return type.reach;
     }
 
     // ------------------------------------------------------------------ acciones

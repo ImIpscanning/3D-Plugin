@@ -99,6 +99,8 @@ Toda animación cumple esto:
 6. Cada habilidad especial se prueba con un jugador delante: tiene que alcanzarlo, no solo
    reproducir la animación.
 7. Reinicio del servidor con todos vivos: las mismas piezas antes y después.
-8. La familia del End se prueba en la dimensión del End, en terreno irregular y al borde del
+8. Los de cuello o morro largo pelean desde donde les llega la cabeza (`reach`), no con ella metida en
+   el jugador, y las capas caen sobre la espalda en vez de ponerse de pie al agacharse.
+9. La familia del End se prueba en la dimensión del End, en terreno irregular y al borde del
    vacío: nadie aparece dentro de la roca ni se cae al embestir o saltar.
-9. Lo que no se pueda comprobar se dice tal cual.
+10. Lo que no se pueda comprobar se dice tal cual.

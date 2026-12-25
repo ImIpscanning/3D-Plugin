@@ -797,6 +797,7 @@ reno_furioso:
   special: {hit: 0.818, effect: charge}
   attack2: {hit: 0.689, effect: melee}
   attack-rest: 9
+  reach: 1.85
   run-stride: 7.37
   sound: entity.goat
 
@@ -867,6 +868,7 @@ lobo_sombrio:
   special: {hit: 0.684, effect: leap}
   attack2: {hit: 0.416, effect: melee}
   attack-rest: 11
+  reach: 1.9
   run-stride: 5.57
   sound: entity.wolf
 
@@ -883,6 +885,7 @@ jabali_acorazado:
   special: {hit: 0.812, effect: charge}
   attack2: {hit: 0.448, effect: melee}
   attack-rest: 14
+  reach: 1.67
   run-stride: 3.16
   sound: entity.hoglin
 
@@ -899,6 +902,7 @@ oso_pardo:
   special: {hit: 0.902, effect: slam}
   attack2: {hit: 0.481, effect: melee}
   attack-rest: 6
+  reach: 2.22
   run-stride: 5.07
   sound: entity.polar_bear
 
@@ -915,6 +919,7 @@ tigre_sable:
   special: {hit: 0.67, effect: leap}
   attack2: {hit: 0.405, effect: melee}
   attack-rest: 9
+  reach: 1.99
   run-stride: 6.22
   sound: entity.ocelot
 
@@ -931,6 +936,7 @@ rinoceronte:
   special: {hit: 0.893, effect: charge}
   attack2: {hit: 0.616, effect: melee}
   attack-rest: 9
+  reach: 2.88
   run-stride: 5.55
   sound: entity.polar_bear
 
@@ -947,6 +953,7 @@ toro_infernal:
   special: {hit: 0.818, effect: charge}
   attack2: {hit: 0.487, effect: melee}
   attack-rest: 13
+  reach: 2.17
   run-stride: 7.45
   sound: entity.hoglin
   particle: FLAME
@@ -980,6 +987,7 @@ cocodrilo:
   special: {hit: 0.742, effect: leap}
   attack2: {hit: 0.633, effect: melee}
   attack-rest: 4
+  reach: 2.95
   run-stride: 1.44
   sound: entity.polar_bear
 
@@ -1161,6 +1169,7 @@ ciempies:
   special: {hit: 0.67, effect: spin}
   attack2: {hit: 0.482, effect: melee}
   attack-rest: 10
+  reach: 2.02
   run-stride: 7.73
   sound: entity.spider
 
@@ -1457,6 +1466,7 @@ planta_carnivora:
   special: {hit: 0.706, effect: projectile}
   attack2: {hit: 0.459, effect: melee}
   attack-rest: 7
+  reach: 2.26
   run-stride: 2.14
   sound: entity.drowned
   projectile: WHEAT_SEEDS
@@ -1956,6 +1966,7 @@ esfinge:
   special: {hit: 0.941, effect: slam}
   attack2: {hit: 0.69, effect: melee}
   attack-rest: 5
+  reach: 1.83
   run-stride: 5.65
   sound: entity.ravager
   particle: ASH
@@ -1990,6 +2001,7 @@ camello_guerra:
   special: {hit: 0.768, effect: charge}
   attack2: {hit: 0.745, effect: melee}
   attack-rest: 4
+  reach: 2.39
   run-stride: 5.6
   sound: entity.camel
 
@@ -2040,6 +2052,7 @@ gusano_arena:
   special: {hit: 0.88, effect: spin}
   attack2: {hit: 0.633, effect: melee}
   attack-rest: 3
+  reach: 3.41
   run-stride: 9.42
   sound: entity.ravager
   particle: ASH
@@ -2144,6 +2157,7 @@ mamut:
   special: {hit: 1.075, effect: slam}
   attack2: {hit: 0.7, effect: melee}
   attack-rest: 6
+  reach: 3.6
   run-stride: 7.11
   sound: entity.ravager
 
@@ -2160,6 +2174,7 @@ morsa_colmillos:
   special: {hit: 0.977, effect: slam}
   attack2: {hit: 0.566, effect: melee}
   attack-rest: 7
+  reach: 1.98
   run-stride: 1.21
   sound: entity.polar_bear
 
@@ -2230,6 +2245,7 @@ serpiente_mundo:
   special: {hit: 1.362, effect: projectile}
   attack2: {hit: 0.75, effect: melee}
   attack-rest: 3
+  reach: 5
   run-stride: 21.2
   sound: entity.elder_guardian
   boss: true
@@ -2268,6 +2284,7 @@ cerbero:
   special: {hit: 0.68, effect: breath}
   attack2: {hit: 0.58, effect: melee}
   attack-rest: 6
+  reach: 2.48
   run-stride: 8.28
   sound: entity.wolf
   particle: FLAME
@@ -2337,6 +2354,7 @@ corcel_pesadilla:
   special: {hit: 0.7, effect: charge}
   attack2: {hit: 0.504, effect: melee}
   attack-rest: 9
+  reach: 3.15
   run-stride: 9.72
   sound: entity.skeleton_horse
   particle: FLAME
@@ -2463,6 +2481,7 @@ unicornio:
   special: {hit: 0.818, effect: charge}
   attack2: {hit: 0.678, effect: melee}
   attack-rest: 9
+  reach: 2.44
   run-stride: 8.73
   sound: entity.horse
   particle: END_ROD
@@ -2498,6 +2517,7 @@ ciervo_espiritu:
   special: {hit: 0.734, effect: leap}
   attack2: {hit: 0.571, effect: melee}
   attack-rest: 11
+  reach: 2.28
   run-stride: 9.45
   sound: entity.goat
   particle: GLOW
@@ -2605,6 +2625,7 @@ tiranosaurio:
   special: {hit: 0.929, effect: roar}
   attack2: {hit: 0.61, effect: melee}
   attack-rest: 6
+  reach: 4.42
   run-stride: 10.44
   sound: entity.ravager
   boss: true
@@ -2623,6 +2644,7 @@ triceratops:
   special: {hit: 0.893, effect: charge}
   attack2: {hit: 0.616, effect: melee}
   attack-rest: 9
+  reach: 2.76
   run-stride: 5.48
   sound: entity.ravager
 
@@ -2639,6 +2661,7 @@ estegosaurio:
   special: {hit: 1.01, effect: slam}
   attack2: {hit: 0.484, effect: melee}
   attack-rest: 4
+  reach: 2.72
   run-stride: 4.93
   sound: entity.ravager
 
@@ -2671,6 +2694,7 @@ braquiosaurio:
   special: {hit: 1.203, effect: slam}
   attack2: {hit: 0.599, effect: melee}
   attack-rest: 3
+  reach: 4.23
   run-stride: 10.44
   sound: entity.ravager
 
@@ -2705,6 +2729,7 @@ dilofosaurio:
   special: {hit: 0.638, effect: projectile}
   attack2: {hit: 0.459, effect: melee}
   attack-rest: 10
+  reach: 1.7
   run-stride: 5.83
   sound: entity.ravager
   projectile: SLIME_BALL
@@ -2723,6 +2748,7 @@ paquicefalosaurio:
   special: {hit: 0.756, effect: slam}
   attack2: {hit: 0.582, effect: melee}
   attack-rest: 14
+  reach: 1.48
   run-stride: 5.41
   sound: entity.ravager
 
@@ -2739,6 +2765,7 @@ espinosaurio:
   special: {hit: 0.666, effect: spin}
   attack2: {hit: 0.683, effect: melee}
   attack-rest: 6
+  reach: 4.16
   run-stride: 6.36
   sound: entity.ravager
 
@@ -2755,6 +2782,7 @@ parasaurolofo:
   special: {hit: 0.805, effect: roar}
   attack2: {hit: 0.661, effect: melee}
   attack-rest: 14
+  reach: 2.38
   run-stride: 7.81
   sound: entity.ravager
   particle: NOTE
@@ -2863,6 +2891,7 @@ perro_robot:
   special: {hit: 0.634, effect: leap}
   attack2: {hit: 0.39, effect: melee}
   attack-rest: 12
+  reach: 1.57
   run-stride: 2.93
   sound: entity.wolf
   particle: ELECTRIC_SPARK
@@ -3000,6 +3029,7 @@ kitsune:
   special: {hit: 0.698, effect: leap}
   attack2: {hit: 0.4, effect: melee}
   attack-rest: 11
+  reach: 1.92
   run-stride: 6.04
   sound: entity.fox
   particle: SOUL_FIRE_FLAME
@@ -3017,6 +3047,7 @@ dragon_oriental:
   special: {hit: 0.734, effect: projectile}
   attack2: {hit: 0.481, effect: melee}
   attack-rest: 7
+  reach: 3.74
   run-stride: 10.7
   sound: entity.ender_dragon
   projectile: EMERALD
@@ -3246,6 +3277,7 @@ jinete_real:
   special: {hit: 0.818, effect: charge}
   attack2: {hit: 0.47, effect: melee}
   attack-rest: 12
+  reach: 2.05
   run-stride: 8.73
   sound: entity.horse
 
@@ -3372,6 +3404,7 @@ cazador_xeno:
   special: {hit: 0.56, effect: projectile}
   attack2: {hit: 0.369, effect: melee}
   attack-rest: 12
+  reach: 2.11
   run-stride: 6.56
   sound: entity.ravager
   projectile: SLIME_BALL
@@ -3564,6 +3597,7 @@ cabra_montesa:
   special: {hit: 0.818, effect: charge}
   attack2: {hit: 0.683, effect: melee}
   attack-rest: 11
+  reach: 1.87
   run-stride: 6.04
   sound: entity.goat
 
@@ -3630,6 +3664,7 @@ pavo_rey:
   special: {hit: 0.906, effect: roar}
   attack2: {hit: 0.65, effect: melee}
   attack-rest: 4
+  reach: 2.2
   run-stride: 6.56
   sound: entity.chicken
   boss: true
@@ -3700,6 +3735,7 @@ elefante_circo:
   special: {hit: 1.05, effect: slam}
   attack2: {hit: 0.683, effect: melee}
   attack-rest: 5
+  reach: 2.12
   run-stride: 6.27
   sound: entity.ravager
 
@@ -3751,6 +3787,7 @@ leon_aros:
   special: {hit: 0.684, effect: leap}
   attack2: {hit: 0.475, effect: melee}
   attack-rest: 9
+  reach: 2.11
   run-stride: 6.3
   sound: entity.ravager
   particle: FLAME
@@ -4096,6 +4133,7 @@ camaleon:
   special: {hit: 0.715, effect: breath}
   attack2: {hit: 0.711, effect: melee}
   attack-rest: 3
+  reach: 2.66
   run-stride: 2.47
   sound: entity.turtle
 
@@ -4112,6 +4150,7 @@ hipopotamo:
   special: {hit: 0.84, effect: charge}
   attack2: {hit: 0.61, effect: melee}
   attack-rest: 4
+  reach: 2.45
   run-stride: 3.68
   sound: entity.hoglin
 
@@ -4145,6 +4184,7 @@ serpiente_emplumada:
   special: {hit: 1.266, effect: projectile}
   attack2: {hit: 0.694, effect: melee}
   attack-rest: 3
+  reach: 5
   run-stride: 17.86
   sound: entity.ravager
   boss: true
@@ -4278,6 +4318,7 @@ sabueso_vacio:
   special: {hit: 0.619, effect: leap}
   attack2: {hit: 0.351, effect: melee}
   attack-rest: 11
+  reach: 2.32
   run-stride: 7.1
   sound: entity.wolf
   particle: PORTAL
@@ -4571,6 +4612,7 @@ bestia_chorus:
   special: {hit: 0.798, effect: slam}
   attack2: {hit: 0.529, effect: melee}
   attack-rest: 8
+  reach: 3.17
   run-stride: 7.14
   sound: entity.ravager
   particle: WITCH

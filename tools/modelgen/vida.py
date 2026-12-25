@@ -134,7 +134,7 @@ def actua(m, k, nombre, accion, hold=False, libre=False, ritmo=None):
 
 # ------------------------------------------------------------------ lo que cuelga: un muelle por hueso
 #          frecuencia, amortiguación, cuánto acusa el giro, avance -> cabeceo, altura -> cabeceo, tope
-SUELTO = dict(cape=(1.5, .5, .75, -2.4, 1.6, 52), cape2=(1.9, .4, .6, -1.8, 1.6, 40), tailx=(1.5, .35, .6, 0, 2.2, 34), tailx2=(1.9, .3, .7, 0, 2.4, 34),
+SUELTO = dict(cape=(1.5, .5, .75, -2.4, 1.6, 42), cape2=(1.9, .4, .6, -1.8, 1.6, 20), tailx=(1.5, .35, .6, 0, 2.2, 34), tailx2=(1.9, .3, .7, 0, 2.4, 34),
               tail1=(1.5, .4, .45, 0, 1.6, 30), tail2=(1.9, .32, .6, 0, 2.2, 36), tail3=(2.1, .3, .6, 0, 2.2, 36), ear=(2.8, .28, .7, -1, 2, 34), coleta=(1.8, .25, .8, -1.5, 2, 48),
               bigote=(1.9, .3, .7, -1.5, 1.5, 34), cola=(1.6, .35, .5, 0, 2, 26), trunk1=(1.4, .4, .5, 1, 1.5, 26), trunk2=(1.8, .3, .7, 1, 1.5, 34),
               cresta=(2.6, .3, .7, 0, 1.6, 26), cable=(1.7, .3, .7, 1.4, 1.2, 30), pendulo=(1.2, .2, .9, 0, .6, 40), llave=(2.6, .3, .3, 0, .6, 14))
@@ -158,6 +158,7 @@ def cuelga(m, nombre):
     if not sueltos:
         return
     pistas, h, n = a.tracks(), .05, max(4, round(a.length / .05))
+    nace = lambda hueso: m.bones[hueso]["rot"][0]
     for hueso in [b for b in m.bones if b in sueltos]:
         f, amort, giro, avance, altura, tope = SUELTO.get(hueso) or SUELTO[hueso.rstrip("0123456789_rl")]
         cadena, q = [], m.bones[hueso]["parent"]
@@ -202,7 +203,12 @@ def cuelga(m, nombre):
             s = _tramo(base, t) if base else O
             y = u[0]
             if hueso.startswith("cape"):
-                y = max(-10 if nombre == "death" else -60, min(6, y))  # la capa no atraviesa la espalda
+                inclinado = R[i if not (a.loop and i == n) else 0][0] + s[0] + nace(hueso)  # cuánto la levanta ya lo que lleva encima
+                q = m.bones[hueso]["parent"]
+                while q:
+                    inclinado, q = inclinado + nace(q), m.bones[q]["parent"]
+                y = max(min(6 - s[0], -64 - inclinado), y)
+                y = max(-10 if nombre == "death" else -60, min(max(6, 6 - s[0]), y))  # la capa no atraviesa la espalda
             ks.append((t, (s[0] + y * peso, s[1] + u[1] * peso, s[2] + u[2] * peso)))
         if nombre == "death" and base is None:  # al final todo se posa
             u = ks[-1][1]

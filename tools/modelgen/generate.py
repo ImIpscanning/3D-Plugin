@@ -100,6 +100,11 @@ def build(i):
         extra = (m.anims["attack"].length + m.anims["attack2"].length) / 2 - m.replaced["attack"]
         rest = 30 if ranged else 14
         y.append(f"  attack-rest: {max(3, min(rest, round(rest - extra * 20)))}")
+    # Los de cuello o morro largo se paran donde les llega la cabeza, no con ella dentro del objetivo.
+    morro = max([-c["f"][2] for n, b in m.bones.items() if n.startswith(("body", "torso", "hips", "neck", "head", "jaw")) for c in b["cubes"]] or [0])
+    alcance = min(5, morro * m.scale / 16 - hb[0] / 2)
+    if m.A.get("lower") != "fly" and not ranged and alcance > 1.1 + hb[0] * 0.35 + 0.05:
+        y.append(f"  reach: {round(alcance, 2)}")
     if "run" in m.anims:
         y.append(f"  run-stride: {round(m.info['run'], 2)}")
     if "second" in ex:  # otra habilidad con la misma animación
