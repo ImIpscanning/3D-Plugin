@@ -121,7 +121,7 @@ class ModelsTest {
         YamlConfiguration yml = YamlConfiguration.loadConfiguration(RESOURCES.resolve("mobs.yml").toFile());
         Set<String> all = Set.of("idle", "walk", "run", "attack", "attack2", "special", "idle2", "hurt", "spawn", "death");
         for (BbModel m : ALL) {
-            if ("infierno".equals(yml.getString(m.id() + ".faction"))) {
+            if (Set.of("infierno", "end").contains(yml.getString(m.id() + ".faction", ""))) {
                 assertEquals(all, m.animations().keySet(), m.id());
             }
             for (String name : List.of("attack2", "idle2", "hurt", "spawn")) {

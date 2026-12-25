@@ -95,7 +95,7 @@ def build(i):
          f"  attack: {{hit: {a['hit']}, effect: {'projectile' if ranged else 'melee'}}}",
          f"  special: {{hit: {s['hit']}, effect: {eff}}}"]
     if "attack2" in m.anims:
-        y.append(f"  attack2: {{hit: {m.info['attack2']['hit']}, effect: melee}}")
+        y.append(f"  attack2: {{hit: {m.info['attack2']['hit']}, effect: {'projectile' if ranged else 'melee'}}}")
     if "run" in m.anims:
         y.append(f"  run-stride: {round(m.info['run'], 2)}")
     if "second" in ex:  # otra habilidad con la misma animación

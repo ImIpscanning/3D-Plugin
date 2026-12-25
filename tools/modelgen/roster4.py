@@ -1,6 +1,7 @@
 """Mobs 261 a 270: la familia del End."""
 import math
 
+import ender
 from bodies import *
 from core import Mat
 from creatures import blob, flyer, orbiters, quadruped
@@ -61,6 +62,8 @@ def _(m):
     held(m, "halberd", mat=CRYSTAL, mat2=OBS, n=1.15)
     held(m, "towershield", "l", mat=OBS, mat2=PLATE, n=.85)
     done(m)
+    ender.centinela(m)
+    ender.zancadas(m, 2.1, 3.7)
 
 
 @mob("acechador_end", "Acechador Cuadrumano", "end", 1.75, 64, 10, .34, particle="REVERSE_PORTAL", effect="blink")
@@ -104,15 +107,8 @@ def _(m):
             m.cbox(c, sx * 6 + (i - 1) * 1.1, y0 - 17, -.4, .8, 3.4, .8, TOOTH)
         m.cbox(c, sx * 6, y0 - 5, 0, 3.2, 1.4, 3.2, MAG)
     done(m)
-    for s_, sx in SIDES:
-        wag(m, "arm2_" + s_, (9, 0, sx * 6), .35)
-        wag(m, "quijada_" + s_, (0, 0, sx * 7), .1)
-        for an, T in (("attack", m.anims["attack"].length), ("special", m.anims["special"].length)):
-            m.anims[an].keys("arm2_" + s_, "rotation", (0, (0, 0, 0)), (T * .35, (-30, 0, sx * 40)), (T * .62, (76, 0, -sx * 18)), (T, (0, 0, 0)))
-            m.anims[an].keys("quijada_" + s_, "rotation", (0, (0, 0, 0)), (T * .5, (0, 0, sx * 34)), (T, (0, 0, 0)))
-    # se deshace en el aire y reaparece justo antes del golpe
-    T = m.anims["special"].length
-    m.anims["special"].keys("hips", "scale", (0, (1, 1, 1)), (T * .3, (1.05, .9, 1.05)), (T * .48, (.06, 1.1, .06)), (T * .56, (.06, 1.1, .06)), (T * .7, (1, 1, 1)), (T, (1, 1, 1)))
+    ender.acechador(m)
+    ender.zancadas(m, 2.9, 4.2)
 
 
 @mob("golem_purpur", "Gólem de Purpur", "end", 2.3, 170, 14, .22, projectile="PURPUR_BLOCK", particle="END_ROD")
@@ -146,9 +142,11 @@ def _(m):
         x, ay, *_r = m.A["shoulder_" + s]
         m.cbox("arm_" + s, x, ay - 6, 0, 9.4, 2, 9.4, OBS)
     done(m, heavy=True)
+    ender.golem(m)
+    ender.zancadas(m, 1.3, 2.0)
 
 
-@mob("bestia_chorus", "Bestia de Chorus", "end", 2.1, 120, 12, .27, projectile="CHORUS_FRUIT", particle="WITCH")
+@mob("bestia_chorus", "Bestia de Chorus", "end", 2.1, 120, 12, .27, projectile="CHORUS_FRUIT", particle="WITCH", hitbox=(2.87, 5.13))
 def _(m):
     f = Mat("skin", "#5b3d72")
     quadruped(m, f, (16, 14, 26), 11, 6, (6, 2), (12, 10, 11), (9, 6, 7), tail="thin", attack="gore", special="stomp", fat=2, under=Mat("skin", "#c9a6d6"), feet=OBS, snout_mat=tone(f, .18), swing=26)
@@ -175,6 +173,8 @@ def _(m):
         for i in range(3):
             m.cbox("body", sx * 8.2, 15 + i % 2 * 3, -7 + i * 7, 1.6, 4, 4, Mat("stone", "#dfdf9e"))
     m.cbox("tail2", 0, 19, 28, 5, 5, 5, BLOOM)
+    ender.bestia(m)
+    ender.zancadas(m, 1.45, 3.4)
 
 
 @mob("polilla_end", "Polilla del Vacío", "end", 1.9, 34, 7, .36, particle="REVERSE_PORTAL")
@@ -200,6 +200,8 @@ def _(m):
     hd(m, 0, 0, -3.6, 1, 2.6, 1.6, OBS)
     m.cbox("body", 0, 20.4, -4.6, 10.4, 7, 5, Mat("fur", "#e9e2c9", "#cfc4a0"))
     m.cbox("tail2", 0, 18.6, 11.4, 3, 3, 3, MAG)
+    ender.polilla(m)
+    ender.zancadas(m, 1.6, 2.6)
 
 
 @mob("caparazon_andante", "Caparazón Andante", "end", 1.9, 70, 7, .24, projectile="SHULKER_SHELL", particle="END_ROD", levitate=True)
@@ -231,10 +233,8 @@ def _(m):
                 shard(m, t, sx * 4.6, 21, zz * 4.6, 2.4, 4)
         shard(m, t, 0, 24, 0, 3.4, 6)
     blob(m, PURPUR, PURPUR, (17, 24, 17), None, False, top, None, "solid", "cast", "slam", OBS)
-    wag(m, "tapa", (7, 0, 0), .1, 1.5)
-    for an, k in (("attack", .52), ("special", .62)):
-        T = m.anims[an].length
-        m.anims[an].keys("tapa", "rotation", (0, (0, 0, 0)), (T * k * .5, (-6, 0, 0)), (T * k, (62, 0, 0)), (T * .82, (50, 0, 0)), (T, (0, 0, 0)))
+    ender.caparazon(m)
+    ender.zancadas(m, 1.3, 2.2)
 
 
 @mob("ojo_portal", "Ojo del Portal", "end", 2.0, 72, 9, .28, projectile="ENDER_EYE", particle="PORTAL")
@@ -269,13 +269,8 @@ def _(m):
         m.cbox("anillo", 23 * math.cos(t), up + 12, 23 * math.sin(t), 2.6, 5, 2.6, CRYSTAL)
         m.cbox("anillo", 23 * math.cos(t), up + 10.4, 23 * math.sin(t), 1.4, 1.8, 1.4, MAG)
     hover(m, up, "cast", "breath", 1.8, (3, 0, 0), {"anillo": 1})
-    for a in ("idle", "walk"):
-        m.anims[a].fn("marco", "rotation", lambda p: (0, 0, 360 * p), 1)
-    wag(m, "head", (5, 14, 0), .1)
-    for an in ("attack", "special"):
-        T = m.anims[an].length
-        m.anims[an].keys("marco", "scale", (0, (1, 1, 1)), (T * .35, (.82, .82, 1)), (T * .52, (1.22, 1.22, 1)), (T, (1, 1, 1)))
-        m.anims[an].keys("head", "scale", (0, (1, 1, 1)), (T * .35, (.86, .86, .86)), (T * .52, (1.2, 1.2, 1.2)), (T, (1, 1, 1)))
+    ender.ojo(m)
+    ender.zancadas(m, 2.4, 3.4)
 
 
 @mob("caballero_elytra", "Caballero de Élitros", "end", 1.75, 76, 10, .33, particle="END_ROD")
@@ -300,12 +295,8 @@ def _(m):
     held(m, "sword", mat=CRYSTAL, n=1.12)
     held(m, "sword", "l", mat=CRYSTAL, n=1.0)
     done(m)
-    for s, sx in SIDES:
-        wag(m, "wing_" + s, (4, 0, sx * 7), .1)
-        T = m.anims["special"].length
-        m.anims["special"].keys("wing_" + s, "rotation", (0, (0, 0, 0)), (T * .2, (-10, 0, -sx * 8)), (T * .42, (-16, 0, sx * 70)), (T * .66, (-10, 0, sx * 62)), (T, (0, 0, 0)))
-        T = m.anims["attack"].length
-        m.anims["attack"].keys("wing_" + s, "rotation", (0, (0, 0, 0)), (T * .5, (-14, 0, sx * 26)), (T, (0, 0, 0)))
+    ender.caballero(m)
+    ender.zancadas(m, 1.9, 3.6)
 
 
 @mob("astrologo_end", "Astrólogo del End", "end", 1.7, 66, 9, .26, projectile="ENDER_PEARL", particle="ENCHANT", summon="polilla_end", levitate=True)
@@ -340,6 +331,8 @@ def _(m):
         if i == 1 or i == 3:
             m.cbox(b, x, y + r * .4, z, r * 2, .7, r * 2, GOLD)
     orbiters(m, planet, 5, 19, 27, "hips")
+    ender.astrologo(m)
+    ender.zancadas(m, 3.0, 3.6)
 
 
 @mob("dragon_end", "Emperador Dragón del End", "end", 3.6, 600, 16, .33, boss=True, summon="centinela_end", particle="REVERSE_PORTAL", second="summon", projectile="DRAGON_BREATH", hitbox=(4.4, 4.8), ground=2.0)
@@ -396,25 +389,17 @@ def _(m):
     for a, b in ((8, 4), (4, 8)):
         m.cbox("tail3", 0, ty - b / 2, tz + 27, a, b, 7, CRYSTAL)
     m.cbox("tail3", 0, ty - 1.4, tz + 31, 2.8, 2.8, 5, MAG)
-    for a in ("idle", "walk"):
-        m.anims[a].wave("tail3", "rotation", (15, 9, 0), 0)
-        for t, sx in SIDES:
-            m.anims[a].wave("foot_" + t, "rotation", (8, 0, 0), .3 if sx > 0 else .5)
-    for an in ("attack", "special"):
-        T = m.anims[an].length
-        for t, sx in SIDES:
-            m.anims[an].keys("foot_" + t, "rotation", (0, (0, 0, 0)), (T * .3, (-30, 0, 0)), (T * .55, (52, 0, 0)), (T, (0, 0, 0)))
-        m.anims[an].keys("tail3", "rotation", (0, (0, 0, 0)), (T * .3, (30, 0, 0)), (T * .55, (-30, 0, 0)), (T, (0, 0, 0)))
 
     def crystal(m, b, x, y, z, i):
         m.cbox(b, x, y, z, 4, 7, 4, CRYSTAL)
         m.cbox(b, x, y + 7, z, 2.2, 3, 2.2, MAG)
         m.cbox(b, x, y - 3, z, 2.2, 3, 2.2, MAG)
     orbiters(m, crystal, 6, 27, up + 24, "body")
-    m.anims["death"].keys("orbit", "scale", (0, (1, 1, 1)), (.3, (1.3, 1.3, 1.3)), (.6, (.04, .04, .04)), (.9, (.04, .04, .04)))
     # El centro del cuerpo queda atrás: así la cabeza llega al jugador sin pasarle por encima.
     for b in m.bones.values():
         b["pivot"] = (b["pivot"][0], b["pivot"][1], b["pivot"][2] + 10)
         for c in b["cubes"]:
             for k in ("f", "t", "org"):
                 c[k] = (c[k][0], c[k][1], c[k][2] + 10)
+    ender.dragon(m)
+    ender.zancadas(m, 2.4, 4.6)

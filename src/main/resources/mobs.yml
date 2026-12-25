@@ -3755,9 +3755,11 @@ centinela_end:
   damage: 10
   speed: 0.29
   hitbox: [2.58, 5.24]
-  stride: 3.94
-  attack: {hit: 0.33, effect: melee}
-  special: {hit: 0.6, effect: charge}
+  stride: 3.68
+  attack: {hit: 0.456, effect: melee}
+  special: {hit: 0.775, effect: charge}
+  attack2: {hit: 0.632, effect: melee}
+  run-stride: 6.48
   sound: entity.enderman
   particle: PORTAL
 
@@ -3769,9 +3771,11 @@ acechador_end:
   damage: 10
   speed: 0.34
   hitbox: [1.2, 5.94]
-  stride: 5.56
-  attack: {hit: 0.42, effect: melee}
-  special: {hit: 0.74, effect: blink}
+  stride: 5.08
+  attack: {hit: 0.46, effect: melee}
+  special: {hit: 0.858, effect: blink}
+  attack2: {hit: 0.583, effect: melee}
+  run-stride: 7.35
   sound: entity.enderman
   particle: REVERSE_PORTAL
 
@@ -3783,9 +3787,11 @@ golem_purpur:
   damage: 14
   speed: 0.22
   hitbox: [3.15, 5.4]
-  stride: 3.35
-  attack: {hit: 0.744, effect: melee}
-  special: {hit: 0.893, effect: slam}
+  stride: 2.99
+  attack: {hit: 0.648, effect: melee}
+  special: {hit: 1.003, effect: slam}
+  attack2: {hit: 0.688, effect: melee}
+  run-stride: 4.6
   sound: entity.iron_golem
   particle: END_ROD
 
@@ -3797,9 +3803,11 @@ bestia_chorus:
   damage: 12
   speed: 0.27
   hitbox: [2.87, 5.13]
-  stride: 2.53
-  attack: {hit: 0.44, effect: melee}
-  special: {hit: 0.64, effect: slam}
+  stride: 3.04
+  attack: {hit: 0.525, effect: melee}
+  special: {hit: 0.798, effect: slam}
+  attack2: {hit: 0.529, effect: melee}
+  run-stride: 7.14
   sound: entity.ravager
   particle: WITCH
 
@@ -3811,9 +3819,11 @@ polilla_end:
   damage: 7
   speed: 0.36
   hitbox: [1.66, 1.45]
-  stride: 2.46
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.624, effect: breath}
+  stride: 3.04
+  attack: {hit: 0.408, effect: melee}
+  special: {hit: 0.63, effect: breath}
+  attack2: {hit: 0.475, effect: melee}
+  run-stride: 4.94
   sound: entity.phantom
   flying: true
   ground-offset: 2.14
@@ -3827,9 +3837,11 @@ caparazon_andante:
   damage: 7
   speed: 0.24
   hitbox: [2.26, 3.75]
-  stride: 2.85
-  attack: {hit: 0.52, effect: projectile}
-  special: {hit: 0.682, effect: slam}
+  stride: 2.47
+  attack: {hit: 0.55, effect: projectile}
+  special: {hit: 0.84, effect: slam}
+  attack2: {hit: 0.636, effect: projectile}
+  run-stride: 4.18
   sound: entity.shulker
   projectile: SHULKER_SHELL
   particle: END_ROD
@@ -3843,9 +3855,11 @@ ojo_portal:
   damage: 9
   speed: 0.28
   hitbox: [2.74, 3.64]
-  stride: 2.6
-  attack: {hit: 0.52, effect: projectile}
-  special: {hit: 0.676, effect: breath}
+  stride: 4.8
+  attack: {hit: 0.525, effect: projectile}
+  special: {hit: 0.646, effect: breath}
+  attack2: {hit: 0.648, effect: projectile}
+  run-stride: 6.8
   sound: entity.elder_guardian
   flying: true
   ground-offset: 1.75
@@ -3860,9 +3874,11 @@ caballero_elytra:
   damage: 10
   speed: 0.33
   hitbox: [1.48, 4.73]
-  stride: 3.48
-  attack: {hit: 0.392, effect: melee}
-  special: {hit: 0.74, effect: leap}
+  stride: 3.32
+  attack: {hit: 0.46, effect: melee}
+  special: {hit: 0.837, effect: leap}
+  attack2: {hit: 0.506, effect: melee}
+  run-stride: 6.3
   sound: entity.vindicator
   particle: END_ROD
 
@@ -3874,9 +3890,11 @@ astrologo_end:
   damage: 9
   speed: 0.26
   hitbox: [1.7, 4.91]
-  stride: 3.38
-  attack: {hit: 0.704, effect: projectile}
-  special: {hit: 0.96, effect: summon}
+  stride: 5.1
+  attack: {hit: 0.688, effect: projectile}
+  special: {hit: 1.14, effect: summon}
+  attack2: {hit: 0.729, effect: projectile}
+  run-stride: 6.12
   sound: entity.evoker
   projectile: ENDER_PEARL
   particle: ENCHANT
@@ -3891,10 +3909,12 @@ dragon_end:
   damage: 16
   speed: 0.33
   hitbox: [4.4, 4.8]
-  stride: 5.16
-  attack: {hit: 0.312, effect: melee}
-  special: {hit: 0.624, effect: breath}
-  special2: {hit: 0.624, effect: summon}
+  stride: 8.64
+  attack: {hit: 0.572, effect: melee}
+  special: {hit: 0.756, effect: breath}
+  attack2: {hit: 0.8, effect: melee}
+  run-stride: 16.56
+  special2: {hit: 0.756, effect: summon}
   sound: entity.ender_dragon
   flying: true
   ground-offset: 2.0
